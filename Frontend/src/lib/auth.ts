@@ -108,13 +108,6 @@ export async function getCurrentUser(): Promise<AuthUser | null> {
   }
 }
 
-export const ROLE_LABELS: Record<UserRole, string> = {
-  super_admin: "Super Admin",
-  marketing_editor: "Marketing Editor",
-  sales_desk: "Sales Desk",
-  service_advisor: "Service Advisor",
-};
-
 export function hasRole(
   user: AuthUser | null,
   allowed: readonly UserRole[],

@@ -25,7 +25,7 @@ curl -fsSL https://get.docker.com | sh
 
 ```bash
 mkdir -p /opt/kia_bangladesh /var/www/kia-uploads /var/backups/kia
-git clone https://github.com/Farhan69420/kia_bangladesh_revamp.git /opt/kia_bangladesh
+git clone https://github.com/hossaintaufiq/kia_bangladesh.git /opt/kia_bangladesh
 cd /opt/kia_bangladesh
 cp .env.example .env
 nano .env
