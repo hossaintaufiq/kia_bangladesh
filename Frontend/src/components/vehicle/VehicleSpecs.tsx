@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Spin360 from "./Spin360";
 import CompareTrimsModal from "./CompareTrimsModal";
 import { vehicleAssets } from "@/data/vehicles/assets";
@@ -14,7 +13,6 @@ type Props = {
   colours: readonly VehicleColour[];
   frames: number;
   zoom?: number;
-  cabinAlt: string;
   specs: VehicleSpecs;
 };
 
@@ -50,15 +48,11 @@ export default function VehicleSpecs({
   colours,
   frames,
   zoom,
-  cabinAlt,
   specs,
 }: Props) {
   const assets = vehicleAssets(slug);
   const [trimIndex, setTrimIndex] = useState(0);
   const [colourIndex, setColourIndex] = useState(0);
-  const [interiorIndex, setInteriorIndex] = useState(0);
-  const [view, setView] = useState<"exterior" | "interior">("exterior");
-  const [interiorZoom, setInteriorZoom] = useState(1);
   const [compareOpen, setCompareOpen] = useState(false);
   const [openAccordions, setOpenAccordions] = useState<Record<AccordionId, boolean>>({
     highlights: true,
@@ -74,14 +68,6 @@ export default function VehicleSpecs({
 
   const activeTrim = specs.trims[trimIndex] ?? specs.trims[0];
   const activeColour = colours[colourIndex] ?? colours[0];
-  const activeInterior =
-    activeTrim.interiorColors[interiorIndex] ?? activeTrim.interiorColors[0];
-
-  const selectTrim = (idx: number) => {
-    setTrimIndex(idx);
-    setInteriorIndex(0);
-  };
-
   const toggleAccordion = (id: AccordionId) => {
     setOpenAccordions((prev) => ({ ...prev, [id]: !prev[id] }));
   };
@@ -125,7 +111,6 @@ export default function VehicleSpecs({
                       onClick={() => {
                         if (matchIdx !== -1) {
                           setColourIndex(matchIdx);
-                          setView("exterior");
                         }
                       }}
                       className={`flex items-center gap-3 text-left ${
@@ -298,7 +283,7 @@ export default function VehicleSpecs({
                     type="button"
                     role="tab"
                     aria-selected={selected}
-                    onClick={() => selectTrim(idx)}
+                    onClick={() => setTrimIndex(idx)}
                     className={`relative pt-2 text-sm transition-colors ${
                       selected
                         ? "font-bold text-midnight"
@@ -329,222 +314,83 @@ export default function VehicleSpecs({
           </div>
         </div>
 
-        {/* Specifications Heading + Exterior / Interior toggle */}
-        <div className="mt-10 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <div>
-            <h2 className="text-[clamp(2rem,3.6vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.02em] text-midnight">
-              Kia {name} Specifications
-            </h2>
-            <p className="mt-2 text-base font-light text-ash">
-              Selected Trim:{" "}
-              <span className="font-bold text-midnight">{activeTrim.name}</span>
-            </p>
-          </div>
+        {/* Specifications Heading */}
+        <div className="mt-10">
+          <h2 className="text-[clamp(2rem,3.6vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.02em] text-midnight">
+            Kia {name} Specifications
+          </h2>
+          <p className="mt-2 text-base font-light text-ash">
+            Selected Trim:{" "}
+            <span className="font-bold text-midnight">{activeTrim.name}</span>
+          </p>
+        </div>
 
+        {/* 360° Exterior Viewer */}
+        <div className="mx-auto mt-8 max-w-[1060px]">
+          <Spin360
+            folder={assets.frames(activeColour.key)}
+            still={assets.frame(activeColour.key, 1)}
+            frames={frames}
+            zoom={zoom}
+            warm={
+              frames > 1
+                ? colours
+                    .filter((_, n) => n !== colourIndex)
+                    .map((c) => assets.frames(c.key))
+                : undefined
+            }
+            alt={`Kia ${name} in ${activeColour.name}`}
+          />
+        </div>
+
+        {/* Exterior colour swatches (directly under the 360° viewer) */}
+        <div className="mt-10 border-t border-midnight/10 pt-8">
+          <p className="text-sm text-ash">
+            Colour:{" "}
+            <span className="font-bold text-midnight">{activeColour.name}</span>
+          </p>
           <div
-            role="tablist"
-            aria-label="Vehicle view mode"
-            className="flex items-center gap-6 self-start sm:self-end"
+            role="radiogroup"
+            aria-label="Exterior colour"
+            className="mt-4 flex flex-wrap items-center gap-3"
           >
-            {(["exterior", "interior"] as const).map((mode) => {
-              const active = view === mode;
+            {colours.map((c, idx) => {
+              const selected = idx === colourIndex;
+              const light = isLightHex(c.swatch);
               return (
                 <button
-                  key={mode}
+                  key={c.key}
                   type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => {
-                    setView(mode);
-                    setInteriorZoom(1);
-                  }}
-                  className={`relative pt-2 text-sm capitalize transition-colors ${
-                    active
-                      ? "font-bold text-midnight"
-                      : "font-normal text-midnight/55 hover:text-midnight"
+                  role="radio"
+                  aria-checked={selected}
+                  aria-label={c.name}
+                  title={c.name}
+                  onClick={() => setColourIndex(idx)}
+                  className={`relative flex h-9 w-9 items-center justify-center rounded-full border border-midnight/20 transition-[transform,box-shadow] duration-300 ease-premium hover:scale-110 ${
+                    selected ? "shadow-[0_0_0_2px_#fff,0_0_0_3.5px_#05141f]" : ""
                   }`}
+                  style={{ background: c.swatch }}
                 >
-                  <span
-                    aria-hidden
-                    className={`absolute inset-x-0 top-0 h-[2px] transition-opacity ${
-                      active ? "bg-kia-red opacity-100" : "opacity-0"
-                    }`}
-                  />
-                  {mode}
+                  {selected && (
+                    <svg
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke={light ? "#05141f" : "#ffffff"}
+                      strokeWidth="2.2"
+                      className="h-4 w-4"
+                      aria-hidden
+                    >
+                      <path
+                        d="M3.5 8.5L6.5 11.5L12.5 4.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  )}
                 </button>
               );
             })}
           </div>
-        </div>
-
-        {/* 360° Exterior Viewer or Interior Cabin View */}
-        <div className="mt-8">
-          {view === "exterior" ? (
-            <div className="mx-auto max-w-[1060px]">
-              <Spin360
-                folder={assets.frames(activeColour.key)}
-                still={assets.frame(activeColour.key, 1)}
-                frames={frames}
-                zoom={zoom}
-                warm={
-                  frames > 1
-                    ? colours
-                        .filter((_, n) => n !== colourIndex)
-                        .map((c) => assets.frames(c.key))
-                    : undefined
-                }
-                alt={`Kia ${name} in ${activeColour.name}`}
-              />
-            </div>
-          ) : (
-            <div className="relative mx-auto aspect-[16/9] max-w-[1060px] overflow-hidden bg-midnight">
-              <div
-                className="relative h-full w-full transition-transform duration-500 ease-premium"
-                style={{ transform: `scale(${interiorZoom})` }}
-              >
-                <Image
-                  src={assets.image("cabin")}
-                  alt={cabinAlt}
-                  fill
-                  sizes="(min-width: 1280px) 1060px, 100vw"
-                  className="object-cover"
-                />
-              </div>
-              <div className="absolute left-4 top-4 flex items-center gap-2">
-                <button
-                  type="button"
-                  aria-label="Zoom in interior"
-                  onClick={() => setInteriorZoom((z) => Math.min(1.6, +(z + 0.2).toFixed(1)))}
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-midnight/75 text-base font-bold text-white backdrop-blur transition-opacity hover:opacity-85"
-                >
-                  +
-                </button>
-                <button
-                  type="button"
-                  aria-label="Zoom out interior"
-                  onClick={() => setInteriorZoom((z) => Math.max(1, +(z - 0.2).toFixed(1)))}
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-midnight/75 text-base font-bold text-white backdrop-blur transition-opacity hover:opacity-85"
-                >
-                  −
-                </button>
-              </div>
-              {activeInterior && (
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-midnight/75 to-transparent px-6 py-4 text-sm font-light text-white">
-                  {activeInterior.name}
-                </div>
-              )}
-            </div>
-          )}
-        </div>
-
-        {/* Exterior Colour & Interior Swatch Bar (directly under 360° simulation) */}
-        <div className="mt-10 flex flex-col justify-between gap-8 border-t border-midnight/10 pt-8 md:flex-row md:items-start">
-          {/* Exterior Colours */}
-          <div>
-            <p className="text-sm text-ash">
-              Colour:{" "}
-              <span className="font-bold text-midnight">{activeColour.name}</span>
-            </p>
-            <div
-              role="radiogroup"
-              aria-label="Exterior colour"
-              className="mt-4 flex flex-wrap items-center gap-3"
-            >
-              {colours.map((c, idx) => {
-                const selected = idx === colourIndex;
-                const light = isLightHex(c.swatch);
-                return (
-                  <button
-                    key={c.key}
-                    type="button"
-                    role="radio"
-                    aria-checked={selected}
-                    aria-label={c.name}
-                    title={c.name}
-                    onClick={() => {
-                      setColourIndex(idx);
-                      setView("exterior");
-                    }}
-                    className={`relative flex h-9 w-9 items-center justify-center rounded-full border border-midnight/20 transition-[transform,box-shadow] duration-300 ease-premium hover:scale-110 ${
-                      selected ? "shadow-[0_0_0_2px_#fff,0_0_0_3.5px_#05141f]" : ""
-                    }`}
-                    style={{ background: c.swatch }}
-                  >
-                    {selected && (
-                      <svg
-                        viewBox="0 0 16 16"
-                        fill="none"
-                        stroke={light ? "#05141f" : "#ffffff"}
-                        strokeWidth="2.2"
-                        className="h-4 w-4"
-                        aria-hidden
-                      >
-                        <path
-                          d="M3.5 8.5L6.5 11.5L12.5 4.5"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Interior Colour */}
-          {activeTrim.interiorColors.length > 0 && (
-            <div className="md:text-right">
-              <p className="text-sm text-ash">
-                Interior:{" "}
-                <span className="font-bold text-midnight">
-                  {activeInterior?.name}
-                </span>
-              </p>
-              <div
-                role="radiogroup"
-                aria-label="Interior theme"
-                className="mt-4 flex flex-wrap items-center gap-3 md:justify-end"
-              >
-                {activeTrim.interiorColors.map((ic, idx) => {
-                  const selected = idx === interiorIndex;
-                  const light = isLightHex(ic.swatch);
-                  return (
-                    <button
-                      key={ic.name}
-                      type="button"
-                      role="radio"
-                      aria-checked={selected}
-                      aria-label={ic.name}
-                      title={ic.name}
-                      onClick={() => setInteriorIndex(idx)}
-                      className={`relative flex h-9 w-9 items-center justify-center rounded-full border border-midnight/20 transition-[transform,box-shadow] duration-300 ease-premium hover:scale-110 ${
-                        selected ? "shadow-[0_0_0_2px_#fff,0_0_0_3.5px_#05141f]" : ""
-                      }`}
-                      style={{ background: ic.swatch }}
-                    >
-                      {selected && (
-                        <svg
-                          viewBox="0 0 16 16"
-                          fill="none"
-                          stroke={light ? "#05141f" : "#ffffff"}
-                          strokeWidth="2.2"
-                          className="h-4 w-4"
-                          aria-hidden
-                        >
-                          <path
-                            d="M3.5 8.5L6.5 11.5L12.5 4.5"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
         </div>
 
         {/* Key Dimensions Strip (Overall Length, Overall Width, Overall Height) */}
