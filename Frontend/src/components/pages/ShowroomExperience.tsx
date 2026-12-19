@@ -6,7 +6,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { KIA_EASE, ParallaxHero, Reveal } from "@/components/MotionPrimitives";
 import ContactForm from "@/components/pages/ContactForm";
-import { KIA_BD } from "@/data/kia-bd";
+import { KIA_BD, SHOWROOMS } from "@/data/kia-bd";
 import { VEHICLES } from "@/data/vehicles";
 import { vehicleAssets } from "@/data/vehicles/assets";
 
@@ -43,6 +43,8 @@ const VISIT_MODES = [
 export default function ShowroomExperience() {
   const [activeVisit, setActiveVisit] = useState(0);
   const visit = VISIT_MODES[activeVisit];
+  const [city, setCity] = useState(0);
+  const showroom = SHOWROOMS[city];
 
   return (
     <main>
@@ -149,15 +151,41 @@ export default function ShowroomExperience() {
         </div>
       </section>
 
-      {/* Flagship Location + Corporate Fleet Desk */}
+      {/* Showroom locations + Corporate Fleet Desk */}
       <section className="bg-stone px-6 py-24 md:px-12 lg:py-36">
         <div className="mx-auto grid max-w-[1600px] gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-6">
+            <div
+              role="tablist"
+              aria-label="Showroom location"
+              className="mb-10 flex gap-8 border-b border-midnight/15"
+            >
+              {SHOWROOMS.map((s, idx) => {
+                const selected = idx === city;
+                return (
+                  <button
+                    key={s.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    onClick={() => setCity(idx)}
+                    className={`-mb-px border-b-2 pb-3 text-lg transition-colors ${
+                      selected
+                        ? "border-kia-red font-bold text-midnight"
+                        : "border-transparent font-normal text-midnight/55 hover:text-midnight"
+                    }`}
+                  >
+                    {s.city}
+                  </button>
+                );
+              })}
+            </div>
+
             <p className="text-xs font-bold uppercase tracking-widest text-kia-red">
-              Flagship Showroom &amp; Service Centre
+              {showroom.label}
             </p>
             <h2 className="mt-3 text-[clamp(2rem,3.6vw,3.3rem)] font-light leading-[1.08] tracking-[-0.02em]">
-              Kia Bangladesh — Tejgaon, Dhaka
+              {showroom.title}
             </h2>
             <p className="mt-5 text-lg font-light leading-relaxed text-midnight/80">
               Operated by{" "}
@@ -174,7 +202,7 @@ export default function ShowroomExperience() {
                   Address
                 </dt>
                 <dd className="mt-1.5 text-lg font-normal text-midnight">
-                  {KIA_BD.address}
+                  {showroom.address}
                 </dd>
               </div>
               <div>
@@ -219,7 +247,7 @@ export default function ShowroomExperience() {
 
             <div className="mt-10 flex flex-wrap gap-3">
               <a
-                href={KIA_BD.mapUrl}
+                href={showroom.mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-dark"
@@ -236,13 +264,14 @@ export default function ShowroomExperience() {
           </Reveal>
 
           <Reveal delay={0.1} className="space-y-8 lg:col-span-6">
-            <div className="relative aspect-[16/10] w-full overflow-hidden bg-midnight">
-              <Image
-                src="/vehicles/sonet/images/closing.webp"
-                alt="Kia Bangladesh flagship showroom lineup"
-                fill
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover"
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-white lg:aspect-[16/10]">
+              <iframe
+                key={showroom.id}
+                src={showroom.embedUrl}
+                title={`Map of the Kia showroom in ${showroom.city}`}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="absolute inset-0 h-full w-full border-0"
               />
             </div>
 
