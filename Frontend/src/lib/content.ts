@@ -56,7 +56,7 @@ export const FOOTER_GROUPS: readonly FooterGroup[] = [
     links: [
       { label: "Flagship showroom", href: "/showroom" },
       { label: "Contact us", href: "/showroom#contact" },
-      { label: "Corporate & fleet", href: "/showroom#corporate" },
+      { label: "Corporate & fleet", href: "/showroom#contact" },
       { label: "Book a test drive", href: "/test-drive" },
     ],
   },
