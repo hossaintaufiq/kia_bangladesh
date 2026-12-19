@@ -110,7 +110,6 @@ export default function VehiclePage({ vehicle: v }: { vehicle: CmsVehicle }) {
         colours={v.colours.items}
         frames={v.colours.frames}
         zoom={v.colours.zoom}
-        cabinAlt={v.interior.cabinAlt}
         specs={v.specs}
       />
 
