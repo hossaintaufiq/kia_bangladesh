@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -11,6 +10,7 @@ import {
   useScroll,
 } from "framer-motion";
 import Logo from "./Logo";
+import VehiclesMenu from "./VehiclesMenu";
 import { NAV, NAV_LEFT, NAV_RIGHT } from "@/lib/content";
 import type { VehicleCategory } from "@/data/vehicles/types";
 
@@ -167,98 +167,11 @@ export default function Header({ vehicles: models }: { vehicles: MenuVehicle[] }
             id="vehicles-menu"
             className="absolute inset-x-0 top-full hidden max-h-[82vh] overflow-y-auto border-t border-midnight/20 bg-white text-midnight shadow-lg xl:block"
           >
-            <div className="mx-auto max-w-[1600px] space-y-7 px-12 py-8">
-              {/* Row 1: SUV */}
-              {(() => {
-                const suvs = models.filter((m) => m.category === "SUV");
-                if (suvs.length === 0) return null;
-                return (
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <p className="text-[12px] font-bold uppercase tracking-wider text-ash">
-                        SUV
-                      </p>
-                      <Link
-                        href="/vehicles"
-                        onClick={() => setVehicles(false)}
-                        className="link-draw pb-0.5 text-sm font-bold text-midnight"
-                      >
-                        View all vehicles &amp; compare →
-                      </Link>
-                    </div>
-                    <ul className="mt-3 grid grid-cols-4 gap-8">
-                      {suvs.map((m) => (
-                        <li key={m.slug}>
-                          <Link
-                            href={`/vehicles/${m.slug}`}
-                            onClick={() => setVehicles(false)}
-                            className="group block text-left"
-                          >
-                            <div className="relative flex h-[96px] w-full max-w-[220px] items-center justify-start">
-                              <Image
-                                src={m.image}
-                                alt=""
-                                width={220}
-                                height={96}
-                                className="max-h-[92px] w-auto object-contain transition-transform duration-300 ease-premium group-hover:scale-105"
-                              />
-                            </div>
-                            <span className="mt-2.5 block text-[15px] font-bold group-hover:underline group-focus-visible:underline">
-                              {m.name}
-                            </span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                );
-              })()}
-
-              {/* Row 2: MPV, Sedan & PBV side by side so all 8 models fit without scrolling */}
-              <div className="grid grid-cols-4 gap-8 border-t border-midnight/10 pt-6">
-                {(["MPV", "Sedan", "PBV"] as const).map((category) => {
-                  const items = models.filter((m) => m.category === category);
-                  if (items.length === 0) return null;
-                  const colSpan =
-                    items.length >= 2 ? "col-span-2" : "col-span-1";
-                  return (
-                    <div key={category} className={colSpan}>
-                      <p className="text-[12px] font-bold uppercase tracking-wider text-ash">
-                        {category}
-                      </p>
-                      <ul
-                        className={`mt-3 grid gap-8 ${
-                          items.length >= 2 ? "grid-cols-2" : "grid-cols-1"
-                        }`}
-                      >
-                        {items.map((m) => (
-                          <li key={m.slug}>
-                            <Link
-                              href={`/vehicles/${m.slug}`}
-                              onClick={() => setVehicles(false)}
-                              className="group block text-left"
-                            >
-                              <div className="relative flex h-[96px] w-full max-w-[220px] items-center justify-start">
-                                <Image
-                                  src={m.image}
-                                  alt=""
-                                  width={220}
-                                  height={96}
-                                  className="max-h-[92px] w-auto object-contain transition-transform duration-300 ease-premium group-hover:scale-105"
-                                />
-                              </div>
-                              <span className="mt-2.5 block text-[15px] font-bold group-hover:underline group-focus-visible:underline">
-                                {m.name}
-                              </span>
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
+            <VehiclesMenu
+              vehicles={models}
+              current={pathname?.split("/")[2]}
+              onNavigate={() => setVehicles(false)}
+            />
           </div>
         )}
       </motion.header>
