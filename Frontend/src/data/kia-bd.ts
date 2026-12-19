@@ -25,6 +25,32 @@ export const KIA_BD = {
   },
 } as const;
 
+const mapEmbed = (query: string) =>
+  `https://www.google.com/maps?q=${encodeURIComponent(query)}&z=16&output=embed`;
+
+export const SHOWROOMS = [
+  {
+    id: "dhaka",
+    city: "Dhaka",
+    label: "Flagship Showroom & Service Centre",
+    title: "Kia Bangladesh — Tejgaon, Dhaka",
+    address: KIA_BD.address,
+    mapUrl: KIA_BD.mapUrl,
+    embedUrl: mapEmbed("222 Tejgaon Gulshan Link Road, Dhaka 1208"),
+  },
+  {
+    id: "chittagong",
+    city: "Chittagong",
+    label: "Showroom",
+    title: "Kia Bangladesh — CDA Avenue, Chittagong",
+    // TODO: confirm with Meghna Automobiles. Taken from a third-party listing.
+    address: "La Reina, 55/B, CPDL Ayesha, 2 CDA Avenue, Chittagong, Bangladesh",
+    mapUrl:
+      "https://www.google.com/maps/search/?api=1&query=La+Reina+CPDL+Ayesha+CDA+Avenue+Chittagong",
+    embedUrl: mapEmbed("CPDL Ayesha, CDA Avenue, Chattogram"),
+  },
+] as const;
+
 export type NewsArticle = {
   slug: string;
   title: string;
