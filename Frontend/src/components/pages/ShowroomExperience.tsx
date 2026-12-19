@@ -151,14 +151,17 @@ export default function ShowroomExperience() {
         </div>
       </section>
 
-      {/* Showroom locations + Corporate Fleet Desk */}
-      <section className="bg-stone px-6 py-24 md:px-12 lg:py-36">
-        <div className="mx-auto grid max-w-[1600px] gap-12 lg:grid-cols-12 lg:gap-16">
-          <Reveal className="lg:col-span-6">
+      {/* Showroom locations: one screen tall on desktop */}
+      <section
+        id="locations"
+        className="bg-stone px-6 py-20 md:px-12 lg:flex lg:h-[100svh] lg:min-h-[640px] lg:flex-col lg:pb-8 lg:pt-[108px]"
+      >
+        <div className="mx-auto grid w-full max-w-[1600px] gap-12 lg:min-h-0 lg:flex-1 lg:grid-cols-12 lg:grid-rows-1 lg:gap-16">
+          <Reveal className="lg:col-span-6 lg:flex lg:min-h-0 lg:flex-col lg:justify-center lg:overflow-y-auto">
             <div
               role="tablist"
               aria-label="Showroom location"
-              className="mb-10 flex gap-8 border-b border-midnight/15"
+              className="mb-[clamp(1rem,3vh,2.5rem)] flex shrink-0 gap-8 border-b border-midnight/15"
             >
               {SHOWROOMS.map((s, idx) => {
                 const selected = idx === city;
@@ -184,10 +187,10 @@ export default function ShowroomExperience() {
             <p className="text-xs font-bold uppercase tracking-widest text-kia-red">
               {showroom.label}
             </p>
-            <h2 className="mt-3 text-[clamp(2rem,3.6vw,3.3rem)] font-light leading-[1.08] tracking-[-0.02em]">
+            <h2 className="mt-3 text-[clamp(1.75rem,min(3.6vw,5.4vh),3.3rem)] font-light leading-[1.08] tracking-[-0.02em]">
               {showroom.title}
             </h2>
-            <p className="mt-5 text-lg font-light leading-relaxed text-midnight/80">
+            <p className="mt-[clamp(0.5rem,2vh,1.25rem)] text-base font-light leading-relaxed text-midnight/80">
               Operated by{" "}
               <strong className="font-bold text-midnight">
                 {KIA_BD.distributor}
@@ -196,8 +199,8 @@ export default function ShowroomExperience() {
               since {KIA_BD.establishedYear}.
             </p>
 
-            <dl className="mt-10 space-y-6 border-t border-midnight/15 pt-8">
-              <div>
+            <dl className="mt-[clamp(1rem,3vh,2.5rem)] grid gap-x-8 gap-y-[clamp(0.75rem,2.4vh,1.5rem)] border-t border-midnight/15 pt-[clamp(1rem,3vh,2rem)] sm:grid-cols-2">
+              <div className="sm:col-span-2">
                 <dt className="text-xs font-bold uppercase tracking-wider text-ash">
                   Address
                 </dt>
@@ -205,7 +208,7 @@ export default function ShowroomExperience() {
                   {showroom.address}
                 </dd>
               </div>
-              <div>
+              <div className="sm:col-span-2">
                 <dt className="text-xs font-bold uppercase tracking-wider text-ash">
                   Sales &amp; Customer Care Hotlines
                 </dt>
@@ -245,7 +248,7 @@ export default function ShowroomExperience() {
               </div>
             </dl>
 
-            <div className="mt-10 flex flex-wrap gap-3">
+            <div className="mt-[clamp(1rem,3.5vh,2.5rem)] flex flex-wrap gap-3">
               <a
                 href={showroom.mapUrl}
                 target="_blank"
@@ -263,8 +266,8 @@ export default function ShowroomExperience() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.1} className="space-y-8 lg:col-span-6">
-            <div className="relative aspect-[4/3] w-full overflow-hidden bg-white lg:aspect-[16/10]">
+          <Reveal delay={0.1} className="lg:col-span-6 lg:min-h-0">
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-white lg:aspect-auto lg:h-full">
               <iframe
                 key={showroom.id}
                 src={showroom.embedUrl}
@@ -273,37 +276,6 @@ export default function ShowroomExperience() {
                 referrerPolicy="no-referrer-when-downgrade"
                 className="absolute inset-0 h-full w-full border-0"
               />
-            </div>
-
-            <div
-              id="corporate"
-              className="border-t-2 border-midnight bg-white p-8 md:p-10"
-            >
-              <p className="text-xs font-bold uppercase tracking-widest text-kia-red">
-                Corporate, Government &amp; Bulk Orders
-              </p>
-              <h3 className="mt-2 text-2xl font-light tracking-tight text-midnight">
-                Dedicated Institutional &amp; Fleet Sales
-              </h3>
-              <p className="mt-3 text-base font-light leading-relaxed text-midnight/80">
-                For diplomatic missions, corporate fleets, NGOs and government
-                bulk orders across Bangladesh, connect directly with our
-                corporate desk.
-              </p>
-              <div className="mt-5 border-t border-midnight/15 pt-4 text-sm">
-                <p className="font-bold text-midnight">
-                  {KIA_BD.corporateContact}
-                </p>
-                <p className="mt-1 font-light text-midnight/80">
-                  {KIA_BD.distributor} ·{" "}
-                  <a
-                    href={`mailto:${KIA_BD.email}`}
-                    className="font-bold text-midnight underline"
-                  >
-                    {KIA_BD.email}
-                  </a>
-                </p>
-              </div>
             </div>
           </Reveal>
         </div>
