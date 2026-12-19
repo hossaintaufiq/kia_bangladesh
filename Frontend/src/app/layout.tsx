@@ -38,6 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               vehicles={VEHICLES.map((v) => ({
                 slug: v.slug,
                 name: v.name,
+                category: v.category,
                 image: vehicleAssets(v.slug).image("nav"),
               }))}
             />

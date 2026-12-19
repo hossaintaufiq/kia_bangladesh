@@ -1,9 +1,15 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  output: "standalone",
   cacheComponents: true,
   partialPrefetching: true,
+  images: {
+    localPatterns: [
+      { pathname: "/**" },
+      { pathname: "/api/uploads/**" },
+    ],
+  },
   turbopack: {
     rules: {
       "*.css": {

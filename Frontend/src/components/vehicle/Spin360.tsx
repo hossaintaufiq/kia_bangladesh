@@ -44,9 +44,12 @@ export default function Spin360({ folder, still, alt, frames: FRAMES = DEFAULT_F
   const raf = useRef(0);
   const drag = useRef<{ x: number; pos: number; lastX: number; lastT: number } | null>(null);
 
-  const [status, setStatus] = useState<"loading" | "ready" | "still">("loading");
+  const [status, setStatus] = useState<"loading" | "ready" | "still">(
+    FRAMES <= 1 ? "still" : "loading",
+  );
   const [pct, setPct] = useState(0);
   const [touched, setTouched] = useState(false);
+  const viewStatus = FRAMES <= 1 ? "still" : status;
 
   const draw = useCallback(() => {
     const c = canvas.current;
@@ -71,8 +74,12 @@ export default function Spin360({ folder, still, alt, frames: FRAMES = DEFAULT_F
     ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
   }, [FRAMES, zoom]);
 
-  // Load the sequence; bail to the still photo if frame 1 is missing.
+  // Load the sequence; bail to the still photo if frame 1 is missing or frames <= 1.
   useEffect(() => {
+    if (FRAMES <= 1) {
+      imgs.current = [];
+      return;
+    }
     let dead = false;
     let done = 0;
     // First load shows the counter. On a colour switch the previous car stays on
@@ -196,18 +203,18 @@ export default function Spin360({ folder, still, alt, frames: FRAMES = DEFAULT_F
     <div
       ref={wrap}
       className={`relative aspect-[3/2] w-full select-none md:aspect-[2/1] overflow-hidden ${
-        status === "ready" ? "cursor-grab touch-pan-y active:cursor-grabbing" : ""
+        viewStatus === "ready" ? "cursor-grab touch-pan-y active:cursor-grabbing" : ""
       }`}
       onPointerDown={onDown}
       onPointerMove={onMove}
       onPointerUp={onUp}
       onPointerCancel={onUp}
       onKeyDown={onKey}
-      tabIndex={status === "ready" ? 0 : -1}
-      role={status === "ready" ? "img" : undefined}
-      aria-label={status === "ready" ? `${alt}. Drag or use arrow keys to rotate 360 degrees.` : undefined}
+      tabIndex={viewStatus === "ready" ? 0 : -1}
+      role={viewStatus === "ready" ? "img" : undefined}
+      aria-label={viewStatus === "ready" ? `${alt}. Drag or use arrow keys to rotate 360 degrees.` : undefined}
     >
-      {status !== "ready" && (
+      {viewStatus !== "ready" && (
         <div
           className="absolute inset-0 [transform:scale(var(--zm))] lg:[transform:scale(var(--z))]"
           style={{ "--z": zoom, "--zm": Math.min(zoom * SMALL_BOOST, MAX_ZOOM) } as React.CSSProperties}
@@ -224,17 +231,17 @@ export default function Spin360({ folder, still, alt, frames: FRAMES = DEFAULT_F
       )}
       <canvas
         ref={canvas}
-        className={`absolute inset-0 h-full w-full ${status === "ready" ? "" : "invisible"}`}
+        className={`absolute inset-0 h-full w-full ${viewStatus === "ready" ? "" : "invisible"}`}
       />
 
-      {status === "loading" && (
+      {viewStatus === "loading" && (
         <span
           className={`absolute bottom-2 right-3 text-xs font-bold tabular-nums ${dark ? "text-white/60" : "text-midnight/50"}`}
         >
           360° {pct}%
         </span>
       )}
-      {status === "ready" && (
+      {viewStatus === "ready" && (
         <span
           aria-hidden
           className={`pointer-events-none absolute bottom-3 left-1/2 flex whitespace-nowrap -translate-x-1/2 items-center gap-2 rounded-full ${dark ? "bg-white/15 backdrop-blur" : "bg-midnight/80"} px-4 py-1.5 text-xs font-bold text-white transition-opacity duration-500 ${

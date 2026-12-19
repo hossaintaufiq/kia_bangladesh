@@ -2,14 +2,34 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { Soon } from "../ComingSoon";
 
 const ITEMS = [
-  { title: "Software and AI", text: "Software that connects every journey and keeps getting better.", image: "/kia/innovation-1.webp" },
-  { title: "Performance", text: "The evolution of power.", image: "/kia/innovation-2.webp" },
-  { title: "Smart city", text: "Technology for people, rethinking the city.", image: "/kia/innovation-3.webp" },
-  { title: "Future mobility", text: "New ways to move, beyond the car.", image: "/kia/innovation-4.webp" },
+  {
+    title: "Software and AI",
+    href: "/innovation#software",
+    text: "Software that connects every journey and keeps getting better.",
+    image: "/kia/innovation-1.webp",
+  },
+  {
+    title: "Performance",
+    href: "/innovation#performance",
+    text: "The evolution of hybrid and all-electric power.",
+    image: "/kia/innovation-2.webp",
+  },
+  {
+    title: "Smart city",
+    href: "/innovation#smart-city",
+    text: "Kia Drive Wise intelligence for safer urban roads.",
+    image: "/kia/innovation-3.webp",
+  },
+  {
+    title: "Future mobility",
+    href: "/innovation#future-mobility",
+    text: "New ways to move, beyond the car with PBV.",
+    image: "/kia/innovation-4.webp",
+  },
 ];
 
 export default function Innovation() {
@@ -36,8 +56,8 @@ export default function Innovation() {
               const on = active === i;
               return (
                 <li key={it.title} className="border-b border-white/20">
-                  <Soon
-                    label={it.title}
+                  <Link
+                    href={it.href}
                     onMouseEnter={() => setActive(i)}
                     onFocus={() => setActive(i)}
                     className="block w-full py-6 text-left md:py-8"
@@ -60,7 +80,7 @@ export default function Innovation() {
                         </span>
                       </span>
                     </span>
-                  </Soon>
+                  </Link>
                 </li>
               );
             })}

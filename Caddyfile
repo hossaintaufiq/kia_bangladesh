@@ -1,0 +1,15 @@
+{$DOMAIN:localhost} {
+    encode zstd gzip
+
+    # Serve CMS uploaded images & videos directly from VPS SSD with 1-year cache
+    handle_path /api/uploads/* {
+        root * /var/www/kia-uploads
+        header Cache-Control "public, max-age=31536000, immutable"
+        file_server
+    }
+
+    # Proxy everything else (public site, /admin CMS, API routes) to Next.js
+    handle {
+        reverse_proxy web:3000
+    }
+}

@@ -1,25 +1,28 @@
 import Image from "next/image";
-import { Soon } from "../ComingSoon";
+import Link from "next/link";
 
-type Card = { title: string; text: string; image: string; className: string; sizes: string };
+type Card = { title: string; href: string; text: string; image: string; className: string; sizes: string };
 
 const CARDS: Card[] = [
   {
     title: "Who we are",
-    text: "The power of movement to unlock new ideas and endless possibilities.",
+    href: "/brand#who-we-are",
+    text: "Meghna Automobiles Ltd. — bringing Kia's movement that inspires to Bangladesh since 1996.",
     image: "/kia/brand-1.webp",
     className: "aspect-[4/5] md:col-span-7 md:row-span-2 md:aspect-auto",
     sizes: "(min-width: 768px) 58vw, 100vw",
   },
   {
     title: "Brand heritage",
-    text: "Explore Kia's heritage archive.",
+    href: "/brand#heritage",
+    text: "Explore Kia's global heritage since 1944 and Bangladesh milestones.",
     image: "/kia/brand-2.webp",
     className: "aspect-[4/3] md:col-span-5 md:aspect-auto",
     sizes: "(min-width: 768px) 42vw, 100vw",
   },
   {
     title: "Kia and FIFA",
+    href: "/brand#fifa",
     text: "Kia's commitment to sport through its global partnership with FIFA.",
     image: "/kia/brand-3.webp",
     className: "aspect-[4/3] md:col-span-5 md:aspect-auto",
@@ -36,9 +39,9 @@ export default function Brand() {
         </h2>
         <div className="grid gap-3 md:h-[min(84svh,860px)] md:grid-cols-12 md:grid-rows-2">
           {CARDS.map((c) => (
-            <Soon
+            <Link
               key={c.title}
-              label={c.title}
+              href={c.href}
               className={`group relative block overflow-hidden bg-midnight text-left text-white ${c.className}`}
             >
               <Image
@@ -58,7 +61,7 @@ export default function Brand() {
                   {c.text}
                 </span>
               </span>
-            </Soon>
+            </Link>
           ))}
         </div>
       </div>

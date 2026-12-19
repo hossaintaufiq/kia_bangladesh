@@ -1,8 +1,10 @@
 import type { Vehicle } from "./types.ts";
+import { seltosSpecs } from "./specs/seltos.ts";
 
 export const seltos: Vehicle = {
   slug: "seltos",
   name: "Seltos",
+  category: "SUV",
   tagline: "The SUV that awakens your true self.",
   metaDescription:
     "Explore the Kia Seltos in 360°. See its design, colours, interior, technology and safety.",
@@ -158,4 +160,6 @@ export const seltos: Vehicle = {
     title: "With Seltos, you become the protagonist in every moment",
     alt: "Seltos driving on a city road",
   },
+
+  specs: seltosSpecs,
 };

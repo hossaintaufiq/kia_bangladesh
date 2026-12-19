@@ -22,7 +22,10 @@ for (const v of VEHICLES) {
   };
   for (const [set, n] of Object.entries(counts))
     for (let i = 1; i <= n; i++) need.push(a.setImage(set, i));
-  for (const slot of VIDEO_SLOTS) need.push(a.video(slot), a.poster(slot));
+  for (const slot of VIDEO_SLOTS) {
+    if (v.hasVideos !== false) need.push(a.video(slot));
+    need.push(a.poster(slot));
+  }
   for (const c of v.colours.items)
     for (let n = 1; n <= v.colours.frames; n++) need.push(a.frame(c.key, n));
 

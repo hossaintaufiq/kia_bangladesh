@@ -1,33 +1,36 @@
 import Image from "next/image";
-import { Soon } from "../ComingSoon";
+import Link from "next/link";
 
-type Tile = { title: string; image: string; className: string; sizes: string };
+type Tile = { title: string; href: string; image: string; className: string; sizes: string };
 
 const TILES: Tile[] = [
   {
     title: "Opposites United",
+    href: "/design#opposites-united",
     image: "/kia/design-1.webp",
     className: "aspect-[4/5] md:col-span-7 md:row-span-2 md:aspect-auto",
     sizes: "(min-width: 768px) 58vw, 100vw",
   },
   {
     title: "Meet the creators",
+    href: "/design#creators",
     image: "/kia/design-2.webp",
     className: "aspect-[4/3] md:col-span-5 md:aspect-auto",
     sizes: "(min-width: 768px) 42vw, 100vw",
   },
   {
     title: "Inspiration from nature",
+    href: "/design#nature",
     image: "/kia/design-3.webp",
     className: "aspect-[4/3] md:col-span-5 md:aspect-auto",
     sizes: "(min-width: 768px) 42vw, 100vw",
   },
 ];
 
-function TileButton({ tile }: { tile: Tile }) {
+function TileLink({ tile }: { tile: Tile }) {
   return (
-    <Soon
-      label={tile.title}
+    <Link
+      href={tile.href}
       className={`group relative block overflow-hidden bg-midnight text-left text-white ${tile.className}`}
     >
       <Image
@@ -44,7 +47,7 @@ function TileButton({ tile }: { tile: Tile }) {
       <span className="absolute bottom-0 left-0 p-6 text-2xl font-light tracking-tight md:p-8 md:text-3xl">
         {tile.title}
       </span>
-    </Soon>
+    </Link>
   );
 }
 
@@ -61,21 +64,22 @@ export default function Design() {
               Opposites United is Kia&apos;s design philosophy: the tension and harmony of
               contrasts, shaped into every vehicle.
             </p>
-            <Soon label="Design" className="link-draw mt-7 pb-1 text-lg">
+            <Link href="/design" className="link-draw mt-7 inline-block pb-1 text-lg">
               Explore design
-            </Soon>
+            </Link>
           </div>
         </div>
 
-        <div className="grid gap-3 md:grid-cols-12 md:grid-rows-2 md:gap-3 md:h-[min(86svh,880px)]">
+        <div className="grid gap-3 md:h-[min(86svh,880px)] md:grid-cols-12 md:grid-rows-2 md:gap-3">
           {TILES.map((t) => (
-            <TileButton key={t.title} tile={t} />
+            <TileLink key={t.title} tile={t} />
           ))}
         </div>
         <div className="mt-3">
-          <TileButton
+          <TileLink
             tile={{
               title: "Design exhibition",
+              href: "/design#exhibition",
               image: "/kia/design-4.webp",
               className: "aspect-[4/3] w-full md:aspect-[21/9]",
               sizes: "100vw",

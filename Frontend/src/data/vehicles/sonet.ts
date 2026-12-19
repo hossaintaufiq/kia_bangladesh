@@ -1,8 +1,10 @@
 import type { Vehicle } from "./types.ts";
+import { sonetSpecs } from "./specs/sonet.ts";
 
 export const sonet: Vehicle = {
   slug: "sonet",
   name: "Sonet",
+  category: "SUV",
   tagline: "Compact in size. Bold in everything else.",
   metaDescription:
     "Explore the Kia Sonet in 360°. See its design, colours, interior, technology and safety.",
@@ -156,4 +158,6 @@ export const sonet: Vehicle = {
     title: "Ready to see the Sonet in person?",
     alt: "Three Kia Sonet models parked in front of a building",
   },
+
+  specs: sonetSpecs,
 };
