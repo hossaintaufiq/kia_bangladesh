@@ -1,15 +1,17 @@
 import Image from "next/image";
-import { Soon } from "../ComingSoon";
+import Link from "next/link";
 
 const CARDS = [
   {
     title: "Drive it yourself",
     cta: "Book a test drive",
+    href: "/test-drive",
     image: "/kia/design-background.webp",
   },
   {
     title: "Visit us in person",
     cta: "Find a showroom",
+    href: "/showroom",
     image: "/kia/brand-background.webp",
   },
 ];
@@ -31,12 +33,9 @@ export default function Cta() {
             <h2 className="text-[clamp(2rem,3.6vw,3.6rem)] font-light leading-[1.05] tracking-[-0.02em]">
               {c.title}
             </h2>
-            <Soon
-              label={c.cta}
-              className="btn btn-light mt-7 self-start"
-            >
+            <Link href={c.href} className="btn btn-light mt-7 self-start">
               {c.cta}
-            </Soon>
+            </Link>
           </div>
         </div>
       ))}

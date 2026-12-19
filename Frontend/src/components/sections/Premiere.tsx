@@ -1,8 +1,8 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { Soon } from "../ComingSoon";
 
 export default function Premiere() {
   const ref = useRef<HTMLElement>(null);
@@ -40,12 +40,12 @@ export default function Premiere() {
           <p className="mt-6 max-w-lg text-lg font-light leading-relaxed text-white/85 md:text-xl">
             A new kind of vehicle, built around the space inside it.
           </p>
-          <Soon
-            label="Kia PV7"
+          <Link
+            href="/vehicles/pv5"
             className="btn btn-light mt-9"
           >
-            Watch the premiere
-          </Soon>
+            Explore Kia PBV
+          </Link>
         </div>
       </div>
     </section>

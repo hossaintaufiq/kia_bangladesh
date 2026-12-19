@@ -11,10 +11,15 @@ import {
   useScroll,
 } from "framer-motion";
 import Logo from "./Logo";
-import { Soon, useComingSoon } from "./ComingSoon";
 import { NAV, NAV_LEFT, NAV_RIGHT } from "@/lib/content";
+import type { VehicleCategory } from "@/data/vehicles/types";
 
-export type MenuVehicle = { slug: string; name: string; image: string };
+export type MenuVehicle = {
+  slug: string;
+  name: string;
+  category: VehicleCategory;
+  image: string;
+};
 
 export default function Header({ vehicles: models }: { vehicles: MenuVehicle[] }) {
   const { scrollY } = useScroll();
@@ -22,9 +27,9 @@ export default function Header({ vehicles: models }: { vehicles: MenuVehicle[] }
   const [hidden, setHidden] = useState(false);
   const [menu, setMenu] = useState(false);
   const [vehicles, setVehicles] = useState(false);
-  const soon = useComingSoon();
   const pathname = usePathname();
   const router = useRouter();
+  const isAdmin = pathname?.startsWith("/admin");
 
   useMotionValueEvent(scrollY, "change", (y) => {
     const prev = scrollY.getPrevious() ?? 0;
@@ -43,6 +48,8 @@ export default function Header({ vehicles: models }: { vehicles: MenuVehicle[] }
       document.removeEventListener("keydown", onKey);
     };
   }, [menu]);
+
+  if (isAdmin) return null;
 
   return (
     <>
@@ -72,8 +79,8 @@ export default function Header({ vehicles: models }: { vehicles: MenuVehicle[] }
           <nav aria-label="Primary" className="hidden xl:order-1 xl:block">
             <ul className="flex items-center gap-10">
               {NAV_LEFT.map((item) => (
-                <li key={item}>
-                  {item === "Vehicles" ? (
+                <li key={item.label}>
+                  {item.label === "Vehicles" ? (
                     <button
                       type="button"
                       aria-expanded={vehicles}
@@ -83,16 +90,18 @@ export default function Header({ vehicles: models }: { vehicles: MenuVehicle[] }
                       onClick={() => setVehicles((v) => !v)}
                       className="link-draw pb-1 text-[17px] font-bold"
                     >
-                      {item}
+                      {item.label}
                     </button>
                   ) : (
-                    <Soon
-                      label={item}
+                    <Link
+                      href={item.href}
                       onMouseEnter={() => setVehicles(false)}
-                      className="link-draw pb-1 text-[17px] font-bold"
+                      className={`link-draw pb-1 text-[17px] font-bold ${
+                        pathname === item.href ? "border-b-2 border-kia-red" : ""
+                      }`}
                     >
-                      {item}
-                    </Soon>
+                      {item.label}
+                    </Link>
                   )}
                 </li>
               ))}
@@ -103,25 +112,29 @@ export default function Header({ vehicles: models }: { vehicles: MenuVehicle[] }
             <nav aria-label="Secondary" className="hidden xl:block">
               <ul className="flex items-center gap-10">
                 {NAV_RIGHT.map((item) => (
-                  <li key={item}>
-                    <Soon
-                      label={item}
-                      className="link-draw pb-1 text-[17px] font-bold"
+                  <li key={item.label}>
+                    <Link
+                      href={item.href}
+                      onMouseEnter={() => setVehicles(false)}
+                      className={`link-draw pb-1 text-[17px] font-bold ${
+                        pathname === item.href ? "border-b-2 border-kia-red" : ""
+                      }`}
                     >
-                      {item}
-                    </Soon>
+                      {item.label}
+                    </Link>
                   </li>
                 ))}
               </ul>
             </nav>
 
             <div className="flex items-center gap-3">
-              <Soon
-                label="Book a test drive"
+              <Link
+                href="/test-drive"
+                onClick={() => setVehicles(false)}
                 className={`btn btn-md !hidden md:!inline-flex ${vehicles ? "btn-dark" : "btn-light"}`}
               >
                 Book a test drive
-              </Soon>
+              </Link>
               <button
                 type="button"
                 onClick={() => setMenu((m) => !m)}
@@ -152,32 +165,99 @@ export default function Header({ vehicles: models }: { vehicles: MenuVehicle[] }
         {vehicles && (
           <div
             id="vehicles-menu"
-            className="absolute inset-x-0 top-full hidden border-t border-midnight/20 bg-white text-midnight xl:block"
+            className="absolute inset-x-0 top-full hidden max-h-[82vh] overflow-y-auto border-t border-midnight/20 bg-white text-midnight shadow-lg xl:block"
           >
-            <div className="mx-auto max-w-[1600px] px-12 py-10">
-              <p className="text-[13px] text-midnight">SUV</p>
-              <ul className="mt-4 flex gap-8">
-                {models.map((m) => (
-                  <li key={m.slug}>
-                    <Link
-                      href={`/vehicles/${m.slug}`}
-                      onClick={() => setVehicles(false)}
-                      className="group block w-[240px] text-left"
-                    >
-                      <Image
-                        src={m.image}
-                        alt=""
-                        width={240}
-                        height={97}
-                        className="h-auto w-[240px]"
-                      />
-                      <span className="mt-4 block text-[15px] font-bold group-hover:underline group-focus-visible:underline">
-                        {m.name}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+            <div className="mx-auto max-w-[1600px] space-y-7 px-12 py-8">
+              {/* Row 1: SUV */}
+              {(() => {
+                const suvs = models.filter((m) => m.category === "SUV");
+                if (suvs.length === 0) return null;
+                return (
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <p className="text-[12px] font-bold uppercase tracking-wider text-ash">
+                        SUV
+                      </p>
+                      <Link
+                        href="/vehicles"
+                        onClick={() => setVehicles(false)}
+                        className="link-draw pb-0.5 text-sm font-bold text-midnight"
+                      >
+                        View all vehicles &amp; compare →
+                      </Link>
+                    </div>
+                    <ul className="mt-3 grid grid-cols-4 gap-8">
+                      {suvs.map((m) => (
+                        <li key={m.slug}>
+                          <Link
+                            href={`/vehicles/${m.slug}`}
+                            onClick={() => setVehicles(false)}
+                            className="group block text-left"
+                          >
+                            <div className="relative flex h-[96px] w-full max-w-[220px] items-center justify-start">
+                              <Image
+                                src={m.image}
+                                alt=""
+                                width={220}
+                                height={96}
+                                className="max-h-[92px] w-auto object-contain transition-transform duration-300 ease-premium group-hover:scale-105"
+                              />
+                            </div>
+                            <span className="mt-2.5 block text-[15px] font-bold group-hover:underline group-focus-visible:underline">
+                              {m.name}
+                            </span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })()}
+
+              {/* Row 2: MPV, Sedan & PBV side by side so all 8 models fit without scrolling */}
+              <div className="grid grid-cols-4 gap-8 border-t border-midnight/10 pt-6">
+                {(["MPV", "Sedan", "PBV"] as const).map((category) => {
+                  const items = models.filter((m) => m.category === category);
+                  if (items.length === 0) return null;
+                  const colSpan =
+                    items.length >= 2 ? "col-span-2" : "col-span-1";
+                  return (
+                    <div key={category} className={colSpan}>
+                      <p className="text-[12px] font-bold uppercase tracking-wider text-ash">
+                        {category}
+                      </p>
+                      <ul
+                        className={`mt-3 grid gap-8 ${
+                          items.length >= 2 ? "grid-cols-2" : "grid-cols-1"
+                        }`}
+                      >
+                        {items.map((m) => (
+                          <li key={m.slug}>
+                            <Link
+                              href={`/vehicles/${m.slug}`}
+                              onClick={() => setVehicles(false)}
+                              className="group block text-left"
+                            >
+                              <div className="relative flex h-[96px] w-full max-w-[220px] items-center justify-start">
+                                <Image
+                                  src={m.image}
+                                  alt=""
+                                  width={220}
+                                  height={96}
+                                  className="max-h-[92px] w-auto object-contain transition-transform duration-300 ease-premium group-hover:scale-105"
+                                />
+                              </div>
+                              <span className="mt-2.5 block text-[15px] font-bold group-hover:underline group-focus-visible:underline">
+                                {m.name}
+                              </span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
         )}
@@ -192,12 +272,12 @@ export default function Header({ vehicles: models }: { vehicles: MenuVehicle[] }
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35 }}
-            className="fixed inset-0 z-40 flex flex-col bg-midnight px-6 pb-10 pt-28 text-white xl:hidden"
+            className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-midnight px-6 pb-10 pt-28 text-white xl:hidden"
           >
             <ul className="flex flex-1 flex-col justify-center gap-2">
               {NAV.map((item, i) => (
                 <motion.li
-                  key={item}
+                  key={item.label}
                   initial={{ y: 24, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
                   transition={{
@@ -206,40 +286,46 @@ export default function Header({ vehicles: models }: { vehicles: MenuVehicle[] }
                     ease: [0.22, 1, 0.36, 1],
                   }}
                 >
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMenu(false);
-                      soon(item);
-                    }}
-                    className="py-2 text-left text-[2.6rem] font-light leading-tight tracking-tight"
+                  <Link
+                    href={item.href}
+                    onClick={() => setMenu(false)}
+                    className="block py-2 text-left text-[2.4rem] font-light leading-tight tracking-tight"
                   >
-                    {item}
-                  </button>
-                  {item === "Vehicles" &&
-                    models.map((m) => (
-                      <Link
-                        key={m.slug}
-                        href={`/vehicles/${m.slug}`}
-                        onClick={() => setMenu(false)}
-                        className="block py-1 pl-4 text-left text-xl font-bold"
-                      >
-                        {m.name}
-                      </Link>
-                    ))}
+                    {item.label}
+                  </Link>
+                  {item.label === "Vehicles" && (
+                    <div className="mb-3 grid grid-cols-2 gap-x-4 gap-y-1 pl-4">
+                      {models.map((m) => (
+                        <Link
+                          key={m.slug}
+                          href={`/vehicles/${m.slug}`}
+                          onClick={() => setMenu(false)}
+                          className="block py-1 text-left text-lg font-bold text-white/85 hover:text-white"
+                        >
+                          {m.name}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
                 </motion.li>
               ))}
             </ul>
-            <button
-              type="button"
-              onClick={() => {
-                setMenu(false);
-                soon("Book a test drive");
-              }}
-              className="btn btn-light w-full"
-            >
-              Book a test drive
-            </button>
+            <div className="mt-6 flex flex-col gap-3">
+              <Link
+                href="/test-drive"
+                onClick={() => setMenu(false)}
+                className="btn btn-light w-full"
+              >
+                Book a test drive
+              </Link>
+              <Link
+                href="/showroom"
+                onClick={() => setMenu(false)}
+                className="btn btn-dark w-full border border-white/25"
+              >
+                Visit flagship showroom
+              </Link>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

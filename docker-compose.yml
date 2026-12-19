@@ -1,0 +1,66 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: kia-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-kia_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_this_password}
+      POSTGRES_DB: ${POSTGRES_DB:-kia_bangladesh}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-kia_admin} -d ${POSTGRES_DB:-kia_bangladesh}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - kia_internal
+
+  web:
+    build:
+      context: ./Frontend
+      dockerfile: Dockerfile
+    container_name: kia-web
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://${POSTGRES_USER:-kia_admin}:${POSTGRES_PASSWORD:-change_this_password}@db:5432/${POSTGRES_DB:-kia_bangladesh}
+      UPLOADS_DIR: /var/www/kia-uploads
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@kiabangladesh.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-KiaAdmin@2026!}
+    volumes:
+      - /var/www/kia-uploads:/var/www/kia-uploads
+    networks:
+      - kia_internal
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: kia-caddy
+    restart: unless-stopped
+    depends_on:
+      - web
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - /var/www/kia-uploads:/var/www/kia-uploads:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - kia_internal
+
+volumes:
+  pg_data:
+  caddy_data:
+  caddy_config:
+
+networks:
+  kia_internal:
+    driver: bridge

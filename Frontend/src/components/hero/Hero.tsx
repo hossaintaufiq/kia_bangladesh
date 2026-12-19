@@ -2,30 +2,34 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import HeroCanvas, { type StageSlide } from "./HeroCanvas";
-import { Soon } from "../ComingSoon";
 import { useIntroDone } from "../intro/IntroProvider";
 
 const SLIDES = [
   {
     image: "/kia/vehicle-2.webp",
+    video: "/kia-video/hero-slide-1.mp4",
     title: "A new era of electric",
-    text: "From the compact EV2 to the family-sized EV9, one lineup for every kind of journey.",
-    cta: "Explore the EV lineup",
+    text: "From agile urban SUVs and hybrids to the all-electric PV5, one lineup for every kind of journey in Bangladesh.",
+    cta: "Explore the lineup",
+    href: "/vehicles",
   },
   {
     image: "/kia/brand-background.webp",
     video: "/kia-video/main-feature-ev-lineup.mp4",
     title: "Movement that inspires",
-    text: "The power of movement to unlock new ideas and endless possibilities.",
+    text: "The power of movement to unlock new ideas and endless possibilities — Kia Bangladesh since 1996.",
     cta: "Who we are",
+    href: "/brand",
   },
   {
     image: "/kia/vehicle-background.webp",
-    title: "Meet the Kia PV7",
-    text: "A first look at the next purpose-built vehicle from Kia.",
-    cta: "Watch the premiere",
+    title: "Platform Beyond Vehicle",
+    text: "A first look at Kia's purpose-built electric mobility vision, led by the modular PV5.",
+    cta: "Explore Kia PV5",
+    href: "/vehicles/pv5",
   },
 ];
 
@@ -55,15 +59,29 @@ export default function Hero() {
       aria-label="Featured"
       className="relative h-[100svh] min-h-[640px] overflow-hidden bg-midnight text-white"
     >
-      {/* Static first frame: shows instantly, and stays if WebGL is unavailable */}
-      <Image
-        src={failed ? slide.image : SLIDES[0].image}
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover"
-      />
+      {/* Static first frame (or native video if WebGL is unavailable) */}
+      {failed && slide.video && !reduce ? (
+        <video
+          key={slide.video}
+          src={slide.video}
+          poster={slide.image}
+          autoPlay
+          muted
+          loop
+          playsInline
+          aria-hidden
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      ) : (
+        <Image
+          src={failed ? slide.image : SLIDES[0].image}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
+      )}
 
       {!failed && (
         <motion.div
@@ -106,12 +124,12 @@ export default function Hero() {
                   <p className="mt-6 max-w-xl text-lg font-light leading-relaxed text-white/85 md:text-xl">
                     {slide.text}
                   </p>
-                  <Soon
-                    label={slide.cta}
+                  <Link
+                    href={slide.href}
                     className="btn btn-light mt-8"
                   >
                     {slide.cta}
-                  </Soon>
+                  </Link>
                 </motion.div>
               )}
             </AnimatePresence>

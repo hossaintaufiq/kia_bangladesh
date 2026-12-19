@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import VehiclePage from "@/components/vehicle/VehiclePage";
-import { VEHICLES, getVehicle } from "@/data/vehicles";
+import { VEHICLES } from "@/data/vehicles";
+import { getCmsVehicleBySlug } from "@/lib/cms";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -12,14 +13,14 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const v = getVehicle(slug);
+  const v = await getCmsVehicleBySlug(slug);
   if (!v) return {};
   return { title: `Kia ${v.name} | Kia Bangladesh`, description: v.metaDescription };
 }
 
 async function Vehicle({ params }: Props) {
   const { slug } = await params;
-  const v = getVehicle(slug);
+  const v = await getCmsVehicleBySlug(slug);
   if (!v) notFound();
   return <VehiclePage vehicle={v} />;
 }

@@ -4,12 +4,49 @@
  * replaced without touching this file.
  */
 
+export type VehicleCategory = "SUV" | "MPV" | "Sedan" | "PBV";
+
 export type VehicleColour = {
   /** Folder name under 360/, for example "white". */
   key: string;
   name: string;
   /** Approximate paint colour for the swatch. */
   swatch: string;
+};
+
+export type SpecColorSwatch = {
+  name: string;
+  swatch: string;
+};
+
+export type SpecDimension = {
+  label: string;
+  value: string;
+  note?: string;
+};
+
+export type VehicleTrimSpec = {
+  name: string;
+  summary: {
+    length: string;
+    width: string;
+    height: string;
+  };
+  highlights: string[];
+  exteriorColors: SpecColorSwatch[];
+  interiorColors: SpecColorSwatch[];
+  dimensions: SpecDimension[];
+  powertrain: string[];
+  exterior: string[];
+  interior: string[];
+  safety: string[];
+  convenience: string[];
+  infotainment: string[];
+};
+
+export type VehicleSpecs = {
+  disclaimer?: string;
+  trims: VehicleTrimSpec[];
 };
 
 /** Text for one numbered image. The file is {set}-{index + 1}.webp. */
@@ -24,6 +61,9 @@ export type VehicleClip = {
 export type Vehicle = {
   slug: string;
   name: string;
+  category: VehicleCategory;
+  /** Set to false when using showroom poster images instead of local .mp4 videos. */
+  hasVideos?: boolean;
   /** Hero tagline. */
   tagline: string;
   metaDescription: string;
@@ -80,4 +120,6 @@ export type Vehicle = {
   };
 
   closing: { title: string; alt: string };
+
+  specs: VehicleSpecs;
 };
