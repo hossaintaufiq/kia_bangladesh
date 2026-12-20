@@ -63,14 +63,14 @@ export default function Footer() {
 
   return (
     <footer className="bg-midnight pb-[45px] pt-10 text-white lg:pt-20">
-      <div className="mx-auto max-w-[1600px] px-6 md:px-12">
+      <div className="mx-auto max-w-[1600px] px-6 min-[375px]:px-[31px] md:px-16 lg:px-12">
         <div className="lg:grid lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
             <Logo />
             <p className="mt-10 text-sm text-white/40">
               Kia in <span className="ml-1 font-bold text-white">Bangladesh</span>
             </p>
-            <ul className="mt-[15px] flex gap-5">
+            <ul className="mt-[5px] -ml-2.5 flex">
               {SOCIAL.map((s) => (
                 <li key={s.label}>
                   <a
@@ -78,7 +78,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={s.label}
-                    className="block text-white transition-opacity hover:opacity-60"
+                    className="block p-2.5 text-white transition-opacity hover:opacity-60"
                   >
                     <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden>
                       <path d={ICONS[s.label]} />

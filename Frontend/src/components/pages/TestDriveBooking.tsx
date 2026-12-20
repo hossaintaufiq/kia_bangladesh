@@ -72,7 +72,7 @@ export default function TestDriveBooking() {
   };
 
   return (
-    <section className="bg-white px-6 py-20 md:px-12 lg:py-28">
+    <section className="bg-white px-6 min-[375px]:px-[31px] py-20 md:px-16 lg:px-12 lg:py-28">
       <div className="mx-auto grid max-w-[1600px] gap-12 lg:grid-cols-12 lg:gap-16">
         {/* Left: Live Selected Vehicle Preview */}
         <div className="space-y-8 lg:col-span-5">
@@ -203,7 +203,7 @@ export default function TestDriveBooking() {
                         }`}
                       >
                         <span
-                          className={`block text-[10px] font-bold uppercase tracking-wider ${
+                          className={`block text-[11px] font-bold uppercase tracking-wider ${
                             active ? "text-white/70" : "text-ash"
                           }`}
                         >

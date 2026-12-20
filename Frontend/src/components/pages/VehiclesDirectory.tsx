@@ -57,7 +57,7 @@ export default function VehiclesDirectory() {
   return (
     <>
       {/* Category Filter + Vehicle Lineup Grid */}
-      <section className="bg-white px-6 py-20 md:px-12 lg:py-28">
+      <section className="bg-white px-6 min-[375px]:px-[31px] py-20 md:px-16 lg:px-12 lg:py-28">
         <div className="mx-auto max-w-[1600px]">
           {/* Category Tabs */}
           <div className="flex flex-col justify-between gap-6 border-b border-midnight/15 pb-6 md:flex-row md:items-end">
@@ -65,7 +65,7 @@ export default function VehiclesDirectory() {
               <p className="text-xs font-bold uppercase tracking-widest text-ash">
                 Kia Bangladesh Lineup
               </p>
-              <h2 className="mt-2 text-[clamp(2rem,3.6vw,3.4rem)] font-light leading-[1.06] tracking-[-0.02em]">
+              <h2 className="mt-2 text-[clamp(1.625rem,3.6vw,3.4rem)] font-light leading-[1.06] tracking-[-0.02em]">
                 {selectedCategory === "All"
                   ? "Every Kia model in one place"
                   : `${selectedCategory} lineup`}
@@ -218,13 +218,13 @@ export default function VehiclesDirectory() {
       </section>
 
       {/* Side-by-Side Model Comparison */}
-      <section id="compare" className="bg-stone px-6 py-24 md:px-12 lg:py-32">
+      <section id="compare" className="bg-stone px-6 min-[375px]:px-[31px] py-24 md:px-16 lg:px-12 lg:py-32">
         <div className="mx-auto max-w-[1600px]">
           <div className="max-w-2xl">
             <p className="text-xs font-bold uppercase tracking-widest text-ash">
               Side-by-Side
             </p>
-            <h2 className="mt-2 text-[clamp(2rem,3.6vw,3.4rem)] font-light leading-[1.06] tracking-[-0.02em]">
+            <h2 className="mt-2 text-[clamp(1.625rem,3.6vw,3.4rem)] font-light leading-[1.06] tracking-[-0.02em]">
               Compare Kia models
             </h2>
             <p className="mt-4 text-lg font-light text-midnight/75">
@@ -233,11 +233,11 @@ export default function VehiclesDirectory() {
             </p>
           </div>
 
-          <div className="mt-12 overflow-x-auto bg-white p-6 md:p-10">
-            <div className="min-w-[720px]">
+          <div className="mt-12 overflow-x-auto bg-white py-4 md:p-10">
+            <div className="min-w-[560px] md:min-w-[720px]">
               {/* Model Pickers */}
-              <div className="grid grid-cols-[180px_repeat(3,1fr)] gap-6 border-b border-midnight/15 pb-8">
-                <div className="self-end text-xs font-bold uppercase tracking-wider text-ash">
+              <div className="grid grid-cols-[96px_repeat(3,minmax(0,1fr))] gap-3 md:grid-cols-[180px_repeat(3,minmax(0,1fr))] md:gap-6 border-b border-midnight/15 pb-8">
+                <div className="sticky left-0 z-10 flex items-end self-stretch bg-white pl-4 text-xs md:static md:pl-0 font-bold uppercase tracking-wider text-ash">
                   Select Models
                 </div>
                 {comparedVehicles.map((v, idx) => {
@@ -337,9 +337,9 @@ export default function VehiclesDirectory() {
               ].map((row) => (
                 <div
                   key={row.label}
-                  className="grid grid-cols-[180px_repeat(3,1fr)] gap-6 border-b border-midnight/10 py-5 text-sm"
+                  className="grid grid-cols-[96px_repeat(3,minmax(0,1fr))] gap-3 md:grid-cols-[180px_repeat(3,minmax(0,1fr))] md:gap-6 border-b border-midnight/10 py-5 text-sm"
                 >
-                  <div className="font-bold text-midnight/80">{row.label}</div>
+                  <div className="sticky left-0 z-10 bg-white pl-4 font-bold md:static md:pl-0 text-midnight/80">{row.label}</div>
                   {comparedVehicles.map((v, idx) => (
                     <div key={`${row.label}-${idx}`} className="text-midnight">
                       {row.render(v)}
@@ -348,8 +348,8 @@ export default function VehiclesDirectory() {
                 </div>
               ))}
 
-              <div className="mt-8 grid grid-cols-[180px_repeat(3,1fr)] gap-6">
-                <div />
+              <div className="mt-8 grid grid-cols-[96px_repeat(3,minmax(0,1fr))] gap-3 md:grid-cols-[180px_repeat(3,minmax(0,1fr))] md:gap-6">
+                <div className="sticky left-0 z-10 bg-white md:static" />
                 {comparedVehicles.map((v, idx) => (
                   <div key={idx} className="flex flex-wrap gap-3">
                     <Link

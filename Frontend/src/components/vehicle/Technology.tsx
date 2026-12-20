@@ -26,10 +26,10 @@ export default function Technology({ slug, title, items, hasVideo }: Props) {
   const step = (by: number) => setOpen((i) => (i === null ? i : (i + by + tiles.length) % tiles.length));
 
   return (
-    <section className="bg-midnight px-6 py-24 text-white md:px-12 lg:py-32">
+    <section className="bg-midnight px-6 min-[375px]:px-[31px] py-24 text-white md:px-16 lg:px-12 lg:py-32">
       <div className="mx-auto max-w-[1300px]">
         <p className="text-sm font-light text-white/60">Advanced technology</p>
-        <h2 className="mt-2 max-w-3xl text-[clamp(2rem,3.6vw,3.25rem)] font-light leading-[1.08] tracking-[-0.02em]">
+        <h2 className="mt-2 max-w-3xl text-[clamp(1.625rem,3.6vw,3.25rem)] font-light leading-[1.08] tracking-[-0.02em]">
           {title}
         </h2>
 

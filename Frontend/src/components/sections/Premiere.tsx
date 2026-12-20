@@ -32,7 +32,7 @@ export default function Premiere() {
         aria-hidden
         className="absolute inset-0 bg-[linear-gradient(to_right,rgba(5,20,31,0.75)_0%,rgba(5,20,31,0.1)_60%)]"
       />
-      <div className="relative mx-auto flex h-full max-w-[1600px] items-end px-6 pb-14 md:px-12 md:pb-24">
+      <div className="relative mx-auto flex h-full max-w-[1600px] items-end px-6 min-[375px]:px-[31px] pb-14 md:px-16 lg:px-12 md:pb-24">
         <div className="max-w-2xl">
           <h2 className="text-[clamp(2.4rem,5.6vw,5.4rem)] font-light leading-[1.03] tracking-[-0.025em]">
             The Kia PV7 world premiere

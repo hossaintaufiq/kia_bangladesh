@@ -263,10 +263,10 @@ export default function VehicleSpecs({
 
   return (
     <>
-    <section id="features" aria-label={`Kia ${name} exterior view`} className="scroll-mt-[140px] bg-white px-6 py-20 md:px-12 lg:py-28">
+    <section id="features" aria-label={`Kia ${name} exterior view`} className="scroll-mt-[140px] bg-white px-6 min-[375px]:px-[31px] py-20 md:px-16 lg:px-12 lg:py-28">
       <div className="mx-auto max-w-[1300px]">
         <div className="text-center">
-          <h2 className="text-[clamp(2rem,3.6vw,3.25rem)] font-light leading-[1.08] tracking-[-0.02em]">
+          <h2 className="text-[clamp(1.625rem,3.6vw,3.25rem)] font-light leading-[1.08] tracking-[-0.02em]">
             {frames > 1 ? "360° view" : "Exterior"}
           </h2>
           <p className="mt-2 text-base font-light text-ash">{coloursTitle}</p>
@@ -340,7 +340,7 @@ export default function VehicleSpecs({
     <section
       id="specifications"
       aria-label={`Kia ${name} specifications`}
-      className="scroll-mt-14 bg-white px-6 py-24 md:px-12 lg:py-32"
+      className="scroll-mt-14 bg-white px-6 min-[375px]:px-[31px] py-24 md:px-16 lg:px-12 lg:py-32"
     >
       <div className="mx-auto max-w-[1300px]">
         {/* Top trim navigation bar */}
@@ -394,7 +394,7 @@ export default function VehicleSpecs({
 
         {/* Specifications Heading */}
         <div className="mt-10">
-          <h2 className="text-[clamp(2rem,3.6vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.02em] text-midnight">
+          <h2 className="text-[clamp(1.625rem,3.6vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.02em] text-midnight">
             Kia {name} Specifications
           </h2>
           <p className="mt-2 text-base font-light text-ash">
@@ -429,7 +429,7 @@ export default function VehicleSpecs({
         <p className="mt-10 flex items-start gap-2 text-xs font-light leading-relaxed text-ash">
           <span
             aria-hidden
-            className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-midnight/35 text-[10px] font-bold text-midnight/70"
+            className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-midnight/35 text-[11px] font-bold text-midnight/70"
           >
             i
           </span>

@@ -9,12 +9,14 @@ const ITEM = "block w-full px-4 py-2.5 text-left text-sm hover:bg-midnight/5";
 
 export default function TopBar({
   title,
+  onMenu,
   profile,
   notices,
   onSettings,
   onSignOut,
 }: {
   title: string;
+  onMenu: () => void;
   profile: Profile;
   notices: Notice[];
   onSettings: () => void;
@@ -28,12 +30,19 @@ export default function TopBar({
 
   return (
     <header className="flex h-16 shrink-0 items-center justify-between gap-4 border-b border-midnight/10 bg-white px-4 md:px-6">
-      <p className="truncate text-base font-bold">{title}</p>
+      <div className="flex min-w-0 items-center gap-2">
+        <button type="button" onClick={onMenu} aria-label="Open menu" className="-ml-2 flex h-11 w-11 shrink-0 items-center justify-center lg:hidden">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" className="h-6 w-6" aria-hidden>
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+        <p className="truncate text-base font-bold">{title}</p>
+      </div>
       <div className="flex items-center gap-1">
-        <Link href="/" target="_blank" className="px-3 py-2 text-sm text-midnight/75 hover:text-midnight">
+        <Link href="/" target="_blank" className="hidden px-3 py-2 text-sm text-midnight/75 hover:text-midnight sm:block">
           Live Site ↗
         </Link>
-        <button type="button" onClick={settings} className="flex items-center gap-2 px-3 py-2 text-sm text-midnight/75 hover:text-midnight">
+        <button type="button" onClick={settings} className="hidden items-center gap-2 px-3 py-2 text-sm sm:flex text-midnight/75 hover:text-midnight">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" className="h-5 w-5" aria-hidden>
             <path d="M4 7h10m4 0h2M4 17h2m4 0h10M16 5v4M8 15v4" />
           </svg>

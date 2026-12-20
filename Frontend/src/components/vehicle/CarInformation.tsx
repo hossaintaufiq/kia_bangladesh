@@ -35,7 +35,7 @@ export default async function CarInformation({ slug, name }: { slug: string; nam
   return (
     <nav aria-label="Car information" className="border-b border-midnight/10 bg-white">
       <ul
-        className={`mx-auto grid max-w-[1300px] divide-y divide-midnight/10 px-6 md:divide-x md:divide-y-0 md:px-12 ${brochure ? "md:grid-cols-5" : "md:grid-cols-4"}`}
+        className={`mx-auto grid max-w-[1300px] divide-y divide-midnight/10 px-6 min-[375px]:px-[31px] md:divide-x md:divide-y-0 md:px-16 lg:px-12 ${brochure ? "md:grid-cols-5" : "md:grid-cols-4"}`}
       >
         {brochure && (
           <li>

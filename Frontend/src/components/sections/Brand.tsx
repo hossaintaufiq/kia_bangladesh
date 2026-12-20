@@ -5,7 +5,7 @@ import { getSite } from "@/lib/cms";
 export default async function Brand() {
   const { brandCards: CARDS } = await getSite();
   return (
-    <section className="bg-white px-6 py-28 md:px-12 lg:py-44">
+    <section className="bg-white px-6 min-[375px]:px-[31px] py-28 md:px-16 lg:px-12 lg:py-44">
       <div className="mx-auto max-w-[1600px]">
         <h2 className="mb-14 max-w-3xl text-[clamp(2.2rem,4.4vw,4.4rem)] font-light leading-[1.04] tracking-[-0.022em] md:mb-20">
           More than a carmaker

@@ -24,7 +24,7 @@ export default function TestDrivePage() {
           aria-hidden
           className="absolute inset-0 bg-[linear-gradient(to_top,rgba(5,20,31,0.92)_0%,rgba(5,20,31,0.35)_55%,rgba(5,20,31,0.55)_100%)]"
         />
-        <div className="relative mx-auto w-full max-w-[1600px] px-6 pb-14 pt-36 md:px-12 md:pb-20">
+        <div className="relative mx-auto w-full max-w-[1600px] px-6 min-[375px]:px-[31px] pb-14 pt-36 md:px-16 lg:px-12 md:pb-20">
           <p className="text-xs font-bold uppercase tracking-widest text-white/70">
             Kia Bangladesh · Tejgaon Flagship Showroom
           </p>

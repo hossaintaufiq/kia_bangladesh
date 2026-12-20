@@ -26,10 +26,10 @@ export default function Gallery({ name, exterior, interior }: Props) {
   const step = (by: number) => setOpen((i) => (i === null ? i : (i + by + photos.length) % photos.length));
 
   return (
-    <section id="gallery" className="scroll-mt-14 bg-stone px-6 py-24 md:px-12 lg:py-32">
+    <section id="gallery" className="scroll-mt-14 bg-stone px-6 min-[375px]:px-[31px] py-24 md:px-16 lg:px-12 lg:py-32">
       <div className="mx-auto max-w-[1300px]">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <h2 className="text-[clamp(2rem,3.6vw,3.25rem)] font-light leading-[1.08] tracking-[-0.02em]">Gallery</h2>
+          <h2 className="text-[clamp(1.625rem,3.6vw,3.25rem)] font-light leading-[1.08] tracking-[-0.02em]">Gallery</h2>
           <div role="group" aria-label="Filter photos" className="flex gap-2">
             {(["All", "Exterior", "Interior"] as View[]).map((v) => (
               <button

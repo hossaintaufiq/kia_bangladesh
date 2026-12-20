@@ -31,7 +31,7 @@ export default function SectionNav({ name }: { name: string }) {
         underHeader ? "top-[72px] md:top-[84px]" : "top-0"
       }`}
     >
-      <div className="mx-auto flex h-14 max-w-[1300px] items-stretch justify-between px-6 md:px-12">
+      <div className="mx-auto flex h-14 max-w-[1300px] items-stretch justify-between px-6 min-[375px]:px-[31px] md:px-16 lg:px-12">
         <p className="hidden self-center text-base font-bold text-midnight md:block">Kia {name}</p>
         <ul className="flex w-full justify-between gap-6 md:w-auto md:justify-end md:gap-10">
           {TABS.map((t) => (

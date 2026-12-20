@@ -84,7 +84,7 @@ export function ParallaxHero({
         aria-hidden
         className="absolute inset-0 bg-[linear-gradient(to_top,rgba(5,20,31,0.92)_0%,rgba(5,20,31,0.3)_55%,rgba(5,20,31,0.52)_100%)]"
       />
-      <div className="relative mx-auto w-full max-w-[1600px] px-6 pb-16 pt-36 md:px-12 md:pb-24">
+      <div className="relative mx-auto w-full max-w-[1600px] px-6 min-[375px]:px-[31px] pb-16 pt-36 md:px-16 lg:px-12 md:pb-24">
         <motion.p
           initial={reduce ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}

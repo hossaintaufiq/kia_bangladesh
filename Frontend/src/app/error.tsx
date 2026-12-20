@@ -4,7 +4,7 @@ import Link from "next/link";
 
 export default function Error({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
-    <main className="flex min-h-[100svh] items-end bg-midnight px-6 pb-16 pt-40 text-white md:px-12 md:pb-24">
+    <main className="flex min-h-[100svh] items-end bg-midnight px-6 min-[375px]:px-[31px] pb-16 pt-40 text-white md:px-16 lg:px-12 md:pb-24">
       <div className="mx-auto w-full max-w-[1600px]">
         <h1 className="text-[clamp(2.2rem,5vw,5rem)] font-light leading-[1.04] tracking-[-0.025em]">
           Something went wrong

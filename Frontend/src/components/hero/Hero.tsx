@@ -87,7 +87,7 @@ export default function Hero() {
       />
 
       <div className="absolute inset-x-0 bottom-0">
-        <div className="mx-auto flex max-w-[1600px] flex-col gap-10 px-6 pb-10 md:px-12 md:pb-14 lg:flex-row lg:items-end lg:justify-between">
+        <div className="mx-auto flex max-w-[1600px] flex-col gap-10 px-6 min-[375px]:px-[31px] pb-10 md:px-16 lg:px-12 md:pb-14 lg:flex-row lg:items-end lg:justify-between">
           <div className="min-h-[15.5rem] max-w-3xl md:min-h-[17rem]" aria-live="polite">
             <AnimatePresence mode="wait">
               {introDone && (

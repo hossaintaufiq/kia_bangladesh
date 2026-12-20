@@ -8,7 +8,8 @@ Website for **Kia Bangladesh** (distributor: Meghna Automobiles Ltd.), with vehi
 - [Current limitations](#current-limitations)
 - [Tech stack](#tech-stack)
 - [Getting started](#getting-started)
-- [Admin panel](#admin-panel)
+- [Admin panel](#admin-panel-cms)
+- [Screen sizes](#screen-sizes)
 - [Scripts](#scripts)
 - [Project structure](#project-structure)
 - [Vehicle media](#vehicle-media)
@@ -79,13 +80,29 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:3000>. Without the backend the site still shows its built-in content, but forms and the admin panel do not work.
+Open <http://localhost:3000>. If sign-in or the forms return "not found" after pulling changes, restart `npm run dev` in `Frontend/` so it reloads its settings.
+
+Without the backend the site still shows its built-in content, but forms and the admin panel do not work.
 
 ## Admin panel (CMS)
 
 Open <http://localhost:3000/admin> and sign in (see [Backend/README.md](Backend/README.md#signing-in)). Changes appear on the website within about half a minute.
 
 It manages vehicles and specifications, brochures, news, the home slideshow, every page's text and pictures, menus, SEO titles, showrooms, service packages, uploads, staff records and the lead inbox.
+
+## Screen sizes
+
+Layouts follow the Kia Web Style Guide 2.0 (`Doc/`, pages 31-34) and work from 320px wide.
+
+| Range | Width | Page side margin |
+| --- | --- | --- |
+| Small (phone) | 375-767px | 31px (24px below 375px) |
+| Medium (tablet) | 768-1023px | 64px |
+| Large and X Large (desktop) | 1024px and up | 48px, unchanged by this table (the guide gives 58px and 80px) |
+
+- Section headings are 26px on phones (guide page 45). Body text stays larger than the guide's 13px so it remains readable.
+- On touch screens, form fields use 16px text so iPhones do not zoom in, and the `tap` class gives small text links a finger-sized hit area.
+- Below 1024px the admin sidebar is a menu opened from the top bar.
 
 ## Scripts
 

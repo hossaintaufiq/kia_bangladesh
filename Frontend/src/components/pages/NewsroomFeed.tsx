@@ -42,7 +42,7 @@ export default function NewsroomFeed() {
   const [lead, ...rest] = filtered;
 
   return (
-    <section className="bg-white px-6 py-20 md:px-12 lg:py-28">
+    <section className="bg-white px-6 min-[375px]:px-[31px] py-20 md:px-16 lg:px-12 lg:py-28">
       <div className="mx-auto max-w-[1600px]">
         {/* Category Filter Tabs */}
         <div
