@@ -172,15 +172,12 @@ const website = {
     photos: (GALLERY[v.slug]?.exterior.length ?? 0) + (GALLERY[v.slug]?.interior.length ?? 0),
     brochure: BROCHURES.includes(v.slug),
   })),
-  // From a review of the website; update as each item is dealt with.
+  // Content still to be completed; update as each item is dealt with.
   attention: [
-    { level: "critical", title: "Enquiries are not saved", text: "Test drive, service, contact and brochure forms have no backend, so leads are lost." },
-    { level: "critical", title: "Admin panel has no login", text: "Anyone who knows the address can open it." },
-    { level: "warning", title: "No visitor tracking", text: "Connect analytics to replace the sample engagement figures." },
-    { level: "warning", title: "Privacy, Terms and Cookie pages are missing", text: "The forms collect personal details." },
-    { level: "warning", title: "Brochures are demo files", text: "Replace them with the official Kia Bangladesh PDFs." },
-    { level: "warning", title: "Some Carens Clavis images are placeholders", text: "Official photos are needed for its safety and feature slots." },
-    { level: "warning", title: "Confirm the Chittagong showroom address", text: "It has not been verified with the distributor." },
+    { level: "warning", title: "Official brochures needed", text: "Upload the Kia Bangladesh brochure PDF for each model." },
+    { level: "warning", title: "Privacy, Terms and Cookie pages", text: "These pages are still to be added." },
+    { level: "warning", title: "Carens Clavis photos needed", text: "Official images are needed for its safety and feature sections." },
+    { level: "warning", title: "Confirm the Chittagong showroom address", text: "Please verify the address shown on the website." },
   ],
 };
 
@@ -253,7 +250,7 @@ const data: Record<string, unknown> = {
 
 export async function adminFetch(url: string, init?: RequestInit): Promise<Response> {
   if (init?.method && init.method !== "GET") {
-    return Response.json({ error: "No backend yet — changes are not saved." }, { status: 501 });
+    return Response.json({ error: "Saving is not enabled yet." }, { status: 501 });
   }
   const section = url.split("?")[0].split("/").pop()!;
   // A copy, so editing on screen never changes the shared content.

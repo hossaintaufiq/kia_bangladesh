@@ -467,7 +467,7 @@ export default function VehiclesManager() {
           {/* Media Overrides Uploader */}
           <div className="border-t border-midnight/15 pt-6">
             <h4 className="text-sm font-bold uppercase tracking-wider text-midnight">
-              Media Overrides (Auto-converts to WebP on VPS SSD)
+              Media Overrides
             </h4>
             <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
               {(["hero", "nav", "cabin", "spotlight", "closing"] as const).map(
