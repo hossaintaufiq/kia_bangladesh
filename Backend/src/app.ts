@@ -5,6 +5,7 @@ import helmet from "helmet";
 import { auth } from "./auth/routes.js";
 import { cms } from "./cms/index.js";
 import { env } from "./config/env.js";
+import { MEDIA_DIR } from "./lib/storage.js";
 import { errorHandler, unknownRoute } from "./middleware/error.js";
 import { site } from "./public/site.js";
 import { health } from "./routes/health.js";
@@ -19,6 +20,7 @@ export function createApp() {
   app.use(express.json({ limit: "1mb" }));
   app.use(cookieParser());
 
+  app.use("/uploads", express.static(MEDIA_DIR, { index: false, maxAge: "7d" }));
   app.use("/api/health", health);
   app.use("/api/admin/auth", auth);
   app.use("/api/admin", cms);

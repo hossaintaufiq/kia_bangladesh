@@ -7,7 +7,7 @@ export const site = Router();
 const bySortOrder = [{ sortOrder: "asc" as const }, { id: "asc" as const }];
 
 site.get("/", async (_req, res) => {
-  const [vehicles, news, heroSlides, showrooms, servicePackages, settings, lists] = await Promise.all([
+  const [vehicles, news, heroSlides, showrooms, servicePackages, settings, lists, brochures] = await Promise.all([
     db.vehicle.findMany({
       where: { status: "published" },
       include: { trims: { orderBy: { sortOrder: "asc" } } },
@@ -19,10 +19,20 @@ site.get("/", async (_req, res) => {
     db.servicePackage.findMany({ where: { status: "published" }, orderBy: bySortOrder }),
     db.setting.findUnique({ where: { key: "site" } }),
     db.contentItem.findMany({ orderBy: bySortOrder }),
+    db.brochure.findMany({ select: { vehicleSlug: true } }),
   ]);
 
   const collections: Record<string, unknown[]> = {};
   for (const item of lists) (collections[item.collection] ??= []).push(item.data);
 
-  res.json({ vehicles, news, heroSlides, showrooms, servicePackages, settings: settings?.value ?? {}, collections });
+  res.json({
+    vehicles,
+    news,
+    heroSlides,
+    showrooms,
+    servicePackages,
+    settings: settings?.value ?? {},
+    collections,
+    brochures: brochures.map((b) => b.vehicleSlug),
+  });
 });

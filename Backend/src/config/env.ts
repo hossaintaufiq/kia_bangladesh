@@ -11,6 +11,8 @@ const schema = z.object({
   JWT_SECRET: z.string().min(32, "must be at least 32 characters"),
   ADMIN_EMAIL: z.email().optional(),
   ADMIN_PASSWORD: z.string().min(8).optional(),
+  UPLOAD_DIR: z.string().default("uploads"),
+  MAX_UPLOAD_MB: z.coerce.number().int().min(1).max(200).default(60),
   DATABASE_URL: z.string().startsWith("postgres", "must be a postgresql:// address"),
 });
 
