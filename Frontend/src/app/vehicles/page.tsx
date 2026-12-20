@@ -4,12 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import Footer from "@/components/sections/Footer";
 import VehiclesDirectory from "@/components/pages/VehiclesDirectory";
+import { PAGE_SEO } from "@/data/site/seo";
 
-export const metadata: Metadata = {
-  title: "Vehicles | Kia Bangladesh",
-  description:
-    "Explore the complete Kia Bangladesh vehicle lineup — SUVs, MPVs, Sedans and Purpose-Built Electric Vehicles with 360° views and full trim specifications.",
-};
+export const metadata: Metadata = PAGE_SEO.vehicles;
 
 export default function VehiclesPage() {
   return (

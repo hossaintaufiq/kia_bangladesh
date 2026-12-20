@@ -12,6 +12,8 @@ import { adminFetch, type Overview } from "@/data/admin";
 import Dashboard from "./Dashboard";
 import TopBar from "./TopBar";
 import Settings from "./Settings";
+import ContentEditor from "./ContentEditor";
+import { SECTIONS } from "@/data/admin-sections";
 import { useProfile } from "./profile";
 
 type OverviewStats = {
@@ -30,7 +32,8 @@ type AdminSection =
   | "newsroom"
   | "content"
   | "users"
-  | "settings";
+  | "settings"
+  | (string & {});
 
 export default function AdminShell() {
   const [section, setSection] = useState<AdminSection>("overview");
@@ -49,22 +52,36 @@ export default function AdminShell() {
       });
   }, []);
 
-  const navItems: { id: AdminSection; label: string; badge?: number }[] = [
-    { id: "overview", label: "Dashboard" },
-    { id: "vehicles", label: "Vehicles & Specs" },
+  const page = (id: string) => ({ id, label: SECTIONS.find((s) => s.id === id)!.label });
+  const badge = (stats?.newTestDrives ?? 0) + (stats?.newServices ?? 0) + (stats?.newInquiries ?? 0);
+  const navGroups: { name: string; items: { id: AdminSection; label: string; badge?: number }[] }[] = [
     {
-      id: "leads",
-      label: "Lead CRM Inbox",
-      badge:
-        (stats?.newTestDrives ?? 0) +
-        (stats?.newServices ?? 0) +
-        (stats?.newInquiries ?? 0),
+      name: "Overview",
+      items: [
+        { id: "overview", label: "Dashboard" },
+        { id: "leads", label: "Lead CRM Inbox", badge },
+      ],
     },
-    { id: "newsroom", label: "Newsroom" },
-    { id: "content", label: "Site Content & Settings" },
-    { id: "users", label: "Users & RBAC" },
+    {
+      name: "Catalogue",
+      items: [{ id: "vehicles", label: "Vehicles & Specs" }, page("brochures"), { id: "newsroom", label: "Newsroom" }],
+    },
+    { name: "Pages", items: ["home", "brand", "discover", "design", "innovation", "service"].map(page) },
+    {
+      name: "Website",
+      items: [
+        { id: "content", label: "Site Content & Settings" },
+        page("navigation"),
+        page("booking"),
+        page("seo"),
+        page("media"),
+        { id: "users", label: "Users & RBAC" },
+      ],
+    },
   ];
+  const navItems = navGroups.flatMap((g) => g.items);
   const title = navItems.find((i) => i.id === section)?.label ?? "Settings";
+  const editor = SECTIONS.find((s) => s.id === section);
 
   return (
     <div className="flex h-screen overflow-hidden bg-stone text-midnight">
@@ -79,15 +96,18 @@ export default function AdminShell() {
           </p>
         </div>
 
-        <nav className="flex-1 space-y-1 px-3 py-6">
-          {navItems.map((item) => {
+        <nav className="flex-1 px-3 py-4">
+          {navGroups.map((group) => (
+            <div key={group.name} className="mb-4">
+              <p className="px-4 pb-1 text-[11px] font-bold uppercase tracking-widest text-white/45">{group.name}</p>
+          {group.items.map((item) => {
               const active = section === item.id;
               return (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => setSection(item.id)}
-                  className={`flex w-full items-center justify-between px-4 py-3 text-left text-sm transition-colors ${
+                  className={`flex w-full items-center justify-between px-4 py-2 text-left text-sm transition-colors ${
                     active
                       ? "border-l-2 border-kia-red bg-white/10 font-bold text-white"
                       : "border-l-2 border-transparent font-light text-white/70 hover:bg-white/5 hover:text-white"
@@ -102,6 +122,8 @@ export default function AdminShell() {
                 </button>
               );
             })}
+            </div>
+          ))}
         </nav>
 
       </aside>
@@ -118,6 +140,7 @@ export default function AdminShell() {
           {section === "content" && <SiteContentManager />}
           {section === "users" && <UsersManager />}
           {section === "settings" && <Settings profile={profile} />}
+          {editor && <ContentEditor key={editor.id} section={editor} />}
         </main>
       </div>
     </div>
