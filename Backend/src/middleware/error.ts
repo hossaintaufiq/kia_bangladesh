@@ -1,13 +1,23 @@
 import type { ErrorRequestHandler, RequestHandler } from "express";
+import { Prisma } from "../generated/prisma/client.js";
 import { HttpError } from "../lib/errors.js";
 
 export const unknownRoute: RequestHandler = (_req, res) => {
   res.status(404).json({ error: "Not found." });
 };
 
+/** Turns the database errors a person can act on into plain messages. */
+function fromDatabase(err: unknown) {
+  if (!(err instanceof Prisma.PrismaClientKnownRequestError)) return null;
+  if (err.code === "P2002") return new HttpError(409, "That value is already in use. Choose another one.");
+  if (err.code === "P2025") return new HttpError(404, "Item not found.");
+  return null;
+}
+
 export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
-  if (err instanceof HttpError) {
-    res.status(err.status).json({ error: err.message });
+  const known = err instanceof HttpError ? err : fromDatabase(err);
+  if (known) {
+    res.status(known.status).json({ error: known.message });
     return;
   }
   // Errors raised by Express itself (bad JSON, body too large) carry a status.
