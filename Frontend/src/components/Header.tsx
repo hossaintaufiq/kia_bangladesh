@@ -11,7 +11,7 @@ import {
 } from "framer-motion";
 import Logo from "./Logo";
 import VehiclesMenu from "./VehiclesMenu";
-import { NAV, NAV_LEFT, NAV_RIGHT } from "@/lib/content";
+import { useSite } from "./SiteProvider";
 import type { VehicleCategory } from "@/data/vehicles/types";
 
 export type MenuVehicle = {
@@ -22,6 +22,10 @@ export type MenuVehicle = {
 };
 
 export default function Header({ vehicles: models }: { vehicles: MenuVehicle[] }) {
+  const { nav: NAV } = useSite();
+  // Kia WSG: the menu is split either side of the logo.
+  const NAV_LEFT = NAV.slice(0, Math.ceil(NAV.length / 2));
+  const NAV_RIGHT = NAV.slice(NAV_LEFT.length);
   const { scrollY } = useScroll();
   const [solid, setSolid] = useState(false);
   const [hidden, setHidden] = useState(false);

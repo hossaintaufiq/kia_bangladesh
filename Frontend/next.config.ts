@@ -19,6 +19,10 @@ const nextConfig: NextConfig = {
     return [
       { source: "/api/admin/:path*", destination: `${BACKEND_URL}/api/admin/:path*` },
       { source: "/uploads/:path*", destination: `${BACKEND_URL}/uploads/:path*` },
+      // The website's forms and visit counter.
+      { source: "/api/leads/:form", destination: `${BACKEND_URL}/api/public/forms/:form` },
+      { source: "/api/brochure", destination: `${BACKEND_URL}/api/public/forms/brochure` },
+      { source: "/api/track", destination: `${BACKEND_URL}/api/public/track` },
     ];
   },
 };

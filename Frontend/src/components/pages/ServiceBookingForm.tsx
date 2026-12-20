@@ -1,8 +1,8 @@
 "use client";
 
+import { useSite } from "@/components/SiteProvider";
+
 import { useState } from "react";
-import { VEHICLES } from "@/data/vehicles";
-import { KIA_BD } from "@/data/kia-bd";
 
 const SERVICE_TYPES = [
   "Periodic Maintenance (My Convenience)",
@@ -13,6 +13,7 @@ const SERVICE_TYPES = [
 ] as const;
 
 export default function ServiceBookingForm() {
+  const { vehicles: VEHICLES, company: KIA_BD } = useSite();
   const [model, setModel] = useState(VEHICLES[0].name);
   const [serviceType, setServiceType] = useState<string>(SERVICE_TYPES[0]);
   const [date, setDate] = useState("");

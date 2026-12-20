@@ -1,15 +1,15 @@
 "use client";
 
+import { useSite } from "@/components/SiteProvider";
+
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { VEHICLES } from "@/data/vehicles";
-import { vehicleAssets } from "@/data/vehicles/assets";
-import { KIA_BD } from "@/data/kia-bd";
-import { TIME_SLOTS } from "@/data/site/booking";
+import { vehicleImage } from "@/lib/site-content";
 
 export default function TestDriveBooking() {
+  const { vehicles: VEHICLES, company: KIA_BD, timeSlots: TIME_SLOTS } = useSite();
   const searchParams = useSearchParams();
   const requested = searchParams.get("model");
   const initialSlug =
@@ -28,7 +28,6 @@ export default function TestDriveBooking() {
 
   const selectedVehicle =
     VEHICLES.find((v) => v.slug === slug) ?? VEHICLES[0];
-  const assets = vehicleAssets(selectedVehicle.slug);
   const activeTrimName =
     trim && selectedVehicle.specs.trims.some((t) => t.name === trim)
       ? trim
@@ -79,7 +78,7 @@ export default function TestDriveBooking() {
         <div className="space-y-8 lg:col-span-5">
           <div className="relative aspect-[16/10] w-full overflow-hidden bg-midnight">
             <Image
-              src={assets.image("hero")}
+              src={vehicleImage(selectedVehicle, "hero")}
               alt={selectedVehicle.heroAlt}
               fill
               sizes="(min-width: 1024px) 42vw, 100vw"

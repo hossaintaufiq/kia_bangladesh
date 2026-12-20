@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Footer from "@/components/sections/Footer";
-import { PILLARS, SIGNATURES } from "@/data/site/design";
-import { PAGE_SEO } from "@/data/site/seo";
+import { getSite, pageSeo } from "@/lib/cms";
 
-export const metadata: Metadata = PAGE_SEO.design;
+export const generateMetadata = (): Promise<Metadata> => pageSeo("design");
 
-export default function DesignPage() {
+export default async function DesignPage() {
+  const { designPillars: PILLARS, signatures: SIGNATURES } = await getSite();
   return (
     <main>
       {/* Hero */}

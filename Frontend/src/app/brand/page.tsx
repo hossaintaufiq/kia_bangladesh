@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Footer from "@/components/sections/Footer";
 import BrandExperience from "@/components/pages/BrandExperience";
-import { PAGE_SEO } from "@/data/site/seo";
+import { pageSeo } from "@/lib/cms";
 
-export const metadata: Metadata = PAGE_SEO.brand;
+export const generateMetadata = (): Promise<Metadata> => pageSeo("brand");
 
 export default function BrandPage() {
   return (

@@ -1,14 +1,15 @@
 "use client";
 
+import { useSite } from "@/components/SiteProvider";
+
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { KIA_EASE, ParallaxHero, Reveal } from "@/components/MotionPrimitives";
-import { KIA_BD } from "@/data/kia-bd";
-import { HERITAGE, DESIGN_PILLARS, INNOVATION_PILLARS } from "@/data/site/discover";
 
 export default function DiscoverKiaExperience() {
+  const { company: KIA_BD, heritage: HERITAGE, discoverDesign: DESIGN_PILLARS, discoverInnovation: INNOVATION_PILLARS } = useSite();
   const [activeYear, setActiveYear] = useState(4); // Highlight 2024 BD milestone or let user explore all
   const [activeDesign, setActiveDesign] = useState(0);
   const [activeInno, setActiveInno] = useState(0);

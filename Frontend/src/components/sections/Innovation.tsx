@@ -1,12 +1,14 @@
 "use client";
 
+import { useSite } from "@/components/SiteProvider";
+
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ITEMS } from "@/data/site/home-innovation";
 
 export default function Innovation() {
+  const { homeInnovation: ITEMS } = useSite();
   const [active, setActive] = useState(0);
 
   return (

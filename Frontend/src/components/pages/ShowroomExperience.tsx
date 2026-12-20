@@ -1,14 +1,14 @@
 "use client";
 
+import { useSite } from "@/components/SiteProvider";
+
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { KIA_EASE, ParallaxHero, Reveal } from "@/components/MotionPrimitives";
 import ContactForm from "@/components/pages/ContactForm";
-import { KIA_BD, SHOWROOMS } from "@/data/kia-bd";
-import { VEHICLES } from "@/data/vehicles";
-import { vehicleAssets } from "@/data/vehicles/assets";
+import { vehicleImage } from "@/lib/site-content";
 
 const VISIT_MODES = [
   {
@@ -41,6 +41,7 @@ const VISIT_MODES = [
 ];
 
 export default function ShowroomExperience() {
+  const { company: KIA_BD, showrooms: SHOWROOMS, vehicles: VEHICLES } = useSite();
   const [activeVisit, setActiveVisit] = useState(0);
   const visit = VISIT_MODES[activeVisit];
   const [city, setCity] = useState(0);
@@ -300,7 +301,6 @@ export default function ShowroomExperience() {
 
           <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {VEHICLES.map((v, i) => {
-              const a = vehicleAssets(v.slug);
               return (
                 <Reveal key={v.slug} delay={i * 0.04}>
                   <Link
@@ -317,7 +317,7 @@ export default function ShowroomExperience() {
                     </div>
                     <div className="relative my-6 flex h-[108px] items-center justify-center">
                       <Image
-                        src={a.image("nav")}
+                        src={vehicleImage(v, "nav")}
                         alt={`Kia ${v.name}`}
                         width={220}
                         height={96}

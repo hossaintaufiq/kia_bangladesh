@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CARDS } from "@/data/site/home-brand";
+import { getSite } from "@/lib/cms";
 
-export default function Brand() {
+export default async function Brand() {
+  const { brandCards: CARDS } = await getSite();
   return (
     <section className="bg-white px-6 py-28 md:px-12 lg:py-44">
       <div className="mx-auto max-w-[1600px]">

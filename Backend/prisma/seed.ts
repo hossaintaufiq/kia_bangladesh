@@ -59,10 +59,10 @@ for (const collection of data.collections) {
   );
 }
 
-const websiteBrochures = path.resolve("../Frontend/brochures");
+const starterBrochures = path.resolve("prisma/brochures");
 await fill("brochures", () => db.brochure.count(), async () => {
   for (const slug of data.brochures as string[]) {
-    const source = path.join(websiteBrochures, `${slug}.pdf`);
+    const source = path.join(starterBrochures, `${slug}.pdf`);
     if (!existsSync(source)) continue;
     copyFileSync(source, brochurePath(slug));
     await db.brochure.create({

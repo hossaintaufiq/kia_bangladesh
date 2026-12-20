@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Brochure from "./Brochure";
-import { BROCHURES } from "@/data/vehicles/brochures";
+import { getSite } from "@/lib/cms";
 
 const ICONS = {
   brochure: "M6 3h9l4 4v14H6V3Zm9 0v4h4M9 11h7M9 14h7M9 17h7",
@@ -11,14 +11,14 @@ const ICONS = {
 };
 
 /** Car Information links under the hero (Kia WSG, product page). */
-export default function CarInformation({ slug, name }: { slug: string; name: string }) {
+export default async function CarInformation({ slug, name }: { slug: string; name: string }) {
   const links = [
     { icon: ICONS.drive, label: "Request a Test Drive", href: `/test-drive?model=${slug}` },
     { icon: ICONS.dealer, label: "Find a Dealer", href: "/showroom#locations" },
     { icon: ICONS.quote, label: "Request a Quote", href: "/showroom#contact" },
     { icon: ICONS.warranty, label: "Warranty", href: "/service#warranty" },
   ];
-  const brochure = BROCHURES.includes(slug);
+  const brochure = (await getSite()).brochures.includes(slug);
   const item =
     "group flex w-full cursor-pointer items-center gap-5 py-5 text-sm font-bold text-midnight md:flex-col md:gap-4 md:py-9 md:text-center";
   const content = (icon: string, label: string) => (

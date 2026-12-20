@@ -13,6 +13,7 @@ const schema = z.object({
   ADMIN_PASSWORD: z.string().min(8).optional(),
   UPLOAD_DIR: z.string().default("uploads"),
   MAX_UPLOAD_MB: z.coerce.number().int().min(1).max(200).default(60),
+  TRUST_PROXY: z.string().default("loopback"),
   DATABASE_URL: z.string().startsWith("postgres", "must be a postgresql:// address"),
 });
 

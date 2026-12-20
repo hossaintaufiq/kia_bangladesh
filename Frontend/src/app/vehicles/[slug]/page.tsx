@@ -2,26 +2,30 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import VehiclePage from "@/components/vehicle/VehiclePage";
-import { VEHICLES, getVehicle } from "@/data/vehicles";
+import NewModelPage from "@/components/vehicle/NewModelPage";
+import { getSite } from "@/lib/cms";
+import { hasBuiltInMedia } from "@/lib/site-content";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return VEHICLES.map((v) => ({ slug: v.slug }));
+const findVehicle = async (slug: string) => (await getSite()).vehicles.find((v) => v.slug === slug);
+
+export async function generateStaticParams() {
+  return (await getSite()).vehicles.map((v) => ({ slug: v.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const v = getVehicle(slug);
+  const v = await findVehicle(slug);
   if (!v) return {};
   return { title: `Kia ${v.name} | Kia Bangladesh`, description: v.metaDescription };
 }
 
 async function Vehicle({ params }: Props) {
   const { slug } = await params;
-  const v = getVehicle(slug);
+  const v = await findVehicle(slug);
   if (!v) notFound();
-  return <VehiclePage vehicle={v} />;
+  return hasBuiltInMedia(v.slug) ? <VehiclePage vehicle={v} /> : <NewModelPage vehicle={v} />;
 }
 
 // Reading params happens inside Suspense so every listed vehicle is prerendered

@@ -76,6 +76,9 @@ collections.delete("/:key/:id", async (req, res) => {
   if (list.fixed) throw new HttpError(400, "Entries in this list cannot be deleted.");
   const { id } = parse(idParam, req.params);
   await stored(req.params.key, id);
+  if ((await db.contentItem.count({ where: { collection: req.params.key } })) <= 1) {
+    throw new HttpError(400, "Keep at least one entry in this list.");
+  }
   await db.contentItem.delete({ where: { id } });
   res.json({ ok: true });
 });

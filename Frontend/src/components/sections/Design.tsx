@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { TILES } from "@/data/site/home-design";
+import { getSite } from "@/lib/cms";
 import type { Tile } from "@/data/site/home-design";
 
 function TileLink({ tile }: { tile: Tile }) {
@@ -27,7 +27,8 @@ function TileLink({ tile }: { tile: Tile }) {
   );
 }
 
-export default function Design() {
+export default async function Design() {
+  const { designTiles: TILES } = await getSite();
   return (
     <section className="bg-stone px-6 py-28 md:px-12 lg:py-44">
       <div className="mx-auto max-w-[1600px]">

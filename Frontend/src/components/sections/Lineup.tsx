@@ -1,14 +1,16 @@
 "use client";
 
+import { useSite } from "@/components/SiteProvider";
+
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { VEHICLES } from "@/data/vehicles";
-import { vehicleAssets } from "@/data/vehicles/assets";
+import { vehicleImage } from "@/lib/site-content";
 
 const PAGE_SIZE = 4;
 
 export default function Lineup() {
+  const { vehicles: VEHICLES } = useSite();
   const [page, setPage] = useState(0);
   const [active, setActive] = useState(0);
 
@@ -101,7 +103,6 @@ export default function Lineup() {
         <div className="flex flex-col gap-3 md:h-[78svh] md:min-h-[580px] md:max-h-[820px] md:flex-row md:gap-2">
           {visible.map((v, i) => {
             const on = activeIdx === i;
-            const a = vehicleAssets(v.slug);
             return (
               <article
                 key={v.slug}
@@ -112,7 +113,7 @@ export default function Lineup() {
                 className="group relative aspect-[4/5] min-w-0 basis-0 cursor-pointer overflow-hidden bg-midnight text-white transition-[flex-grow] duration-[900ms] ease-premium motion-reduce:transition-none md:aspect-auto"
               >
                 <Image
-                  src={a.image("hero")}
+                  src={vehicleImage(v, "hero")}
                   alt={v.heroAlt}
                   fill
                   sizes="(min-width: 768px) 60vw, 100vw"
