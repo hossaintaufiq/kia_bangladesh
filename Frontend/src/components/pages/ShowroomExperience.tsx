@@ -70,7 +70,7 @@ export default function ShowroomExperience() {
       </ParallaxHero>
 
       {/* For Test Drive, Purchase or Service — Animated Interactive Selector */}
-      <section className="bg-white px-6 py-24 md:px-12 lg:py-36">
+      <section className="bg-white px-6 min-[375px]:px-[31px] py-24 md:px-16 lg:px-12 lg:py-36">
         <div className="mx-auto max-w-[1600px]">
           <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
@@ -155,7 +155,7 @@ export default function ShowroomExperience() {
       {/* Showroom locations: one screen tall on desktop */}
       <section
         id="locations"
-        className="bg-stone px-6 py-20 md:px-12 lg:flex lg:h-[100svh] lg:min-h-[640px] lg:flex-col lg:pb-8 lg:pt-[108px]"
+        className="bg-stone px-6 min-[375px]:px-[31px] py-20 md:px-16 lg:px-12 lg:flex lg:h-[100svh] lg:min-h-[640px] lg:flex-col lg:pb-8 lg:pt-[108px]"
       >
         <div className="mx-auto grid w-full max-w-[1600px] gap-12 lg:min-h-0 lg:flex-1 lg:grid-cols-12 lg:grid-rows-1 lg:gap-16">
           <Reveal className="lg:col-span-6 lg:flex lg:min-h-0 lg:flex-col lg:justify-center lg:overflow-y-auto">
@@ -283,14 +283,14 @@ export default function ShowroomExperience() {
       </section>
 
       {/* Models Available to Experience in Showroom */}
-      <section className="bg-midnight px-6 py-24 text-white md:px-12 lg:py-32">
+      <section className="bg-midnight px-6 min-[375px]:px-[31px] py-24 text-white md:px-16 lg:px-12 lg:py-32">
         <div className="mx-auto max-w-[1600px]">
           <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-white/60">
                 In the Showroom
               </p>
-              <h2 className="mt-3 text-[clamp(2rem,3.6vw,3.3rem)] font-light leading-[1.08] tracking-[-0.02em]">
+              <h2 className="mt-3 text-[clamp(1.625rem,3.6vw,3.3rem)] font-light leading-[1.08] tracking-[-0.02em]">
                 Explore the Kia Bangladesh lineup
               </h2>
             </div>
@@ -308,7 +308,7 @@ export default function ShowroomExperience() {
                     className="group flex h-full flex-col justify-between border border-white/15 bg-white/[0.03] p-6 transition-colors hover:border-white/40 hover:bg-white/[0.07]"
                   >
                     <div>
-                      <span className="text-[10px] font-bold uppercase tracking-widest text-white/60">
+                      <span className="text-[11px] font-bold uppercase tracking-widest text-white/60">
                         {v.category}
                       </span>
                       <h3 className="mt-1 text-2xl font-light tracking-tight">
@@ -336,13 +336,13 @@ export default function ShowroomExperience() {
       </section>
 
       {/* Contact Us — "Tell Us How to Reach You" */}
-      <section id="contact" className="bg-white px-6 py-24 md:px-12 lg:py-36">
+      <section id="contact" className="bg-white px-6 min-[375px]:px-[31px] py-24 md:px-16 lg:px-12 lg:py-36">
         <div className="mx-auto grid max-w-[1600px] gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-4">
             <p className="text-xs font-bold uppercase tracking-widest text-kia-red">
               Contact Us
             </p>
-            <h2 className="mt-3 text-[clamp(2rem,3.4vw,3.1rem)] font-light leading-[1.08] tracking-[-0.02em]">
+            <h2 className="mt-3 text-[clamp(1.625rem,3.4vw,3.1rem)] font-light leading-[1.08] tracking-[-0.02em]">
               Tell us how to reach you
             </h2>
             <p className="mt-4 text-base font-light leading-relaxed text-midnight/75">

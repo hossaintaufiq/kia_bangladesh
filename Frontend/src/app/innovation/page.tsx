@@ -24,7 +24,7 @@ export default async function InnovationPage() {
           aria-hidden
           className="absolute inset-0 bg-[linear-gradient(to_top,rgba(5,20,31,0.94)_0%,rgba(5,20,31,0.45)_55%,rgba(5,20,31,0.65)_100%)]"
         />
-        <div className="relative mx-auto w-full max-w-[1600px] px-6 pb-16 pt-36 md:px-12 md:pb-24">
+        <div className="relative mx-auto w-full max-w-[1600px] px-6 min-[375px]:px-[31px] pb-16 pt-36 md:px-16 lg:px-12 md:pb-24">
           <p className="text-xs font-bold uppercase tracking-widest text-white/70">
             Plan S · Technology &amp; Electrification
           </p>
@@ -40,7 +40,7 @@ export default async function InnovationPage() {
       </section>
 
       {/* Four Innovation Pillars */}
-      <section className="bg-white px-6 py-24 md:px-12 lg:py-36">
+      <section className="bg-white px-6 min-[375px]:px-[31px] py-24 md:px-16 lg:px-12 lg:py-36">
         <div className="mx-auto max-w-[1600px] space-y-28 lg:space-y-36">
           {PILLARS.map((p, idx) => (
             <article
@@ -66,7 +66,7 @@ export default async function InnovationPage() {
                 <p className="text-xs font-bold uppercase tracking-widest text-kia-red">
                   {p.eyebrow}
                 </p>
-                <h2 className="mt-3 text-[clamp(2rem,3.4vw,3.2rem)] font-light leading-[1.08] tracking-[-0.02em] text-midnight">
+                <h2 className="mt-3 text-[clamp(1.625rem,3.4vw,3.2rem)] font-light leading-[1.08] tracking-[-0.02em] text-midnight">
                   {p.title}
                 </h2>
                 <p className="mt-5 text-lg font-light leading-relaxed text-midnight/80">
@@ -90,13 +90,13 @@ export default async function InnovationPage() {
       </section>
 
       {/* Featured Innovators Strip */}
-      <section className="bg-stone px-6 py-24 md:px-12">
+      <section className="bg-stone px-6 min-[375px]:px-[31px] py-24 md:px-16 lg:px-12">
         <div className="mx-auto flex max-w-[1600px] flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-ash">
               Experience It First-Hand
             </p>
-            <h2 className="mt-2 text-[clamp(2rem,3.4vw,3.2rem)] font-light leading-tight tracking-tight">
+            <h2 className="mt-2 text-[clamp(1.625rem,3.4vw,3.2rem)] font-light leading-tight tracking-tight">
               Explore our hybrid, ADAS and electric pioneers
             </h2>
           </div>

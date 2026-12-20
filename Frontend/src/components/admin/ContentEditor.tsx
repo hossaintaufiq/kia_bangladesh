@@ -106,7 +106,7 @@ export default function ContentEditor({ section }: { section: string }) {
           </div>
           <ul className="divide-y divide-midnight/10">
             {list.items.map((item, i) => (
-              <li key={item.id} className="flex items-center gap-4 px-5 py-3">
+              <li key={item.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3">
                 {typeof item.data.image === "string" && (
                   <span className="relative block h-14 w-20 shrink-0 bg-stone">
                     <Image src={item.data.image} alt="" fill sizes="160px" unoptimized className="object-cover" />
@@ -116,7 +116,7 @@ export default function ContentEditor({ section }: { section: string }) {
                   <span className="block truncate text-sm font-bold">{nameOf(item.data)}</span>
                   <span className="block truncate text-xs text-ash">{summaryOf(item.data)}</span>
                 </span>
-                <span className="flex items-center gap-3 text-sm">
+                <span className="flex w-full items-center justify-end gap-3 text-sm sm:w-auto">
                   <button type="button" aria-label="Move up" disabled={i === 0} onClick={() => move(list, i, -1)} className="disabled:opacity-25">
                     ↑
                   </button>

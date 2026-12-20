@@ -68,7 +68,7 @@ export default function Header({ vehicles: models }: { vehicles: MenuVehicle[] }
           vehicles ? "" : solid || menu ? "bg-midnight/80 backdrop-blur-xl" : "bg-transparent"
         }`}
       >
-        <div className="mx-auto flex h-[72px] max-w-[1600px] items-center justify-between px-6 xl:grid xl:grid-cols-[1fr_auto_1fr] md:h-[84px] md:px-12">
+        <div className="mx-auto flex h-[72px] max-w-[1600px] items-center justify-between px-6 min-[375px]:px-[31px] xl:grid xl:grid-cols-[1fr_auto_1fr] md:h-[84px] md:px-16 lg:px-12">
           <button
             type="button"
             aria-label={pathname === "/" ? "Kia, back to top" : "Kia, home"}

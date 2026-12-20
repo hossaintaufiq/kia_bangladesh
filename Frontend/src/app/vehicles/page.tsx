@@ -25,7 +25,7 @@ export default function VehiclesPage() {
           aria-hidden
           className="absolute inset-0 bg-[linear-gradient(to_top,rgba(5,20,31,0.88)_0%,rgba(5,20,31,0.25)_55%,rgba(5,20,31,0.45)_100%)]"
         />
-        <div className="relative mx-auto w-full max-w-[1600px] px-6 pb-16 pt-36 md:px-12 md:pb-24">
+        <div className="relative mx-auto w-full max-w-[1600px] px-6 min-[375px]:px-[31px] pb-16 pt-36 md:px-16 lg:px-12 md:pb-24">
           <p className="text-xs font-bold uppercase tracking-widest text-white/70">
             Kia Bangladesh Showroom
           </p>

@@ -12,7 +12,7 @@ export default function Innovation() {
   const [active, setActive] = useState(0);
 
   return (
-    <section className="relative overflow-hidden bg-midnight px-6 py-28 text-white md:px-12 lg:py-44">
+    <section className="relative overflow-hidden bg-midnight px-6 min-[375px]:px-[31px] py-28 text-white md:px-16 lg:px-12 lg:py-44">
       <Image
         src="/kia/innovation-background.png"
         alt=""

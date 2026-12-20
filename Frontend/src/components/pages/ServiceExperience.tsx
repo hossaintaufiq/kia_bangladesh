@@ -35,7 +35,7 @@ export default function ServiceExperience() {
       </ParallaxHero>
 
       {/* Interactive C-A-R-E Promise to Care Section */}
-      <section className="bg-white px-6 py-24 md:px-12 lg:py-36">
+      <section className="bg-white px-6 min-[375px]:px-[31px] py-24 md:px-16 lg:px-12 lg:py-36">
         <div className="mx-auto max-w-[1600px]">
           <Reveal className="grid gap-8 lg:grid-cols-12">
             <div className="lg:col-span-6">
@@ -150,7 +150,7 @@ export default function ServiceExperience() {
       </section>
 
       {/* My Convenience Maintenance Packages */}
-      <section id="packages" className="bg-stone px-6 py-24 md:px-12 lg:py-36">
+      <section id="packages" className="bg-stone px-6 min-[375px]:px-[31px] py-24 md:px-16 lg:px-12 lg:py-36">
         <div className="mx-auto max-w-[1600px]">
           <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
@@ -242,7 +242,7 @@ export default function ServiceExperience() {
       </section>
 
       {/* Official Kia Bangladesh Warranty */}
-      <section id="warranty" className="bg-white px-6 py-24 md:px-12 lg:py-36">
+      <section id="warranty" className="bg-white px-6 min-[375px]:px-[31px] py-24 md:px-16 lg:px-12 lg:py-36">
         <div className="mx-auto grid max-w-[1600px] gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-5">
             <p className="text-xs font-bold uppercase tracking-widest text-kia-red">
@@ -289,7 +289,7 @@ export default function ServiceExperience() {
       </section>
 
       {/* Genuine Parts Dark Showcase */}
-      <section id="parts" className="bg-midnight px-6 py-24 text-white md:px-12 lg:py-32">
+      <section id="parts" className="bg-midnight px-6 min-[375px]:px-[31px] py-24 text-white md:px-16 lg:px-12 lg:py-32">
         <div className="mx-auto max-w-[1600px]">
           <Reveal className="max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-widest text-white/60">
@@ -323,13 +323,13 @@ export default function ServiceExperience() {
       </section>
 
       {/* Online Service Appointment Booking */}
-      <section id="booking" className="bg-stone px-6 py-24 md:px-12 lg:py-36">
+      <section id="booking" className="bg-stone px-6 min-[375px]:px-[31px] py-24 md:px-16 lg:px-12 lg:py-36">
         <div className="mx-auto grid max-w-[1600px] gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-4">
             <p className="text-xs font-bold uppercase tracking-widest text-kia-red">
               Authorized Service Centre
             </p>
-            <h2 className="mt-3 text-[clamp(2rem,3.4vw,3.1rem)] font-light leading-[1.08] tracking-[-0.02em]">
+            <h2 className="mt-3 text-[clamp(1.625rem,3.4vw,3.1rem)] font-light leading-[1.08] tracking-[-0.02em]">
               Book your service appointment
             </h2>
             <p className="mt-4 text-base font-light leading-relaxed text-midnight/75">

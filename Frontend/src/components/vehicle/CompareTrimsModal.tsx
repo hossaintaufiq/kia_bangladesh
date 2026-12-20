@@ -94,7 +94,7 @@ export default function CompareTrimsModal({
       className="fixed inset-0 z-[60] flex flex-col bg-white text-midnight"
     >
       {/* Top header */}
-      <div className="border-b border-midnight/15 bg-white px-6 py-5 md:px-12">
+      <div className="border-b border-midnight/15 bg-white px-6 min-[375px]:px-[31px] py-5 md:px-16 lg:px-12">
         <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-6">
             <button
@@ -147,7 +147,7 @@ export default function CompareTrimsModal({
       </div>
 
       {/* Scrollable comparison matrix */}
-      <div className="flex-1 overflow-auto px-6 pb-16 md:px-12">
+      <div className="flex-1 overflow-auto px-6 min-[375px]:px-[31px] pb-16 md:px-16 lg:px-12">
         <div className="mx-auto max-w-[1600px]">
           <div className="min-w-[720px]">
             {/* Sticky trim headers */}

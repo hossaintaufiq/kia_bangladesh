@@ -24,7 +24,7 @@ export default async function DesignPage() {
           aria-hidden
           className="absolute inset-0 bg-[linear-gradient(to_top,rgba(5,20,31,0.9)_0%,rgba(5,20,31,0.25)_55%,rgba(5,20,31,0.45)_100%)]"
         />
-        <div className="relative mx-auto w-full max-w-[1600px] px-6 pb-16 pt-36 md:px-12 md:pb-24">
+        <div className="relative mx-auto w-full max-w-[1600px] px-6 min-[375px]:px-[31px] pb-16 pt-36 md:px-16 lg:px-12 md:pb-24">
           <p className="text-xs font-bold uppercase tracking-widest text-white/70">
             Opposites United
           </p>
@@ -40,7 +40,7 @@ export default async function DesignPage() {
       </section>
 
       {/* Five Pillars */}
-      <section id="opposites-united" className="bg-white px-6 py-24 md:px-12 lg:py-36">
+      <section id="opposites-united" className="bg-white px-6 min-[375px]:px-[31px] py-24 md:px-16 lg:px-12 lg:py-36">
         <div className="mx-auto max-w-[1600px]">
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
@@ -80,7 +80,7 @@ export default async function DesignPage() {
       </section>
 
       {/* Creators & Nature Editorial Grid */}
-      <section id="creators" className="bg-stone px-6 py-24 md:px-12 lg:py-36">
+      <section id="creators" className="bg-stone px-6 min-[375px]:px-[31px] py-24 md:px-16 lg:px-12 lg:py-36">
         <div className="mx-auto max-w-[1600px] space-y-24">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="relative aspect-[16/10] overflow-hidden bg-midnight lg:col-span-7">
@@ -96,7 +96,7 @@ export default async function DesignPage() {
               <p className="text-xs font-bold uppercase tracking-widest text-ash">
                 Meet the Creators
               </p>
-              <h2 className="mt-3 text-[clamp(2rem,3.4vw,3.2rem)] font-light leading-[1.08] tracking-[-0.02em]">
+              <h2 className="mt-3 text-[clamp(1.625rem,3.4vw,3.2rem)] font-light leading-[1.08] tracking-[-0.02em]">
                 Global studios, one unmistakable voice
               </h2>
               <p className="mt-5 text-lg font-light leading-relaxed text-midnight/80">
@@ -116,7 +116,7 @@ export default async function DesignPage() {
               <p className="text-xs font-bold uppercase tracking-widest text-ash">
                 Inspiration from Nature
               </p>
-              <h2 className="mt-3 text-[clamp(2rem,3.4vw,3.2rem)] font-light leading-[1.08] tracking-[-0.02em]">
+              <h2 className="mt-3 text-[clamp(1.625rem,3.4vw,3.2rem)] font-light leading-[1.08] tracking-[-0.02em]">
                 Honest palettes and tactile serenity
               </h2>
               <p className="mt-5 text-lg font-light leading-relaxed text-midnight/80">
@@ -139,7 +139,7 @@ export default async function DesignPage() {
       </section>
 
       {/* Design Signatures */}
-      <section id="exhibition" className="bg-white px-6 py-24 md:px-12 lg:py-36">
+      <section id="exhibition" className="bg-white px-6 min-[375px]:px-[31px] py-24 md:px-16 lg:px-12 lg:py-36">
         <div className="mx-auto max-w-[1600px]">
           <div className="relative aspect-[16/9] w-full overflow-hidden bg-midnight md:aspect-[21/9]">
             <Image
@@ -157,7 +157,7 @@ export default async function DesignPage() {
               <p className="text-xs font-bold uppercase tracking-widest text-white/70">
                 Design Exhibition
               </p>
-              <h2 className="mt-2 max-w-2xl text-[clamp(2rem,3.6vw,3.4rem)] font-light leading-tight tracking-tight">
+              <h2 className="mt-2 max-w-2xl text-[clamp(1.625rem,3.6vw,3.4rem)] font-light leading-tight tracking-tight">
                 Where art, light and mobility converge
               </h2>
             </div>

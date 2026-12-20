@@ -30,7 +30,7 @@ function TileLink({ tile }: { tile: Tile }) {
 export default async function Design() {
   const { designTiles: TILES } = await getSite();
   return (
-    <section className="bg-stone px-6 py-28 md:px-12 lg:py-44">
+    <section className="bg-stone px-6 min-[375px]:px-[31px] py-28 md:px-16 lg:px-12 lg:py-44">
       <div className="mx-auto max-w-[1600px]">
         <div className="mb-14 grid gap-8 md:mb-20 lg:grid-cols-12">
           <h2 className="text-[clamp(2.2rem,4.4vw,4.4rem)] font-light leading-[1.04] tracking-[-0.022em] lg:col-span-7">

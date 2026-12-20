@@ -36,7 +36,7 @@ export default function DiscoverKiaExperience() {
       </ParallaxHero>
 
       {/* Kia in Bangladesh Overview */}
-      <section className="bg-white px-6 py-24 md:px-12 lg:py-36">
+      <section className="bg-white px-6 min-[375px]:px-[31px] py-24 md:px-16 lg:px-12 lg:py-36">
         <div className="mx-auto max-w-[1600px]">
           <Reveal className="grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
@@ -99,7 +99,7 @@ export default function DiscoverKiaExperience() {
       </section>
 
       {/* Interactive Animated Heritage Timeline */}
-      <section id="heritage" className="bg-stone px-6 py-24 md:px-12 lg:py-36">
+      <section id="heritage" className="bg-stone px-6 min-[375px]:px-[31px] py-24 md:px-16 lg:px-12 lg:py-36">
         <div className="mx-auto max-w-[1600px]">
           <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
@@ -173,7 +173,7 @@ export default function DiscoverKiaExperience() {
                 <p className="mt-4 text-base font-light leading-relaxed text-midnight/80">
                   {milestone.text}
                 </p>
-                <div className="mt-8 flex items-center gap-3">
+                <div className="mt-8 flex flex-wrap items-center gap-3">
                   <button
                     type="button"
                     onClick={() =>
@@ -198,7 +198,7 @@ export default function DiscoverKiaExperience() {
       </section>
 
       {/* Opposites United Design Interactive Showcase */}
-      <section id="design" className="bg-white px-6 py-24 md:px-12 lg:py-36">
+      <section id="design" className="bg-white px-6 min-[375px]:px-[31px] py-24 md:px-16 lg:px-12 lg:py-36">
         <div className="mx-auto max-w-[1600px]">
           <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
@@ -310,7 +310,7 @@ export default function DiscoverKiaExperience() {
       {/* Plan S Innovation Dark Section */}
       <section
         id="innovation"
-        className="relative overflow-hidden bg-midnight px-6 py-24 text-white md:px-12 lg:py-36"
+        className="relative overflow-hidden bg-midnight px-6 min-[375px]:px-[31px] py-24 text-white md:px-16 lg:px-12 lg:py-36"
       >
         <Image
           src="/kia/innovation-background.png"
@@ -403,7 +403,7 @@ export default function DiscoverKiaExperience() {
       </section>
 
       {/* Kia & FIFA Closing Feature */}
-      <section className="bg-white px-6 py-24 md:px-12 lg:py-36">
+      <section className="bg-white px-6 min-[375px]:px-[31px] py-24 md:px-16 lg:px-12 lg:py-36">
         <div className="mx-auto grid max-w-[1600px] items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="relative aspect-[16/10] overflow-hidden bg-midnight lg:col-span-7">
             <Image
@@ -418,7 +418,7 @@ export default function DiscoverKiaExperience() {
             <p className="text-xs font-bold uppercase tracking-widest text-kia-red">
               Global Partnership
             </p>
-            <h2 className="mt-3 text-[clamp(2rem,3.4vw,3.2rem)] font-light leading-[1.08] tracking-[-0.02em]">
+            <h2 className="mt-3 text-[clamp(1.625rem,3.4vw,3.2rem)] font-light leading-[1.08] tracking-[-0.02em]">
               Kia &amp; FIFA World Cup 2026™
             </h2>
             <p className="mt-5 text-lg font-light leading-relaxed text-midnight/80">

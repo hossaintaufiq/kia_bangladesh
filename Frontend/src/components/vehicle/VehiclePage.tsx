@@ -12,7 +12,7 @@ import Technology, { type TechItem } from "./Technology";
 import { GALLERY, isPlaceholder } from "@/data/vehicles/media";
 import { engineTypes } from "@/data/vehicles/engine";
 
-const H2 = "text-[clamp(2rem,3.8vw,3.75rem)] font-light leading-[1.05] tracking-[-0.02em]";
+const H2 = "text-[clamp(1.625rem,3.8vw,3.75rem)] font-light leading-[1.05] tracking-[-0.02em]";
 const BODY = "text-lg font-light leading-relaxed";
 
 /**
@@ -70,7 +70,7 @@ export default function VehiclePage({ vehicle: v }: { vehicle: SiteVehicle }) {
           aria-hidden
           className="absolute inset-0 bg-[linear-gradient(to_top,rgba(5,20,31,0.85)_0%,rgba(5,20,31,0.1)_55%,rgba(5,20,31,0.35)_100%)]"
         />
-        <div className="relative mx-auto w-full max-w-[1600px] px-6 pb-14 md:px-12 md:pb-20">
+        <div className="relative mx-auto w-full max-w-[1600px] px-6 min-[375px]:px-[31px] pb-14 md:px-16 lg:px-12 md:pb-20">
           {engines && (
             <p className="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-white/80">{engines}</p>
           )}
@@ -101,7 +101,7 @@ export default function VehiclePage({ vehicle: v }: { vehicle: SiteVehicle }) {
       >
 
       {/* Introduction */}
-      <section className="bg-white px-6 py-24 md:px-12 lg:py-40">
+      <section className="bg-white px-6 min-[375px]:px-[31px] py-24 md:px-16 lg:px-12 lg:py-40">
         <div className="mx-auto grid max-w-[1600px] gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-24">
           <h2 className={H2}>
             {v.intro.title[0]}
@@ -117,7 +117,7 @@ export default function VehiclePage({ vehicle: v }: { vehicle: SiteVehicle }) {
       </section>
 
       {/* Design */}
-      <section className="bg-stone px-6 py-24 md:px-12 lg:py-40">
+      <section className="bg-stone px-6 min-[375px]:px-[31px] py-24 md:px-16 lg:px-12 lg:py-40">
         <div className="mx-auto max-w-[1600px]">
           <div className="relative aspect-[3/2] w-full overflow-hidden bg-midnight md:aspect-[16/9]">
             <Clip slug={v.slug} slot="film" label={v.design.filmLabel} hasVideo={hasVideos} />
@@ -159,19 +159,19 @@ export default function VehiclePage({ vehicle: v }: { vehicle: SiteVehicle }) {
           <div className="relative aspect-[4/5] w-full md:aspect-[16/8]">
             <Image src={spotlightImage} alt={v.spotlight.alt} fill sizes="100vw" className="object-cover object-[50%_65%]" />
             <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,rgba(5,20,31,0.85),transparent_60%)]" />
-            <div className="absolute inset-x-0 bottom-0 mx-auto max-w-[1600px] px-6 pb-10 md:px-12 md:pb-16">
+            <div className="absolute inset-x-0 bottom-0 mx-auto max-w-[1600px] px-6 min-[375px]:px-[31px] pb-10 md:px-16 lg:px-12 md:pb-16">
               <h2 className={H2}>{v.spotlight.title}</h2>
               <p className={`mt-5 max-w-xl text-white/85 ${BODY}`}>{v.spotlight.text}</p>
             </div>
           </div>
         ) : (
-          <div className="mx-auto max-w-[1600px] px-6 py-24 md:px-12 lg:py-32">
+          <div className="mx-auto max-w-[1600px] px-6 min-[375px]:px-[31px] py-24 md:px-16 lg:px-12 lg:py-32">
             <h2 className={H2}>{v.spotlight.title}</h2>
             <p className={`mt-5 max-w-xl text-white/85 ${BODY}`}>{v.spotlight.text}</p>
           </div>
         )}
         {spotlightDetails.length > 0 && (
-          <div className="mx-auto grid max-w-[1600px] gap-2 px-6 py-16 md:grid-cols-2 md:px-12 lg:py-24">
+          <div className="mx-auto grid max-w-[1600px] gap-2 px-6 min-[375px]:px-[31px] py-16 md:grid-cols-2 md:px-16 lg:px-12 lg:py-24">
             {spotlightDetails.map((d) => (
               <figure key={d.label}>
                 <div className="relative aspect-[16/8] overflow-hidden bg-midnight">
@@ -198,13 +198,13 @@ export default function VehiclePage({ vehicle: v }: { vehicle: SiteVehicle }) {
             aria-hidden
             className="absolute inset-0 bg-[linear-gradient(to_top,rgba(5,20,31,0.8),transparent_55%)]"
           />
-          <div className="absolute inset-x-0 bottom-0 mx-auto max-w-[1600px] px-6 pb-10 text-white md:px-12 md:pb-16">
+          <div className="absolute inset-x-0 bottom-0 mx-auto max-w-[1600px] px-6 min-[375px]:px-[31px] pb-10 text-white md:px-16 lg:px-12 md:pb-16">
             <h2 className={H2}>{v.interior.title}</h2>
             <p className={`mt-5 max-w-xl text-white/85 ${BODY}`}>{v.interior.text}</p>
           </div>
         </div>
 
-        <div className="mx-auto grid max-w-[1600px] gap-10 px-6 py-20 md:grid-cols-2 md:gap-x-2 md:gap-y-16 md:px-12 lg:py-32">
+        <div className="mx-auto grid max-w-[1600px] gap-10 px-6 min-[375px]:px-[31px] py-20 md:grid-cols-2 md:gap-x-2 md:gap-y-16 md:px-16 lg:px-12 lg:py-32">
           {v.interior.clips.map((c, n) =>
             isPlaceholder(v.slug, `video:clip-${n + 1}`) ? null : (
             <figure key={c.title}>
@@ -244,7 +244,7 @@ export default function VehiclePage({ vehicle: v }: { vehicle: SiteVehicle }) {
       <section className="relative overflow-hidden bg-midnight text-white">
         <Clip slug={v.slug} slot="tour" label={v.experience.label} hasVideo={hasVideos} />
         <div aria-hidden className="absolute inset-0 bg-midnight/70" />
-        <div className="relative mx-auto max-w-[1600px] px-6 py-24 md:px-12 lg:py-40">
+        <div className="relative mx-auto max-w-[1600px] px-6 min-[375px]:px-[31px] py-24 md:px-16 lg:px-12 lg:py-40">
           <h2 className={`${H2} max-w-3xl`}>{v.experience.title}</h2>
           <div className="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-2 lg:gap-24">
             {v.experience.items.map((i) => (
@@ -275,7 +275,7 @@ export default function VehiclePage({ vehicle: v }: { vehicle: SiteVehicle }) {
           aria-hidden
           className="absolute inset-0 bg-[linear-gradient(to_top,rgba(5,20,31,0.85),rgba(5,20,31,0.15)_60%)]"
         />
-        <div className="relative mx-auto w-full max-w-[1600px] px-6 pb-14 md:px-12 md:pb-20">
+        <div className="relative mx-auto w-full max-w-[1600px] px-6 min-[375px]:px-[31px] pb-14 md:px-16 lg:px-12 md:pb-20">
           <h2 className={`${H2} max-w-3xl`}>{v.closing.title}</h2>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href={`/test-drive?model=${v.slug}`} className="btn btn-light">

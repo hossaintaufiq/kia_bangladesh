@@ -31,11 +31,11 @@ export default function Lineup() {
   };
 
   return (
-    <section className="bg-white px-6 pb-28 md:px-12 lg:pb-44">
+    <section className="bg-white px-6 min-[375px]:px-[31px] pb-28 md:px-16 lg:px-12 lg:pb-44">
       <div className="mx-auto max-w-[1600px]">
         {/* Header Row */}
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6 md:mb-14">
-          <h2 className="text-[clamp(2rem,3.8vw,3.75rem)] font-light leading-[1.05] tracking-[-0.02em]">
+          <h2 className="text-[clamp(1.625rem,3.8vw,3.75rem)] font-light leading-[1.05] tracking-[-0.02em]">
             Choose how you move
           </h2>
 
@@ -100,7 +100,7 @@ export default function Lineup() {
         </div>
 
         {/* Expanding Car Model Panels */}
-        <div className="flex flex-col gap-3 md:h-[78svh] md:min-h-[580px] md:max-h-[820px] md:flex-row md:gap-2">
+        <div className="grid gap-3 sm:grid-cols-2 lg:flex lg:h-[78svh] lg:min-h-[580px] lg:max-h-[820px] lg:flex-row lg:gap-2">
           {visible.map((v, i) => {
             const on = activeIdx === i;
             return (
@@ -110,7 +110,7 @@ export default function Lineup() {
                 onFocus={() => setActive(i)}
                 onClick={() => setActive(i)}
                 style={{ flexGrow: on ? 3.6 : 1 }}
-                className="group relative aspect-[4/5] min-w-0 basis-0 cursor-pointer overflow-hidden bg-midnight text-white transition-[flex-grow] duration-[900ms] ease-premium motion-reduce:transition-none md:aspect-auto"
+                className="group relative aspect-[4/5] min-w-0 lg:basis-0 cursor-pointer overflow-hidden bg-midnight text-white transition-[flex-grow] duration-[900ms] ease-premium motion-reduce:transition-none lg:aspect-auto"
               >
                 <Image
                   src={vehicleImage(v, "hero")}
@@ -133,7 +133,7 @@ export default function Lineup() {
                     {v.name}
                   </h3>
                   <div
-                    className={`grid transition-[grid-template-rows,opacity] duration-700 ease-premium motion-reduce:transition-none max-md:!grid-rows-[1fr] max-md:!opacity-100 ${
+                    className={`grid transition-[grid-template-rows,opacity] duration-700 ease-premium motion-reduce:transition-none max-lg:!grid-rows-[1fr] max-lg:!opacity-100 ${
                       on ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
                     }`}
                   >
@@ -168,7 +168,7 @@ export default function Lineup() {
                   key={v.slug}
                   type="button"
                   onClick={() => selectModel(idx)}
-                  className={`relative pt-2 text-sm transition-colors ${
+                  className={`tap pt-2 text-sm transition-colors ${
                     isSelected
                       ? "font-bold text-midnight"
                       : "font-normal text-midnight/50 hover:text-midnight"
@@ -188,7 +188,7 @@ export default function Lineup() {
 
           <Link
             href="/vehicles"
-            className="link-draw pb-0.5 text-sm font-bold text-midnight md:hidden"
+            className="tap link-draw pb-0.5 text-sm font-bold text-midnight md:hidden"
           >
             View all vehicles →
           </Link>
