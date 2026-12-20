@@ -3,9 +3,9 @@ import { Suspense } from "react";
 import Image from "next/image";
 import Footer from "@/components/sections/Footer";
 import TestDriveBooking from "@/components/pages/TestDriveBooking";
-import { PAGE_SEO } from "@/data/site/seo";
+import { pageSeo } from "@/lib/cms";
 
-export const metadata: Metadata = PAGE_SEO.testDrive;
+export const generateMetadata = (): Promise<Metadata> => pageSeo("testDrive");
 
 export default function TestDrivePage() {
   return (

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Footer from "@/components/sections/Footer";
 import NewsroomFeed from "@/components/pages/NewsroomFeed";
-import { PAGE_SEO } from "@/data/site/seo";
+import { pageSeo } from "@/lib/cms";
 
-export const metadata: Metadata = PAGE_SEO.newsroom;
+export const generateMetadata = (): Promise<Metadata> => pageSeo("newsroom");
 
 export default function NewsroomPage() {
   return (

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Footer from "@/components/sections/Footer";
 import DiscoverKiaExperience from "@/components/pages/DiscoverKiaExperience";
-import { PAGE_SEO } from "@/data/site/seo";
+import { pageSeo } from "@/lib/cms";
 
-export const metadata: Metadata = PAGE_SEO.discoverKia;
+export const generateMetadata = (): Promise<Metadata> => pageSeo("discoverKia");
 
 export default function DiscoverKiaPage() {
   return (

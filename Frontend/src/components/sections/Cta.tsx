@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CARDS } from "@/data/site/home-cta";
+import { getSite } from "@/lib/cms";
 
-export default function Cta() {
+export default async function Cta() {
+  const { ctaCards: CARDS } = await getSite();
   return (
     <section className="grid md:grid-cols-2">
       {CARDS.map((c) => (

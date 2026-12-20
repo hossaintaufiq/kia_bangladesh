@@ -1,11 +1,12 @@
 "use client";
 
+import { useSite } from "@/components/SiteProvider";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Soon } from "../ComingSoon";
 import Logo from "../Logo";
-import { FOOTER_GROUPS, LEGAL, SOCIAL } from "@/lib/content";
-import { KIA_BD } from "@/data/kia-bd";
+import { LEGAL } from "@/lib/content";
 
 // Sizes and opacities follow the Kia Web Style Guide 2.0, pages 84-87.
 const LINK =
@@ -44,6 +45,7 @@ function LegalLinks() {
 }
 
 export default function Footer() {
+  const { footerGroups: FOOTER_GROUPS, social: SOCIAL, company: KIA_BD } = useSite();
   const parts = (usePathname() ?? "").split("/").filter(Boolean);
   const columns = [
     ...FOOTER_GROUPS.map((g) => ({

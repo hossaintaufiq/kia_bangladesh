@@ -12,10 +12,6 @@ export const NAV: readonly NavItem[] = [
   { label: "Newsroom", href: "/newsroom" },
 ];
 
-// Kia WSG: up to 3 GNB menus on the left and 3 on the right
-export const NAV_LEFT = NAV.slice(0, 3);
-export const NAV_RIGHT = NAV.slice(3);
-
 export type FooterGroup = {
   title: string;
   links: { label: string; href: string }[];

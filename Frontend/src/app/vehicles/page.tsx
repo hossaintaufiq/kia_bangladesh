@@ -4,9 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import Footer from "@/components/sections/Footer";
 import VehiclesDirectory from "@/components/pages/VehiclesDirectory";
-import { PAGE_SEO } from "@/data/site/seo";
+import { pageSeo } from "@/lib/cms";
 
-export const metadata: Metadata = PAGE_SEO.vehicles;
+export const generateMetadata = (): Promise<Metadata> => pageSeo("vehicles");
 
 export default function VehiclesPage() {
   return (

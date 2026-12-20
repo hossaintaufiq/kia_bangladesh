@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Footer from "@/components/sections/Footer";
 import { vehicleAssets } from "@/data/vehicles/assets";
-import type { Vehicle } from "@/data/vehicles/types";
+import { vehicleImage, type SiteVehicle } from "@/lib/site-content";
 import VehicleSpecs from "./VehicleSpecs";
 import Clip from "./Clip";
 import CarInformation from "./CarInformation";
@@ -19,11 +19,10 @@ const BODY = "text-lg font-light leading-relaxed";
  * One page template for every vehicle. All words come from the vehicle's data
  * file, and media from its slot-named files or CMS overrides.
  */
-export default function VehiclePage({ vehicle: v }: { vehicle: Vehicle }) {
+export default function VehiclePage({ vehicle: v }: { vehicle: SiteVehicle }) {
   const a = vehicleAssets(v.slug);
   const hasVideos = v.hasVideos !== false;
-  const img = (slot: "hero" | "closing" | "cabin" | "spotlight") =>
-    a.image(slot);
+  const img = (slot: "hero" | "closing" | "cabin" | "spotlight") => vehicleImage(v, slot);
 
   const engines = engineTypes(v.specs);
 

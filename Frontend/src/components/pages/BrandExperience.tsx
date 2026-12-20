@@ -1,5 +1,7 @@
 "use client";
 
+import { useSite } from "@/components/SiteProvider";
+
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -11,10 +13,10 @@ import {
   useTransform,
 } from "framer-motion";
 import { KIA_EASE } from "@/components/MotionPrimitives";
-import { OUR_BRAND_STORIES, MOVEMENT_CARDS, BRAND_STORIES } from "@/data/site/brand";
 import type { StoryItem } from "@/data/site/brand";
 
 export default function BrandExperience() {
+  const { ourBrand: OUR_BRAND_STORIES, movement: MOVEMENT_CARDS, stories: BRAND_STORIES } = useSite();
   const heroRef = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const [slideIndex, setSlideIndex] = useState(0);
@@ -50,7 +52,7 @@ export default function BrandExperience() {
     };
   }, [activeStory]);
 
-  const maxSlide = MOVEMENT_CARDS.length - 3; // 5 cards, 3 full visible + peeking card -> indices 0..2
+  const maxSlide = Math.max(0, MOVEMENT_CARDS.length - 3); // 5 cards, 3 full visible + peeking card -> indices 0..2
 
   return (
     <main className="bg-stone text-midnight">
@@ -394,7 +396,7 @@ export default function BrandExperience() {
                     viewport={{ once: true, amount: 0.15 }}
                     transition={{
                       duration: 0.75,
-                      delay: story.delay,
+                      delay: (story.delay ?? 0),
                       ease: KIA_EASE,
                     }}
                     className={isWide ? "lg:col-span-8" : "lg:col-span-4"}
@@ -424,7 +426,7 @@ export default function BrandExperience() {
                             viewport={{ once: true, amount: 0.2 }}
                             transition={{
                               duration: 0.65,
-                              delay: story.delay + 0.12,
+                              delay: (story.delay ?? 0) + 0.12,
                               ease: KIA_EASE,
                             }}
                             className="text-2xl font-normal tracking-tight md:text-3xl"
@@ -437,7 +439,7 @@ export default function BrandExperience() {
                             viewport={{ once: true, amount: 0.2 }}
                             transition={{
                               duration: 0.65,
-                              delay: story.delay + 0.22,
+                              delay: (story.delay ?? 0) + 0.22,
                               ease: KIA_EASE,
                             }}
                             className="mt-2.5 max-w-xl text-sm font-light leading-relaxed text-white/85 md:text-[15px]"

@@ -1,7 +1,8 @@
 "use client";
 
+import { useSite } from "@/components/SiteProvider";
+
 import { useState } from "react";
-import { KIA_BD } from "@/data/kia-bd";
 
 const TOPICS = [
   "Sales & Vehicle Pricing Inquiry",
@@ -12,6 +13,7 @@ const TOPICS = [
 ] as const;
 
 export default function ContactForm() {
+  const { company: KIA_BD } = useSite();
   const [topic, setTopic] = useState<string>(TOPICS[0]);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");

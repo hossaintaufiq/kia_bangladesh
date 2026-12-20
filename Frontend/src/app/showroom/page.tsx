@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Footer from "@/components/sections/Footer";
 import ShowroomExperience from "@/components/pages/ShowroomExperience";
-import { PAGE_SEO } from "@/data/site/seo";
+import { pageSeo } from "@/lib/cms";
 
-export const metadata: Metadata = PAGE_SEO.showroom;
+export const generateMetadata = (): Promise<Metadata> => pageSeo("showroom");
 
 export default function ShowroomPage() {
   return (

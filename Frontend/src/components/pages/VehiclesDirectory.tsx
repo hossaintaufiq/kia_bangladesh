@@ -1,11 +1,12 @@
 "use client";
 
+import { useSite } from "@/components/SiteProvider";
+
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { VEHICLES } from "@/data/vehicles";
-import { vehicleAssets } from "@/data/vehicles/assets";
+import { vehicleImage } from "@/lib/site-content";
 import type { VehicleCategory } from "@/data/vehicles/types";
 
 const CATEGORIES: readonly ("All" | VehicleCategory)[] = [
@@ -23,6 +24,7 @@ function parseCategory(raw: string | null): "All" | VehicleCategory {
 }
 
 export default function VehiclesDirectory() {
+  const { vehicles: VEHICLES } = useSite();
   const searchParams = useSearchParams();
   const initialCat = parseCategory(searchParams.get("category"));
   const [selectedCategory, setSelectedCategory] = useState<"All" | VehicleCategory>(initialCat);
@@ -37,7 +39,7 @@ export default function VehiclesDirectory() {
       selectedCategory === "All"
         ? VEHICLES
         : VEHICLES.filter((v) => v.category === selectedCategory),
-    [selectedCategory],
+    [selectedCategory, VEHICLES],
   );
 
   const comparedVehicles = compareSlugs.map(
@@ -111,7 +113,6 @@ export default function VehiclesDirectory() {
           {/* Vehicles Grid */}
           <div className="mt-12 grid gap-x-6 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
             {filtered.map((v) => {
-              const a = vehicleAssets(v.slug);
               const baseTrim = v.specs.trims[0];
               return (
                 <article
@@ -123,7 +124,7 @@ export default function VehiclesDirectory() {
                     className="relative block aspect-[16/10] w-full overflow-hidden bg-midnight"
                   >
                     <Image
-                      src={a.image("hero")}
+                      src={vehicleImage(v, "hero")}
                       alt={v.heroAlt}
                       fill
                       sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
@@ -240,7 +241,6 @@ export default function VehiclesDirectory() {
                   Select Models
                 </div>
                 {comparedVehicles.map((v, idx) => {
-                  const a = vehicleAssets(v.slug);
                   return (
                     <div key={idx} className="space-y-4">
                       <select
@@ -263,7 +263,7 @@ export default function VehiclesDirectory() {
                         className="relative flex h-[110px] items-center justify-center bg-stone/60 p-3"
                       >
                         <Image
-                          src={a.image("nav")}
+                          src={vehicleImage(v, "nav")}
                           alt={`Kia ${v.name}`}
                           width={220}
                           height={96}

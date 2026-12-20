@@ -1,15 +1,16 @@
 "use client";
 
+import { useSite } from "@/components/SiteProvider";
+
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { KIA_EASE, ParallaxHero, Reveal } from "@/components/MotionPrimitives";
 import ServiceBookingForm from "@/components/pages/ServiceBookingForm";
-import { KIA_BD } from "@/data/kia-bd";
-import { CARE_PILLARS, PACKAGES, GENUINE_CARDS } from "@/data/site/service";
 
 export default function ServiceExperience() {
+  const { company: KIA_BD, care: CARE_PILLARS, packages: PACKAGES, genuine: GENUINE_CARDS } = useSite();
   const [activePillar, setActivePillar] = useState(0);
   const [activePackage, setActivePackage] = useState(0);
 

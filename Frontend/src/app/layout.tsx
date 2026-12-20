@@ -1,10 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { Suspense } from "react";
 import { ComingSoonProvider } from "@/components/ComingSoon";
 import Header from "@/components/Header";
-import { VEHICLES } from "@/data/vehicles";
-import { vehicleAssets } from "@/data/vehicles/assets";
+import { SiteProvider } from "@/components/SiteProvider";
+import VisitCounter from "@/components/VisitCounter";
+import { getSite } from "@/lib/cms";
+import { vehicleImage } from "@/lib/site-content";
 import { IntroProvider } from "@/components/intro/IntroProvider";
 
 // Kia Signature, supplied from Kia International's brand resources.
@@ -28,23 +31,29 @@ export const viewport: Viewport = {
   themeColor: "#05141f",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const site = await getSite();
   return (
     <html lang="en" className={kia.variable}>
       <body>
+        <SiteProvider content={site}>
         <ComingSoonProvider>
           <IntroProvider>
             <Header
-              vehicles={VEHICLES.map((v) => ({
+              vehicles={site.vehicles.map((v) => ({
                 slug: v.slug,
                 name: v.name,
                 category: v.category,
-                image: vehicleAssets(v.slug).image("nav"),
+                image: vehicleImage(v, "nav"),
               }))}
             />
             {children}
           </IntroProvider>
         </ComingSoonProvider>
+        </SiteProvider>
+        <Suspense>
+          <VisitCounter />
+        </Suspense>
       </body>
     </html>
   );

@@ -1,9 +1,11 @@
 "use client";
 
+import { useSite } from "@/components/SiteProvider";
+
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { NEWS_ARTICLES, type NewsArticle } from "@/data/kia-bd";
+import type { NewsArticle } from "@/data/kia-bd";
 
 const CATEGORIES = [
   "All",
@@ -14,6 +16,7 @@ const CATEGORIES = [
 ] as const;
 
 export default function NewsroomFeed() {
+  const { news: NEWS_ARTICLES } = useSite();
   const [category, setCategory] = useState<(typeof CATEGORIES)[number]>("All");
   const [activeArticle, setActiveArticle] = useState<NewsArticle | null>(null);
 

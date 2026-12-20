@@ -1,22 +1,23 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import dynamic from "next/dynamic";
 import type { StageSlide } from "./HeroCanvas";
 import { useIntroDone } from "../intro/IntroProvider";
-import { SLIDES } from "@/data/site/hero";
+import { useSite } from "@/components/SiteProvider";
 
 // The WebGL stage (and three.js) is fetched after the first picture is showing.
 const HeroCanvas = dynamic(() => import("./HeroCanvas"), { ssr: false });
 
 const INTERVAL = 8000;
-const STAGE: StageSlide[] = SLIDES.map(({ image, video }) => ({ image, video }));
 const pad = (n: number) => String(n).padStart(2, "0");
 
 export default function Hero() {
+  const { slides: SLIDES } = useSite();
+  const STAGE: StageSlide[] = useMemo(() => SLIDES.map(({ image, video }) => ({ image, video })), [SLIDES]);
   const [i, setI] = useState(0);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -28,7 +29,7 @@ export default function Hero() {
     if (reduce || !introDone) return;
     const t = setTimeout(() => setI((n) => (n + 1) % SLIDES.length), INTERVAL);
     return () => clearTimeout(t);
-  }, [i, reduce, introDone]);
+  }, [i, reduce, introDone, SLIDES.length]);
 
   const slide = SLIDES[i];
 
