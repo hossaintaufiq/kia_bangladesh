@@ -8,7 +8,8 @@ import LeadsManager from "./LeadsManager";
 import NewsManager from "./NewsManager";
 import SiteContentManager from "./SiteContentManager";
 import UsersManager from "./UsersManager";
-import { adminFetch } from "@/data/admin";
+import { adminFetch, type Overview } from "@/data/admin";
+import Dashboard from "./Dashboard";
 
 type OverviewStats = {
   vehicles: number;
@@ -30,12 +31,16 @@ type AdminSection =
 export default function AdminShell() {
   const [section, setSection] = useState<AdminSection>("overview");
   const [stats, setStats] = useState<OverviewStats | null>(null);
+  const [overview, setOverview] = useState<Overview | null>(null);
 
 
   useEffect(() => {
     adminFetch("/api/admin/overview")
       .then((res) => res.json())
-      .then((data) => setStats(data.stats));
+      .then((data) => {
+        setStats(data.stats);
+        setOverview(data);
+      });
   }, []);
 
   const navItems: { id: AdminSection; label: string; badge?: number }[] = [
@@ -55,9 +60,9 @@ export default function AdminShell() {
   ];
 
   return (
-    <div className="flex min-h-screen bg-stone text-midnight">
+    <div className="flex h-screen overflow-hidden bg-stone text-midnight">
       {/* Midnight Kia Sidebar */}
-      <aside className="flex w-64 shrink-0 flex-col bg-midnight text-white">
+      <aside className="flex w-64 shrink-0 flex-col overflow-y-auto bg-midnight text-white">
         <div className="border-b border-white/15 px-6 py-6">
           <Link href="/" className="inline-block">
             <Logo />
@@ -111,78 +116,7 @@ export default function AdminShell() {
           <p role="note" className="mb-6 border-l-4 border-amber-500 bg-amber-50 px-4 py-3 text-xs font-bold text-amber-950">
             Preview: no backend is connected yet, so changes are not saved.
           </p>
-          {section === "overview" && (
-            <div className="space-y-8">
-              <div className="flex flex-wrap items-end justify-between gap-4">
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-widest text-kia-red">
-                    Meghna Automobiles Ltd.
-                  </p>
-                  <h1 className="mt-1 text-3xl font-light tracking-tight text-midnight">
-                    Dashboard
-                  </h1>
-                </div>
-              </div>
-
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {[
-                  {
-                    label: "Vehicles in Lineup",
-                    value: stats?.vehicles ?? "—",
-                    target: "vehicles" as const,
-                  },
-                  {
-                    label: "Total Configured Trims",
-                    value: stats?.trims ?? "—",
-                    target: "vehicles" as const,
-                  },
-                  {
-                    label: "Newsroom Articles",
-                    value: stats?.news ?? "—",
-                    target: "newsroom" as const,
-                  },
-                  {
-                    label: "New Test Drive Requests",
-                    value: stats?.newTestDrives ?? "—",
-                    target: "leads" as const,
-                    highlight: true,
-                  },
-                  {
-                    label: "New Service Bookings",
-                    value: stats?.newServices ?? "—",
-                    target: "leads" as const,
-                    highlight: true,
-                  },
-                  {
-                    label: "New Showroom / Corporate Inquiries",
-                    value: stats?.newInquiries ?? "—",
-                    target: "leads" as const,
-                    highlight: true,
-                  },
-                ].map((kpi) => (
-                  <button
-                    key={kpi.label}
-                    type="button"
-                    onClick={() => setSection(kpi.target)}
-                    className="border-t-2 border-midnight bg-white p-6 text-left transition-shadow hover:shadow-md"
-                  >
-                    <p className="text-xs font-bold uppercase tracking-wider text-ash">
-                      {kpi.label}
-                    </p>
-                    <p
-                      className={`mt-3 text-4xl font-light tracking-tight ${
-                        kpi.highlight && Number(kpi.value) > 0
-                          ? "font-bold text-kia-red"
-                          : "text-midnight"
-                      }`}
-                    >
-                      {kpi.value}
-                    </p>
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
+          {section === "overview" && overview && <Dashboard data={overview} />}
 
           {section === "vehicles" && <VehiclesManager />}
           {section === "leads" && <LeadsManager />}
