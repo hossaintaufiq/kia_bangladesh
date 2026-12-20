@@ -15,7 +15,8 @@ function fromDatabase(err: unknown) {
 }
 
 export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
-  const known = err instanceof HttpError ? err : fromDatabase(err);
+  const tooLarge = err?.code === "LIMIT_FILE_SIZE" ? new HttpError(413, "That file is too large.") : null;
+  const known = err instanceof HttpError ? err : (tooLarge ?? fromDatabase(err));
   if (known) {
     res.status(known.status).json({ error: known.message });
     return;

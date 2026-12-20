@@ -2,9 +2,11 @@
  * Fills an empty database with the website's current content. Each table is
  * filled only while it is empty, so running it again never overwrites edits.
  */
-import { readFileSync } from "node:fs";
+import { copyFileSync, existsSync, readFileSync, statSync } from "node:fs";
+import path from "node:path";
 import type { Prisma } from "../src/generated/prisma/client.js";
 import { db } from "../src/db/client.js";
+import { brochurePath } from "../src/lib/storage.js";
 
 const data = JSON.parse(readFileSync(new URL("./seed-data.json", import.meta.url), "utf8"));
 
@@ -56,5 +58,17 @@ for (const collection of data.collections) {
     }),
   );
 }
+
+const websiteBrochures = path.resolve("../Frontend/brochures");
+await fill("brochures", () => db.brochure.count(), async () => {
+  for (const slug of data.brochures as string[]) {
+    const source = path.join(websiteBrochures, `${slug}.pdf`);
+    if (!existsSync(source)) continue;
+    copyFileSync(source, brochurePath(slug));
+    await db.brochure.create({
+      data: { vehicleSlug: slug, originalName: `${slug}.pdf`, size: statSync(source).size },
+    });
+  }
+});
 
 await db.$disconnect();
