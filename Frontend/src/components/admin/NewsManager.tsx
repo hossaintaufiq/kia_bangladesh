@@ -1,6 +1,7 @@
 "use client";
 
 import { adminFetch } from "@/data/admin";
+import Modal from "./Modal";
 import { useCallback, useEffect, useState } from "react";
 
 type NewsRow = {
@@ -71,7 +72,7 @@ export default function NewsManager() {
       await load();
       flash("Newsroom article saved & published.");
     } else {
-      flash("Unable to save article. Check all fields.");
+      flash((await res.json()).error ?? "Unable to save article. Check all fields.");
     }
   };
 
@@ -93,6 +94,8 @@ export default function NewsManager() {
     if (res.ok && data.url) {
       setEditing({ ...editing, image: data.url });
       flash("Cover image uploaded.");
+    } else {
+      flash(data.error ?? "Upload failed");
     }
   };
 
@@ -124,10 +127,9 @@ export default function NewsManager() {
       )}
 
       {editing && (
-        <form
-          onSubmit={saveArticle}
-          className="space-y-4 border border-midnight/20 bg-white p-6"
-        >
+        <Modal label={editing.id ? "Edit article" : "New article"} message={toast} onClose={() => setEditing(null)}>
+        <form onSubmit={saveArticle} className="space-y-4 p-6 md:p-8">
+          <h3 className="text-2xl font-bold">{editing.id ? "Edit Article" : "New Article"}</h3>
           <div className="grid gap-4 md:grid-cols-2">
             <div>
               <label className="text-xs font-bold uppercase text-ash">Title</label>
@@ -277,12 +279,13 @@ export default function NewsManager() {
             <button
               type="button"
               onClick={() => setEditing(null)}
-              className="rounded-full border border-midnight/20 px-4 py-1.5 text-sm font-bold"
+              className="btn btn-sm btn-outline"
             >
               Cancel
             </button>
           </div>
         </form>
+        </Modal>
       )}
 
       <div className="divide-y divide-midnight/10 border border-midnight/15 bg-white">
