@@ -124,3 +124,5 @@ Replace a picture by overwriting the file with the same name under `Frontend/pub
 ## Hosting
 
 The website and the backend are two Node servers, plus PostgreSQL. Steps and the checklist are in [Backend/README.md](Backend/README.md#going-to-production).
+
+Done
