@@ -13,7 +13,6 @@
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "db:seed": "prisma db seed",
-    "content:export": "tsx --tsconfig ../Frontend/tsconfig.json scripts/export-content.ts",
     "postinstall": "prisma generate",
     "start": "node dist/index.js",
     "typecheck": "tsc -p tsconfig.json --noEmit"

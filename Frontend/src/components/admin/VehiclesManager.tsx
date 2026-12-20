@@ -1,8 +1,10 @@
 "use client";
 
-import { adminFetch } from "@/data/admin";
+import { useState } from "react";
+import { api, uploadMedia } from "@/data/admin";
 import Modal from "./Modal";
-import { useCallback, useEffect, useState } from "react";
+import ValueEditor from "./ValueEditor";
+import { messageOf, Toast, useData, useToast } from "./ui";
 import type {
   TrimSpecsJson,
   VehicleContentJson,
@@ -50,12 +52,12 @@ const SPEC_FIELDS: { key: keyof TrimSpecsJson; label: string }[] = [
 ];
 
 export default function VehiclesManager() {
-  const [list, setList] = useState<AdminVehicle[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { data, error, reload } = useData<{ vehicles: AdminVehicle[] }>("/vehicles");
+  const { toast, flash, run } = useToast();
+  const list = data?.vehicles ?? [];
   const [selected, setSelected] = useState<AdminVehicle | null>(null);
   const [activeTrimIdx, setActiveTrimIdx] = useState(0);
   const [saving, setSaving] = useState(false);
-  const [toast, setToast] = useState<string | null>(null);
   const [showCreate, setShowCreate] = useState(false);
   const [newForm, setNewForm] = useState({
     name: "",
@@ -64,79 +66,41 @@ export default function VehiclesManager() {
     tagline: "",
   });
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    const res = await adminFetch("/api/admin/vehicles");
-    if (res.ok) {
-      const data = await res.json();
-      setList(data.vehicles || []);
-    }
-    setLoading(false);
-  }, []);
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    load();
-  }, [load]);
-
-  const flash = (msg: string) => {
-    setToast(msg);
-    setTimeout(() => setToast(null), 3500);
-  };
-
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
-    const res = await adminFetch("/api/admin/vehicles", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(newForm),
-    });
-    if (res.ok) {
+    if (await run(() => api("/vehicles", "POST", newForm), "Vehicle added as a draft. Fill it in, then publish.")) {
       setShowCreate(false);
       setNewForm({ name: "", slug: "", category: "SUV", tagline: "" });
-      await load();
-      flash("Vehicle created.");
-    } else {
-      const err = await res.json();
-      flash(err.error || "Failed to create vehicle");
+      await reload();
     }
   };
 
   const handleSave = async () => {
     if (!selected) return;
     setSaving(true);
-    const res = await adminFetch(`/api/admin/vehicles/${selected.id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(selected),
-    });
+    const ok = await run(async () => {
+      const { vehicle } = await api<{ vehicle: AdminVehicle }>(`/vehicles/${selected.id}`, "PATCH", selected);
+      setSelected(vehicle);
+    }, `Saved Kia ${selected.name}.`);
     setSaving(false);
-    if (res.ok) {
-      flash(`Saved Kia ${selected.name} & updated live pages.`);
-      await load();
-    } else {
-      flash((await res.json()).error ?? "Failed to save vehicle changes.");
-    }
+    if (ok) await reload();
   };
 
-  const handleMediaUpload = async (
-    slot: keyof VehicleMediaOverrides,
-    file: File,
-  ) => {
-    if (!selected) return;
-    const fd = new FormData();
-    fd.append("file", file);
-    fd.append("folder", `vehicles/${selected.slug}`);
-    const res = await adminFetch("/api/admin/upload", { method: "POST", body: fd });
-    const data = await res.json();
-    if (res.ok && data.url) {
-      setSelected({
-        ...selected,
-        mediaOverrides: { ...selected.mediaOverrides, [slot]: data.url },
-      });
-      flash(`Uploaded ${slot} image (auto-converted to WebP). Remember to Save.`);
-    } else {
-      flash(data.error || "Upload failed");
+  const handleDelete = async (vehicle: AdminVehicle) => {
+    if (!window.confirm(`Delete Kia ${vehicle.name}, its trims and specifications? This cannot be undone.`)) return;
+    if (await run(() => api(`/vehicles/${vehicle.id}`, "DELETE"), "Vehicle deleted.")) await reload();
+  };
+
+  const setOverride = (slot: keyof VehicleMediaOverrides, url: string | undefined) =>
+    setSelected((current) => current && { ...current, mediaOverrides: { ...current.mediaOverrides, [slot]: url } });
+
+  const handleMediaUpload = async (slot: keyof VehicleMediaOverrides, file: File) => {
+    flash("Uploading…");
+    try {
+      setOverride(slot, await uploadMedia(file));
+      flash(`Uploaded the ${slot} picture. Save to publish it.`);
+    } catch (err) {
+      flash(messageOf(err));
     }
   };
 
@@ -210,11 +174,7 @@ export default function VehiclesManager() {
         </button>
       </div>
 
-      {toast && (
-        <div className="border-l-4 border-kia-red bg-white px-4 py-3 text-sm font-bold text-midnight shadow-sm">
-          {toast}
-        </div>
-      )}
+      {!selected && <Toast message={toast ?? error} />}
 
       {showCreate && (
         <form
@@ -286,7 +246,7 @@ export default function VehiclesManager() {
             </tr>
           </thead>
           <tbody className="divide-y divide-midnight/10">
-            {loading ? (
+            {!data ? (
               <tr>
                 <td colSpan={6} className="px-5 py-8 text-center text-ash">
                   Loading vehicles...
@@ -328,6 +288,9 @@ export default function VehiclesManager() {
                     >
                       Edit vehicle &amp; specs
                     </button>
+                    <button type="button" onClick={() => handleDelete(v)} className="ml-4 font-bold text-kia-red underline">
+                      Delete
+                    </button>
                   </td>
                 </tr>
               ))
@@ -356,7 +319,7 @@ export default function VehiclesManager() {
                 disabled={saving}
                 className="btn btn-sm btn-dark"
               >
-                {saving ? "Saving..." : "Save & publish changes"}
+                {saving ? "Saving..." : "Save changes"}
               </button>
               <button
                 type="button"
@@ -464,6 +427,73 @@ export default function VehiclesManager() {
             </div>
           </div>
 
+          <div className="grid gap-5 md:grid-cols-2">
+            <label className="text-xs font-bold uppercase text-ash">
+              Search description
+              <textarea
+                rows={2}
+                value={selected.metaDescription}
+                onChange={(e) => setSelected({ ...selected, metaDescription: e.target.value })}
+                className="mt-1 w-full border border-midnight/20 px-3 py-2 text-sm font-normal normal-case"
+              />
+            </label>
+            <label className="text-xs font-bold uppercase text-ash">
+              Main picture description
+              <textarea
+                rows={2}
+                value={selected.heroAlt}
+                onChange={(e) => setSelected({ ...selected, heroAlt: e.target.value })}
+                className="mt-1 w-full border border-midnight/20 px-3 py-2 text-sm font-normal normal-case"
+              />
+            </label>
+            <label className="text-xs font-bold uppercase text-ash">
+              Specifications disclaimer
+              <textarea
+                rows={2}
+                value={selected.specsDisclaimer ?? ""}
+                onChange={(e) => setSelected({ ...selected, specsDisclaimer: e.target.value || null })}
+                className="mt-1 w-full border border-midnight/20 px-3 py-2 text-sm font-normal normal-case"
+              />
+            </label>
+            <div className="flex flex-wrap items-end gap-5 text-xs font-bold uppercase text-ash">
+              <label>
+                Position in lists
+                <input
+                  type="number"
+                  min={0}
+                  value={selected.displayOrder}
+                  onChange={(e) => setSelected({ ...selected, displayOrder: Number(e.target.value) })}
+                  className="mt-1 block w-28 border border-midnight/20 px-3 py-2 text-sm"
+                />
+              </label>
+              <label className="flex items-center gap-2 pb-2">
+                <input
+                  type="checkbox"
+                  checked={selected.hasVideos}
+                  onChange={(e) => setSelected({ ...selected, hasVideos: e.target.checked })}
+                />
+                Has videos
+              </label>
+            </div>
+          </div>
+
+          {/* Page text */}
+          <div className="border-t border-midnight/15 pt-6">
+            <h4 className="text-sm font-bold uppercase tracking-wider text-midnight">Page sections</h4>
+            {Object.entries(selected.content).map(([key, value]) => (
+              <details key={key} className="mt-3 border border-midnight/15">
+                <summary className="cursor-pointer px-4 py-2.5 text-sm font-bold capitalize">{key}</summary>
+                <div className="p-3">
+                  <ValueEditor
+                    name={key}
+                    value={value}
+                    onChange={(v) => setSelected({ ...selected, content: { ...selected.content, [key]: v } })}
+                  />
+                </div>
+              </details>
+            ))}
+          </div>
+
           {/* Media Overrides Uploader */}
           <div className="border-t border-midnight/15 pt-6">
             <h4 className="text-sm font-bold uppercase tracking-wider text-midnight">
@@ -480,6 +510,11 @@ export default function VehiclesManager() {
                     <p className="mt-1 truncate text-ash">
                       {selected.mediaOverrides?.[slot] || "Using default slot"}
                     </p>
+                    {selected.mediaOverrides?.[slot] && (
+                      <button type="button" onClick={() => setOverride(slot, undefined)} className="mt-1 font-bold text-kia-red underline">
+                        Use default
+                      </button>
+                    )}
                     <input
                       type="file"
                       accept="image/*"
@@ -513,7 +548,7 @@ export default function VehiclesManager() {
             <div className="mt-4 flex flex-wrap gap-2 border-b border-midnight/10 pb-3">
               {selected.trims.map((t, idx) => (
                 <button
-                  key={`${t.name}-${idx}`}
+                  key={idx}
                   type="button"
                   onClick={() => setActiveTrimIdx(idx)}
                   className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors ${
@@ -591,6 +626,24 @@ export default function VehiclesManager() {
                   </div>
                 </div>
 
+                <label className="block max-w-xs text-xs font-bold text-ash">
+                  Price (BDT, optional)
+                  <input
+                    value={activeTrim.priceBdt ?? ""}
+                    onChange={(e) => updateActiveTrim({ priceBdt: e.target.value || null })}
+                    className="mt-1 w-full border border-midnight/20 px-3 py-2 text-sm font-normal"
+                  />
+                </label>
+
+                {(["exteriorColors", "interiorColors", "dimensions"] as const).map((key) => (
+                  <ValueEditor
+                    key={key}
+                    name={key}
+                    value={activeTrim.specs[key]}
+                    onChange={(v) => updateActiveTrim({ specs: { ...activeTrim.specs, [key]: v } as TrimSpecsJson })}
+                  />
+                ))}
+
                 <div className="grid gap-5 md:grid-cols-2">
                   {SPEC_FIELDS.map(({ key, label }) => {
                     const arr = (activeTrim.specs[key] as string[]) || [];
@@ -602,15 +655,9 @@ export default function VehiclesManager() {
                         <textarea
                           rows={5}
                           value={arr.join("\n")}
-                          onChange={(e) => {
-                            const lines = e.target.value
-                              .split("\n")
-                              .map((s) => s.trim())
-                              .filter(Boolean);
-                            updateActiveTrim({
-                              specs: { ...activeTrim.specs, [key]: lines },
-                            });
-                          }}
+                          onChange={(e) =>
+                            updateActiveTrim({ specs: { ...activeTrim.specs, [key]: e.target.value.split("\n") } })
+                          }
                           className="mt-1 w-full border border-midnight/20 p-3 font-mono text-xs"
                         />
                       </div>

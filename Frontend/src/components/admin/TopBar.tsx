@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import type { Profile } from "./profile";
+import type { Profile } from "@/data/admin";
 import Notifications, { type Notice } from "./Notifications";
 
 const ITEM = "block w-full px-4 py-2.5 text-left text-sm hover:bg-midnight/5";
@@ -12,11 +12,13 @@ export default function TopBar({
   profile,
   notices,
   onSettings,
+  onSignOut,
 }: {
   title: string;
   profile: Profile;
   notices: Notice[];
   onSettings: () => void;
+  onSignOut: () => void;
 }) {
   const [open, setOpen] = useState(false);
   const settings = () => {
@@ -69,9 +71,9 @@ export default function TopBar({
               <button type="button" onClick={settings} className={ITEM}>
                 Profile & Settings
               </button>
-              <Link href="/" className={`${ITEM} border-t border-midnight/10`}>
+              <button type="button" onClick={onSignOut} className={`${ITEM} border-t border-midnight/10`}>
                 Log Out
-              </Link>
+              </button>
             </div>
           )}
         </div>

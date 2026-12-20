@@ -1,367 +1,160 @@
 "use client";
 
-import { adminFetch } from "@/data/admin";
-import { useCallback, useEffect, useState } from "react";
+import { useState } from "react";
+import { api } from "@/data/admin";
+import { Notice, PageTitle, Toast, useData, useToast } from "./ui";
 
-type LeadTab = "test-drives" | "services" | "inquiries";
+type Lead = Record<string, string>;
+type Leads = { testDrives: Lead[]; services: Lead[]; inquiries: Lead[]; brochureRequests: Lead[] };
 
-type TestDriveRow = {
-  id: number;
-  referenceCode: string;
-  vehicleName: string;
-  trimName: string;
-  preferredDate: string;
-  timeSlot: string;
-  customerName: string;
-  phone: string;
-  email: string;
-  status: string;
-  internalNotes: string;
-  createdAt: string;
-};
-
-type ServiceRow = {
-  id: number;
-  referenceCode: string;
-  model: string;
-  serviceType: string;
-  preferredDate: string;
-  registrationNo: string;
-  customerName: string;
-  phone: string;
-  email: string;
-  customerNotes: string;
-  status: string;
-  internalNotes: string;
-  createdAt: string;
-};
-
-type InquiryRow = {
-  id: number;
-  referenceCode: string;
-  topic: string;
-  name: string;
-  phone: string;
-  email: string;
-  message: string;
-  status: string;
-  internalNotes: string;
-  createdAt: string;
-};
+const TABS = [
+  {
+    kind: "test-drives",
+    list: "testDrives",
+    label: "Test Drives",
+    statuses: ["new", "confirmed", "completed", "cancelled"],
+    detail: (r: Lead) => [`Kia ${r.vehicleName} (${r.trimName})`, `Preferred: ${r.preferredDate} · ${r.timeSlot}`],
+  },
+  {
+    kind: "services",
+    list: "services",
+    label: "Service Bookings",
+    statuses: ["new", "scheduled", "in_workshop", "completed", "cancelled"],
+    detail: (r: Lead) => [
+      `Kia ${r.model} — ${r.serviceType}`,
+      `Date: ${r.preferredDate}${r.registrationNo ? ` · Reg: ${r.registrationNo}` : ""}`,
+      r.customerNotes,
+    ],
+  },
+  {
+    kind: "inquiries",
+    list: "inquiries",
+    label: "Contact & Corporate",
+    statuses: ["new", "replied", "closed"],
+    detail: (r: Lead) => [r.topic, r.message],
+  },
+  {
+    kind: "brochures",
+    list: "brochureRequests",
+    label: "Brochure Requests",
+    statuses: [],
+    detail: (r: Lead) => [`Kia ${r.vehicleName}`, r.address],
+  },
+] as const;
 
 export default function LeadsManager() {
-  const [tab, setTab] = useState<LeadTab>("test-drives");
-  const [testDrives, setTestDrives] = useState<TestDriveRow[]>([]);
-  const [services, setServices] = useState<ServiceRow[]>([]);
-  const [inquiries, setInquiries] = useState<InquiryRow[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { data, error, reload } = useData<Leads>("/leads");
+  const { toast, run } = useToast();
+  const [active, setActive] = useState<(typeof TABS)[number]["kind"]>("test-drives");
   const [query, setQuery] = useState("");
-  const [toast, setToast] = useState<string | null>(null);
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    const res = await adminFetch("/api/admin/leads?type=all");
-    if (res.ok) {
-      const data = await res.json();
-      setTestDrives(data.testDrives || []);
-      setServices(data.services || []);
-      setInquiries(data.inquiries || []);
-    }
-    setLoading(false);
-  }, []);
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    load();
-  }, [load]);
-
-  const updateLead = async (
-    type: LeadTab,
-    id: number,
-    patch: { status?: string; internalNotes?: string },
-  ) => {
-    const res = await adminFetch("/api/admin/leads", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ type, id, ...patch }),
-    });
-    if (res.ok) {
-      setToast("Lead updated.");
-      setTimeout(() => setToast(null), 2500);
-      await load();
-    }
-  };
-
+  const tab = TABS.find((t) => t.kind === active)!;
   const q = query.trim().toLowerCase();
-  const filteredTd = testDrives.filter(
-    (r) =>
-      !q ||
-      [r.referenceCode, r.customerName, r.phone, r.vehicleName, r.status]
-        .join(" ")
-        .toLowerCase()
-        .includes(q),
-  );
-  const filteredSvc = services.filter(
-    (r) =>
-      !q ||
-      [r.referenceCode, r.customerName, r.phone, r.model, r.serviceType, r.status]
-        .join(" ")
-        .toLowerCase()
-        .includes(q),
-  );
-  const filteredInq = inquiries.filter(
-    (r) =>
-      !q ||
-      [r.referenceCode, r.name, r.phone, r.topic, r.message, r.status]
-        .join(" ")
-        .toLowerCase()
-        .includes(q),
-  );
+  const rows = (data?.[tab.list] ?? []).filter((r) => !q || Object.values(r).join(" ").toLowerCase().includes(q));
+
+  const change = async (action: () => Promise<unknown>, message: string) => {
+    if (await run(action, message)) await reload();
+  };
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h2 className="text-2xl font-bold tracking-tight text-midnight">
-            Lead CRM Inbox
-          </h2>
-          <p className="text-sm text-ash">
-            Live submissions from Book a Test Drive, Service Appointments, and
-            Showroom Contact &amp; Corporate Inquiries.
-          </p>
+      <PageTitle title="Lead CRM Inbox" intro="What visitors sent from the website's forms.">
+        <div className="flex gap-3">
+          <button type="button" onClick={reload} className="btn btn-sm btn-outline">
+            Refresh
+          </button>
+          <a href={`/api/admin/leads/${tab.kind}/export.csv`} className="btn btn-sm btn-dark">
+            Export CSV
+          </a>
         </div>
+      </PageTitle>
 
-        <a
-          href={`/api/admin/leads?type=${tab}&format=csv`}
-          className="btn btn-sm btn-dark"
-        >
-          Export CSV
-        </a>
-      </div>
-
-      {toast && (
-        <div className="border-l-4 border-kia-red bg-white px-4 py-2.5 text-sm font-bold text-midnight shadow-sm">
-          {toast}
-        </div>
-      )}
+      <Toast message={toast ?? error} />
 
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-midnight/15 pb-4">
         <div className="flex flex-wrap gap-6">
-          {[
-            { id: "test-drives" as const, label: `Test Drives (${testDrives.length})` },
-            { id: "services" as const, label: `Service Bookings (${services.length})` },
-            { id: "inquiries" as const, label: `Contact & Corporate (${inquiries.length})` },
-          ].map((t) => (
+          {TABS.map((t) => (
             <button
-              key={t.id}
+              key={t.kind}
               type="button"
-              onClick={() => setTab(t.id)}
-              className={`relative pt-2 text-sm ${
-                tab === t.id ? "font-bold text-midnight" : "text-ash hover:text-midnight"
-              }`}
+              onClick={() => setActive(t.kind)}
+              className={`border-t-2 pt-2 text-sm ${active === t.kind ? "border-kia-red font-bold" : "border-transparent text-ash"}`}
             >
-              <span
-                aria-hidden
-                className={`absolute inset-x-0 top-0 h-[2px] ${
-                  tab === t.id ? "bg-kia-red" : "bg-transparent"
-                }`}
-              />
-              {t.label}
+              {t.label} ({data?.[t.list].length ?? 0})
             </button>
           ))}
         </div>
-
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search name, phone, reference..."
+          placeholder="Search name, phone, reference…"
           className="w-full max-w-xs border border-midnight/20 bg-white px-3 py-2 text-sm"
         />
       </div>
 
-      {loading ? (
-        <div className="bg-white p-8 text-center text-sm text-ash">
-          Loading leads...
-        </div>
-      ) : tab === "test-drives" ? (
-        <div className="space-y-3">
-          {filteredTd.length === 0 ? (
-            <p className="bg-white p-8 text-center text-sm text-ash">
-              No test drive bookings yet.
-            </p>
-          ) : (
-            filteredTd.map((r) => (
-              <div
-                key={r.id}
-                className="grid gap-4 border border-midnight/15 bg-white p-5 md:grid-cols-12"
-              >
-                <div className="md:col-span-4">
-                  <span className="text-xs font-bold text-kia-red">
-                    {r.referenceCode}
-                  </span>
-                  <p className="mt-1 text-base font-bold text-midnight">
-                    {r.customerName}
-                  </p>
-                  <p className="text-xs text-ash">
-                    {r.phone} · {r.email}
-                  </p>
-                </div>
-                <div className="md:col-span-4 text-sm">
-                  <p className="font-bold text-midnight">
-                    Kia {r.vehicleName} ({r.trimName})
-                  </p>
-                  <p className="text-xs text-ash">
-                    Preferred: {r.preferredDate} · {r.timeSlot}
-                  </p>
-                </div>
-                <div className="flex flex-col gap-2 md:col-span-4">
-                  <select
-                    value={r.status}
-                    onChange={(e) =>
-                      updateLead("test-drives", r.id, { status: e.target.value })
-                    }
-                    className="border border-midnight/20 bg-white px-3 py-1.5 text-xs font-bold"
-                  >
-                    <option value="new">New</option>
-                    <option value="confirmed">Confirmed</option>
-                    <option value="completed">Completed</option>
-                    <option value="cancelled">Cancelled</option>
-                  </select>
-                  <input
-                    defaultValue={r.internalNotes}
-                    placeholder="Advisor notes (blur to save)..."
-                    onBlur={(e) =>
-                      updateLead("test-drives", r.id, {
-                        internalNotes: e.target.value,
-                      })
-                    }
-                    className="border border-midnight/15 px-3 py-1.5 text-xs"
-                  />
-                </div>
-              </div>
-            ))
-          )}
-        </div>
-      ) : tab === "services" ? (
-        <div className="space-y-3">
-          {filteredSvc.length === 0 ? (
-            <p className="bg-white p-8 text-center text-sm text-ash">
-              No service appointments yet.
-            </p>
-          ) : (
-            filteredSvc.map((r) => (
-              <div
-                key={r.id}
-                className="grid gap-4 border border-midnight/15 bg-white p-5 md:grid-cols-12"
-              >
-                <div className="md:col-span-4">
-                  <span className="text-xs font-bold text-kia-red">
-                    {r.referenceCode}
-                  </span>
-                  <p className="mt-1 text-base font-bold text-midnight">
-                    {r.customerName}
-                  </p>
-                  <p className="text-xs text-ash">
-                    {r.phone} {r.email ? `· ${r.email}` : ""}
-                  </p>
-                </div>
-                <div className="md:col-span-4 text-sm">
-                  <p className="font-bold text-midnight">
-                    Kia {r.model} — {r.serviceType}
-                  </p>
-                  <p className="text-xs text-ash">
-                    Date: {r.preferredDate}{" "}
-                    {r.registrationNo ? `· Reg: ${r.registrationNo}` : ""}
-                  </p>
-                  {r.customerNotes && (
-                    <p className="mt-1 text-xs text-midnight/75">
-                      “{r.customerNotes}”
-                    </p>
-                  )}
-                </div>
-                <div className="flex flex-col gap-2 md:col-span-4">
-                  <select
-                    value={r.status}
-                    onChange={(e) =>
-                      updateLead("services", r.id, { status: e.target.value })
-                    }
-                    className="border border-midnight/20 bg-white px-3 py-1.5 text-xs font-bold"
-                  >
-                    <option value="new">New</option>
-                    <option value="scheduled">Scheduled</option>
-                    <option value="in_workshop">In Workshop</option>
-                    <option value="completed">Completed</option>
-                    <option value="cancelled">Cancelled</option>
-                  </select>
-                  <input
-                    defaultValue={r.internalNotes}
-                    placeholder="Workshop notes (blur to save)..."
-                    onBlur={(e) =>
-                      updateLead("services", r.id, {
-                        internalNotes: e.target.value,
-                      })
-                    }
-                    className="border border-midnight/15 px-3 py-1.5 text-xs"
-                  />
-                </div>
-              </div>
-            ))
-          )}
-        </div>
+      {!data ? (
+        <Notice>Loading leads…</Notice>
+      ) : rows.length === 0 ? (
+        <Notice>{q ? "No matches." : "Nothing here yet."}</Notice>
       ) : (
-        <div className="space-y-3">
-          {filteredInq.length === 0 ? (
-            <p className="bg-white p-8 text-center text-sm text-ash">
-              No contact inquiries yet.
-            </p>
-          ) : (
-            filteredInq.map((r) => (
-              <div
-                key={r.id}
-                className="grid gap-4 border border-midnight/15 bg-white p-5 md:grid-cols-12"
-              >
+        <ul className="space-y-3">
+          {rows.map((r) => {
+            const [heading, ...rest] = tab.detail(r);
+            const path = `/leads/${tab.kind}/${r.id}`;
+            return (
+              <li key={`${tab.kind}-${r.id}`} className="grid gap-4 border border-midnight/15 bg-white p-5 md:grid-cols-12">
                 <div className="md:col-span-4">
-                  <span className="text-xs font-bold text-kia-red">
-                    {r.referenceCode}
-                  </span>
-                  <p className="mt-1 text-base font-bold text-midnight">
-                    {r.name}
-                  </p>
-                  <p className="text-xs text-ash">
-                    {r.phone} · {r.email}
-                  </p>
+                  <span className="text-xs font-bold text-kia-red">{r.referenceCode ?? new Date(r.createdAt!).toLocaleDateString("en-GB")}</span>
+                  <p className="mt-1 font-bold">{r.customerName ?? r.name}</p>
+                  <p className="text-xs text-ash">{[r.phone, r.email].filter(Boolean).join(" · ")}</p>
                 </div>
-                <div className="md:col-span-4 text-sm">
-                  <p className="font-bold text-midnight">{r.topic}</p>
-                  <p className="mt-1 text-xs text-midnight/80">{r.message}</p>
+                <div className="text-sm md:col-span-4">
+                  <p className="font-bold">{heading}</p>
+                  {rest.filter(Boolean).map((line) => (
+                    <p key={line} className="mt-1 text-xs text-midnight/75">
+                      {line}
+                    </p>
+                  ))}
                 </div>
-                <div className="flex flex-col gap-2 md:col-span-4">
-                  <select
-                    value={r.status}
-                    onChange={(e) =>
-                      updateLead("inquiries", r.id, { status: e.target.value })
-                    }
-                    className="border border-midnight/20 bg-white px-3 py-1.5 text-xs font-bold"
+                <div className="flex flex-col gap-2 text-xs md:col-span-4">
+                  {tab.statuses.length > 0 && (
+                    <>
+                      <select
+                        aria-label="Status"
+                        value={r.status}
+                        onChange={(e) => change(() => api(path, "PATCH", { status: e.target.value }), "Lead updated.")}
+                        className="border border-midnight/20 bg-white px-3 py-1.5 font-bold"
+                      >
+                        {tab.statuses.map((s) => (
+                          <option key={s} value={s}>
+                            {s.replace("_", " ")}
+                          </option>
+                        ))}
+                      </select>
+                      <input
+                        aria-label="Notes"
+                        defaultValue={r.internalNotes}
+                        placeholder="Notes (saved when you leave the box)"
+                        onBlur={(e) =>
+                          e.target.value !== r.internalNotes &&
+                          change(() => api(path, "PATCH", { internalNotes: e.target.value }), "Note saved.")
+                        }
+                        className="border border-midnight/15 px-3 py-1.5"
+                      />
+                    </>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => window.confirm("Delete this lead for good?") && change(() => api(path, "DELETE"), "Deleted.")}
+                    className="self-end font-bold text-kia-red underline"
                   >
-                    <option value="new">New</option>
-                    <option value="replied">Replied</option>
-                    <option value="closed">Closed</option>
-                  </select>
-                  <input
-                    defaultValue={r.internalNotes}
-                    placeholder="Follow-up notes (blur to save)..."
-                    onBlur={(e) =>
-                      updateLead("inquiries", r.id, {
-                        internalNotes: e.target.value,
-                      })
-                    }
-                    className="border border-midnight/15 px-3 py-1.5 text-xs"
-                  />
+                    Delete
+                  </button>
                 </div>
-              </div>
-            ))
-          )}
-        </div>
+              </li>
+            );
+          })}
+        </ul>
       )}
     </div>
   );
