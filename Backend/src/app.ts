@@ -6,6 +6,7 @@ import { auth } from "./auth/routes.js";
 import { cms } from "./cms/index.js";
 import { env } from "./config/env.js";
 import { errorHandler, unknownRoute } from "./middleware/error.js";
+import { site } from "./public/site.js";
 import { health } from "./routes/health.js";
 
 export function createApp() {
@@ -21,6 +22,7 @@ export function createApp() {
   app.use("/api/health", health);
   app.use("/api/admin/auth", auth);
   app.use("/api/admin", cms);
+  app.use("/api/public/site", site);
 
   app.use(unknownRoute);
   app.use(errorHandler);
