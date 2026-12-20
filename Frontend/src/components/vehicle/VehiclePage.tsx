@@ -87,7 +87,7 @@ export default function VehiclePage({ vehicle: v }: { vehicle: CmsVehicle }) {
         </div>
       </section>
 
-      <CarInformation slug={v.slug} />
+      <CarInformation slug={v.slug} name={v.name} />
       <SectionNav name={v.name} />
 
       {/* 360° view, then the feature sections, then the specification */}
