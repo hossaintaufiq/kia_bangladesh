@@ -10,6 +10,9 @@ import SiteContentManager from "./SiteContentManager";
 import UsersManager from "./UsersManager";
 import { adminFetch, type Overview } from "@/data/admin";
 import Dashboard from "./Dashboard";
+import TopBar from "./TopBar";
+import Settings from "./Settings";
+import { useProfile } from "./profile";
 
 type OverviewStats = {
   vehicles: number;
@@ -26,13 +29,16 @@ type AdminSection =
   | "leads"
   | "newsroom"
   | "content"
-  | "users";
+  | "users"
+  | "settings";
 
 export default function AdminShell() {
   const [section, setSection] = useState<AdminSection>("overview");
   const [stats, setStats] = useState<OverviewStats | null>(null);
   const [overview, setOverview] = useState<Overview | null>(null);
 
+
+  const profile = useProfile();
 
   useEffect(() => {
     adminFetch("/api/admin/overview")
@@ -58,6 +64,7 @@ export default function AdminShell() {
     { id: "content", label: "Site Content & Settings" },
     { id: "users", label: "Users & RBAC" },
   ];
+  const title = navItems.find((i) => i.id === section)?.label ?? "Settings";
 
   return (
     <div className="flex h-screen overflow-hidden bg-stone text-midnight">
@@ -97,22 +104,12 @@ export default function AdminShell() {
             })}
         </nav>
 
-        <div className="border-t border-white/15 p-5 text-xs">
-          <div className="flex items-center justify-between">
-            <Link
-              href="/"
-              target="_blank"
-              className="text-white/75 underline hover:text-white"
-            >
-              Live site ↗
-            </Link>
-          </div>
-        </div>
       </aside>
 
-      {/* Main Content Area */}
-      <main className="flex-1 overflow-auto p-6 md:p-10">
-        <div className="mx-auto max-w-6xl">
+      {/* Top bar and content */}
+      <div className="flex min-w-0 flex-1 flex-col">
+        <TopBar title={title} profile={profile} onSettings={() => setSection("settings")} />
+        <main className="flex-1 overflow-auto p-4 md:p-6">
           <p role="note" className="mb-6 border-l-4 border-amber-500 bg-amber-50 px-4 py-3 text-xs font-bold text-amber-950">
             Preview: no backend is connected yet, so changes are not saved.
           </p>
@@ -123,8 +120,9 @@ export default function AdminShell() {
           {section === "newsroom" && <NewsManager />}
           {section === "content" && <SiteContentManager />}
           {section === "users" && <UsersManager />}
-        </div>
-      </main>
+          {section === "settings" && <Settings profile={profile} />}
+        </main>
+      </div>
     </div>
   );
 }

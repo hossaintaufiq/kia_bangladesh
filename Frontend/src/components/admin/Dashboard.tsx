@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Overview } from "@/data/admin";
 
 /* One series per chart, so one hue (the validated default blue). Text stays ink. */
@@ -45,14 +45,21 @@ function Bars({ rows, suffix = "", share }: { rows: { label: string; value: numb
 
 function Trend({ labels, values }: { labels: string[]; values: number[] }) {
   const [hover, setHover] = useState<number | null>(null);
-  const W = 1000;
+  // Draw at the card's real width, so text stays one size on wide screens.
+  const box = useRef<HTMLDivElement>(null);
+  const [W, setW] = useState(1000);
+  useEffect(() => {
+    const ro = new ResizeObserver(([entry]) => setW(Math.max(320, Math.round(entry.contentRect.width))));
+    ro.observe(box.current!);
+    return () => ro.disconnect();
+  }, []);
   const H = 240;
   const top = Math.ceil(Math.max(...values) / 500) * 500;
   const x = (i: number) => 50 + (i * (W - 110)) / (values.length - 1);
   const y = (v: number) => H - 28 - (v / top) * (H - 48);
   const shown = hover ?? values.length - 1;
   return (
-    <>
+    <div ref={box}>
       <svg
         viewBox={`0 0 ${W} ${H}`}
         role="img"
@@ -101,7 +108,7 @@ function Trend({ labels, values }: { labels: string[]; values: number[] }) {
           </tbody>
         </table>
       </details>
-    </>
+    </div>
   );
 }
 
