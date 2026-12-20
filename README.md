@@ -47,33 +47,45 @@ Each model has a page at `/vehicles/[slug]` with a 360° viewer, colour swatches
 
 Read these before going live.
 
-- **There is no backend.** Test drive, service, contact and brochure forms check the input but store nothing.
-- **`/admin` is a preview.** It has no login, shows the content from the code and does not save changes. Anyone who knows the address can open it.
+- **The admin password is in the code, and this repository is public.** Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` on the server.
+- **One person can sign in.** Staff users can be recorded but cannot log in yet.
+- **No email or SMS alerts.** New leads appear in the admin inbox only.
+- **A new model gets a simple page** until its photos and videos are added to `Frontend/public/vehicles/`.
 
 ## Tech stack
 
 - Next.js 16 (App Router, Turbopack, Cache Components)
 - React 19 and TypeScript
 - Tailwind CSS 4, Framer Motion, Three.js
+- CMS backend: Node, Express, TypeScript, zod, Prisma and PostgreSQL
 
 ## Getting started
 
-You need Node.js 22 or newer.
+You need Node.js 22 or newer and PostgreSQL. Start the CMS backend first, then the website.
 
 ```bash
 git clone https://github.com/hossaintaufiq/kia_bangladesh.git
-cd kia_bangladesh/Frontend
+cd kia_bangladesh/Backend
+cp .env.example .env        # set DATABASE_URL and JWT_SECRET
+npm install
+npm run db:deploy && npm run db:seed
+npm run dev
+```
+
+```bash
+cd kia_bangladesh/Frontend   # second terminal
+cp .env.example .env.local
 npm install
 npm run dev
 ```
 
-Open <http://localhost:3000>. No database server or Docker is needed.
+Open <http://localhost:3000>. Without the backend the site still shows its built-in content, but forms and the admin panel do not work.
 
-## Admin panel
+## Admin panel (CMS)
 
-Run `npm run dev` and open <http://localhost:3000/admin>. There is no login.
+Open <http://localhost:3000/admin> and sign in (see [Backend/README.md](Backend/README.md#signing-in)). Changes appear on the website within about half a minute.
 
-Its screens read through `adminFetch` in `Frontend/src/data/admin.ts`. To connect a backend, replace that function with real API calls and add sign-in.
+It manages vehicles and specifications, brochures, news, the home slideshow, every page's text and pictures, menus, SEO titles, showrooms, service packages, uploads, staff records and the lead inbox.
 
 ## Scripts
 
@@ -91,16 +103,16 @@ Run these inside `Frontend/`.
 ## Project structure
 
 ```
+├── Backend/                CMS: API, database and uploads
 ├── Doc/                    Kia brand guideline reference
 ├── Frontend/
-│   ├── brochures/          PDFs sent by the brochure form
 │   ├── docs/               Vehicle media guide
 │   ├── public/             Images, videos, fonts, 360° frames
 │   ├── scripts/            Asset checker
 │   └── src/
-│       ├── app/            Pages and API routes
+│       ├── app/            Pages
 │       ├── components/     UI: admin, hero, intro, pages, sections, vehicle
-│       ├── data/           Vehicle content and specifications
+│       ├── data/           Fallback content, used while the CMS is unreachable
 │       └── lib/            Shared content
 └── SECURITY.md
 ```
@@ -111,4 +123,4 @@ Replace a picture by overwriting the file with the same name under `Frontend/pub
 
 ## Hosting
 
-`npm run build` then `npm run start`, from inside `Frontend/`, on any host that runs Next.js.
+The website and the backend are two Node servers, plus PostgreSQL. Steps and the checklist are in [Backend/README.md](Backend/README.md#going-to-production).
