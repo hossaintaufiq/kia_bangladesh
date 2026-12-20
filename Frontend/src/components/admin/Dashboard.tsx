@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Overview } from "@/data/admin";
+import { GALLERY } from "@/data/vehicles/media";
 
 /* One series per chart, so one hue (the validated default blue). Text stays ink. */
 const BLUE = "#2a78d6";
@@ -18,7 +19,8 @@ function Heading({ title, note }: { title: string; note: string }) {
 }
 
 function Bars({ rows, suffix = "", share }: { rows: { label: string; value: number }[]; suffix?: string; share?: boolean }) {
-  const max = Math.max(...rows.map((r) => r.value));
+  if (!rows.length) return <p className="text-xs text-ash">No visits recorded yet.</p>;
+  const max = Math.max(1, ...rows.map((r) => r.value));
   return (
     <ul className="space-y-2.5">
       {rows.map((r) => (
@@ -49,7 +51,9 @@ function Trend({ labels, values }: { labels: string[]; values: number[] }) {
     return () => ro.disconnect();
   }, []);
   const H = 240;
-  const top = Math.ceil(Math.max(...values) / 500) * 500;
+  const peak = Math.max(1, ...values);
+  const step = peak > 1000 ? 500 : peak > 100 ? 100 : 10;
+  const top = Math.ceil(peak / step) * step;
   const x = (i: number) => 50 + (i * (W - 110)) / (values.length - 1);
   const y = (v: number) => H - 28 - (v / top) * (H - 48);
   const shown = hover ?? values.length - 1;
@@ -109,7 +113,9 @@ function Trend({ labels, values }: { labels: string[]; values: number[] }) {
 
 export default function Dashboard({ data }: { data: Overview }) {
   const { engagement: e, website: w } = data;
-  const total = (key: "trims" | "photos") => w.models.reduce((n, m) => n + m[key], 0);
+  const photosOf = (slug: string) => (GALLERY[slug]?.exterior.length ?? 0) + (GALLERY[slug]?.interior.length ?? 0);
+  const trims = w.models.reduce((n, m) => n + m.trims, 0);
+  const photos = w.models.reduce((n, m) => n + photosOf(m.slug), 0);
   const sample = e.sample && (
     <span className="border border-midnight/30 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-midnight">
       Demo
@@ -121,8 +127,8 @@ export default function Dashboard({ data }: { data: Overview }) {
         <p className="text-xs font-bold uppercase tracking-widest text-kia-red">Meghna Automobiles Ltd.</p>
         <h1 className="mt-1 text-3xl font-light tracking-tight">Dashboard</h1>
         <p className="mt-3 max-w-3xl text-sm text-midnight/80">
-          The website presents <strong>{w.models.length} models</strong> with <strong>{total("trims")} trims</strong>,{" "}
-          <strong>{total("photos")} gallery photos</strong> and a brochure for{" "}
+          The website presents <strong>{w.models.length} models</strong> with <strong>{trims} trims</strong>,{" "}
+          <strong>{photos} gallery photos</strong> and a brochure for{" "}
           <strong>{w.models.filter((m) => m.brochure).length}</strong> of them. Visitors can book a test drive or service,
           send an enquiry and download a brochure.
         </p>
@@ -201,7 +207,7 @@ export default function Dashboard({ data }: { data: Overview }) {
                   <td className="pr-4">{m.category}</td>
                   <td className="pr-4">{m.trims}</td>
                   <td className="pr-4">{m.colours360 || "Still image"}</td>
-                  <td className="pr-4">{m.photos}</td>
+                  <td className="pr-4">{photosOf(m.slug)}</td>
                   <td>{m.brochure ? "Available" : "Pending"}</td>
                 </tr>
               ))}

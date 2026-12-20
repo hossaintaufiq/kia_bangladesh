@@ -8,53 +8,64 @@ import LeadsManager from "./LeadsManager";
 import NewsManager from "./NewsManager";
 import SiteContentManager from "./SiteContentManager";
 import UsersManager from "./UsersManager";
-import { adminFetch, type Overview } from "@/data/admin";
+import BrochureManager from "./BrochureManager";
+import MediaLibrary from "./MediaLibrary";
+import Login from "./Login";
+import { api, SIGNED_OUT, type Overview, type Profile } from "@/data/admin";
 import Dashboard from "./Dashboard";
 import TopBar from "./TopBar";
 import Settings from "./Settings";
 import ContentEditor from "./ContentEditor";
-import { SECTIONS } from "@/data/admin-sections";
-import { useProfile } from "./profile";
 
-type OverviewStats = {
-  vehicles: number;
-  trims: number;
-  news: number;
-  newTestDrives: number;
-  newServices: number;
-  newInquiries: number;
+/* Sections made of page lists. */
+const PAGES: Record<string, string> = {
+  home: "Home Page",
+  brand: "Brand Page",
+  discover: "Discover Kia",
+  design: "Design Page",
+  innovation: "Innovation Page",
+  service: "Service Page",
+  navigation: "Menus & Footer",
+  booking: "Booking Options",
+  seo: "Page Titles & SEO",
 };
 
-type AdminSection =
-  | "overview"
-  | "vehicles"
-  | "leads"
-  | "newsroom"
-  | "content"
-  | "users"
-  | "settings"
-  | (string & {});
-
 export default function AdminShell() {
-  const [section, setSection] = useState<AdminSection>("overview");
-  const [stats, setStats] = useState<OverviewStats | null>(null);
-  const [overview, setOverview] = useState<Overview | null>(null);
-
-
-  const profile = useProfile();
+  const [signedIn, setSignedIn] = useState<boolean | null>(null);
 
   useEffect(() => {
-    adminFetch("/api/admin/overview")
-      .then((res) => res.json())
-      .then((data) => {
-        setStats(data.stats);
-        setOverview(data);
-      });
+    api("/auth/me").then(
+      () => setSignedIn(true),
+      () => setSignedIn(false),
+    );
+    const signOut = () => setSignedIn(false);
+    window.addEventListener(SIGNED_OUT, signOut);
+    return () => window.removeEventListener(SIGNED_OUT, signOut);
   }, []);
 
-  const page = (id: string) => ({ id, label: SECTIONS.find((s) => s.id === id)!.label });
+  if (signedIn === null) return <div className="min-h-screen bg-midnight" />;
+  if (!signedIn) return <Login onSignedIn={() => setSignedIn(true)} />;
+  return <Panel onSignOut={() => api("/auth/logout", "POST").finally(() => setSignedIn(false))} />;
+}
+
+function Panel({ onSignOut }: { onSignOut: () => void }) {
+  const [section, setSection] = useState("overview");
+  const [overview, setOverview] = useState<Overview | null>(null);
+  const [profile, setProfile] = useState<Profile>({ name: "Admin", email: "" });
+
+  useEffect(() => {
+    api<{ profile: Profile }>("/profile").then((d) => setProfile(d.profile), () => {});
+  }, []);
+
+  // Read again on each change of section, so counts and reminders stay current.
+  useEffect(() => {
+    api<Overview>("/overview").then(setOverview, () => {});
+  }, [section]);
+
+  const stats = overview?.stats;
+  const page = (id: string) => ({ id, label: PAGES[id]! });
   const badge = (stats?.newTestDrives ?? 0) + (stats?.newServices ?? 0) + (stats?.newInquiries ?? 0);
-  const navGroups: { name: string; items: { id: AdminSection; label: string; badge?: number }[] }[] = [
+  const navGroups: { name: string; items: { id: string; label: string; badge?: number }[] }[] = [
     {
       name: "Overview",
       items: [
@@ -64,7 +75,11 @@ export default function AdminShell() {
     },
     {
       name: "Catalogue",
-      items: [{ id: "vehicles", label: "Vehicles & Specs" }, page("brochures"), { id: "newsroom", label: "Newsroom" }],
+      items: [
+        { id: "vehicles", label: "Vehicles & Specs" },
+        { id: "brochures", label: "Brochures" },
+        { id: "newsroom", label: "Newsroom" },
+      ],
     },
     { name: "Pages", items: ["home", "brand", "discover", "design", "innovation", "service"].map(page) },
     {
@@ -74,14 +89,13 @@ export default function AdminShell() {
         page("navigation"),
         page("booking"),
         page("seo"),
-        page("media"),
+        { id: "media", label: "Media Library" },
         { id: "users", label: "Users & RBAC" },
       ],
     },
   ];
   const navItems = navGroups.flatMap((g) => g.items);
   const title = navItems.find((i) => i.id === section)?.label ?? "Settings";
-  const editor = SECTIONS.find((s) => s.id === section);
 
   return (
     <div className="flex h-screen overflow-hidden bg-stone text-midnight">
@@ -130,17 +144,24 @@ export default function AdminShell() {
 
       {/* Top bar and content */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <TopBar title={title} profile={profile} notices={overview?.website.attention ?? []} onSettings={() => setSection("settings")} />
+        <TopBar
+          title={title}
+          profile={profile}
+          notices={overview?.website.attention ?? []}
+          onSettings={() => setSection("settings")}
+          onSignOut={onSignOut}
+        />
         <main className="flex-1 overflow-auto p-4 md:p-6">
           {section === "overview" && overview && <Dashboard data={overview} />}
-
           {section === "vehicles" && <VehiclesManager />}
+          {section === "brochures" && <BrochureManager />}
           {section === "leads" && <LeadsManager />}
           {section === "newsroom" && <NewsManager />}
           {section === "content" && <SiteContentManager />}
+          {section === "media" && <MediaLibrary />}
           {section === "users" && <UsersManager />}
-          {section === "settings" && <Settings profile={profile} />}
-          {editor && <ContentEditor key={editor.id} section={editor} />}
+          {section === "settings" && <Settings key={profile.email} profile={profile} onSaved={setProfile} />}
+          {section in PAGES && <ContentEditor key={section} section={section} />}
         </main>
       </div>
     </div>

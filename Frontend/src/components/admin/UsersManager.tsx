@@ -1,174 +1,103 @@
 "use client";
 
-import { adminFetch } from "@/data/admin";
-import { useCallback, useEffect, useState } from "react";
+import { useState } from "react";
+import { api } from "@/data/admin";
 import type { UserRole } from "@/data/admin-types";
+import { INPUT, PageTitle, Toast, useData, useToast } from "./ui";
 
-type StaffUser = {
-  id: number;
-  email: string;
-  name: string;
-  role: UserRole;
-  active: boolean;
-  createdAt: string;
-};
+type StaffUser = { id: number; email: string; name: string; role: UserRole; active: boolean };
+
+const ROLES: { value: UserRole; label: string }[] = [
+  { value: "super_admin", label: "Super Admin" },
+  { value: "marketing_editor", label: "Marketing Editor" },
+  { value: "sales_desk", label: "Sales Desk" },
+  { value: "service_advisor", label: "Service Advisor" },
+];
+
+const EMPTY = { name: "", email: "", password: "", role: "marketing_editor" as UserRole };
+
+const options = ROLES.map((r) => (
+  <option key={r.value} value={r.value}>
+    {r.label}
+  </option>
+));
 
 export default function UsersManager() {
-  const [users, setUsers] = useState<StaffUser[]>([]);
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    password: "",
-    role: "marketing_editor" as UserRole,
-  });
-  const [toast, setToast] = useState<string | null>(null);
+  const { data, error, reload } = useData<{ users: StaffUser[] }>("/users");
+  const { toast, run } = useToast();
+  const [form, setForm] = useState(EMPTY);
 
-  const load = useCallback(async () => {
-    const res = await adminFetch("/api/admin/users");
-    if (res.ok) {
-      const data = await res.json();
-      setUsers(data.users || []);
-    }
-  }, []);
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    load();
-  }, [load]);
-
-  const flash = (msg: string) => {
-    setToast(msg);
-    setTimeout(() => setToast(null), 3000);
+  const change = async (action: () => Promise<unknown>, message: string) => {
+    const ok = await run(action, message);
+    if (ok) await reload();
+    return ok;
   };
 
-  const createStaff = async (e: React.FormEvent) => {
+  const create = async (e: React.FormEvent) => {
     e.preventDefault();
-    const res = await adminFetch("/api/admin/users", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(form),
-    });
-    if (res.ok) {
-      setForm({ name: "", email: "", password: "", role: "marketing_editor" });
-      await load();
-      flash("Staff user created.");
-    } else {
-      const d = await res.json();
-      flash(d.error || "Unable to create user.");
-    }
-  };
-
-  const updateUser = async (id: number, patch: { role?: UserRole; active?: boolean }) => {
-    const res = await adminFetch("/api/admin/users", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id, ...patch }),
-    });
-    if (res.ok) {
-      await load();
-      flash("Permissions updated.");
-    }
+    if (await change(() => api("/users", "POST", form), "Staff user added.")) setForm(EMPTY);
   };
 
   return (
     <div className="space-y-6">
-      <div>
-        <h2 className="text-2xl font-bold tracking-tight text-midnight">
-          Users &amp; Role-Based Access (RBAC)
-        </h2>
-        <p className="text-sm text-ash">
-          Assign dedicated accounts for Marketing Editors, Sales Desk, and
-          Service Advisors at Meghna Automobiles Ltd.
-        </p>
-      </div>
+      <PageTitle title="Users & Roles" intro="Records of staff and their roles. For now only the main admin account can sign in." />
+      <Toast message={toast ?? error} />
 
-      {toast && (
-        <div className="border-l-4 border-kia-red bg-white px-4 py-2.5 text-sm font-bold text-midnight shadow-sm">
-          {toast}
-        </div>
-      )}
-
-      <form
-        onSubmit={createStaff}
-        className="grid gap-4 border border-midnight/15 bg-white p-6 md:grid-cols-5"
-      >
-        <input
-          required
-          placeholder="Full Name"
-          value={form.name}
-          onChange={(e) => setForm({ ...form, name: e.target.value })}
-          className="border border-midnight/20 px-3 py-2 text-sm"
-        />
-        <input
-          required
-          type="email"
-          placeholder="Email Address"
-          value={form.email}
-          onChange={(e) => setForm({ ...form, email: e.target.value })}
-          className="border border-midnight/20 px-3 py-2 text-sm"
-        />
+      <form onSubmit={create} className="grid gap-4 border border-midnight/15 bg-white p-6 md:grid-cols-5">
+        <input required placeholder="Full name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className={INPUT} />
+        <input required type="email" placeholder="Email address" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className={INPUT} />
         <input
           required
           type="password"
           minLength={8}
-          placeholder="Password (8+ chars)"
+          autoComplete="new-password"
+          placeholder="Password (8+ characters)"
           value={form.password}
           onChange={(e) => setForm({ ...form, password: e.target.value })}
-          className="border border-midnight/20 px-3 py-2 text-sm"
+          className={INPUT}
         />
-        <select
-          value={form.role}
-          onChange={(e) => setForm({ ...form, role: e.target.value as UserRole })}
-          className="border border-midnight/20 bg-white px-3 py-2 text-sm"
-        >
-          <option value="super_admin">Super Admin</option>
-          <option value="marketing_editor">Marketing Editor</option>
-          <option value="sales_desk">Sales Desk</option>
-          <option value="service_advisor">Service Advisor</option>
+        <select aria-label="Role" value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value as UserRole })} className={INPUT}>
+          {options}
         </select>
         <button type="submit" className="btn btn-sm btn-dark">
           + Add staff user
         </button>
       </form>
 
-      <div className="divide-y divide-midnight/10 border border-midnight/15 bg-white">
-        {users.map((u) => (
-          <div
-            key={u.id}
-            className="flex flex-wrap items-center justify-between gap-4 p-5"
-          >
+      <ul className="divide-y divide-midnight/10 border border-midnight/15 bg-white empty:hidden">
+        {data?.users.map((user) => (
+          <li key={user.id} className="flex flex-wrap items-center justify-between gap-4 p-5">
             <div>
-              <p className="font-bold text-midnight">{u.name}</p>
-              <p className="text-xs text-ash">{u.email}</p>
+              <p className="font-bold">{user.name}</p>
+              <p className="text-xs text-ash">{user.email}</p>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 text-xs font-bold">
               <select
-                value={u.role}
-                onChange={(e) =>
-                  updateUser(u.id, { role: e.target.value as UserRole })
-                }
-                className="border border-midnight/20 bg-white px-3 py-1.5 text-xs font-bold"
+                aria-label={`Role of ${user.name}`}
+                value={user.role}
+                onChange={(e) => change(() => api(`/users/${user.id}`, "PATCH", { role: e.target.value }), "Role updated.")}
+                className="border border-midnight/20 bg-white px-3 py-1.5"
               >
-                <option value="super_admin">Super Admin</option>
-                <option value="marketing_editor">Marketing Editor</option>
-                <option value="sales_desk">Sales Desk</option>
-                <option value="service_advisor">Service Advisor</option>
+                {options}
               </select>
               <button
                 type="button"
-                onClick={() => updateUser(u.id, { active: !u.active })}
-                className={`rounded-full px-3 py-1 text-xs font-bold ${
-                  u.active
-                    ? "bg-emerald-100 text-emerald-800"
-                    : "bg-red-100 text-red-800"
-                }`}
+                onClick={() => change(() => api(`/users/${user.id}`, "PATCH", { active: !user.active }), "Updated.")}
+                className={`rounded-full px-3 py-1 ${user.active ? "bg-emerald-100 text-emerald-800" : "bg-red-100 text-red-800"}`}
               >
-                {u.active ? "Active" : "Disabled"}
+                {user.active ? "Active" : "Disabled"}
+              </button>
+              <button
+                type="button"
+                onClick={() => window.confirm(`Delete ${user.name}?`) && change(() => api(`/users/${user.id}`, "DELETE"), "Deleted.")}
+                className="text-kia-red underline"
+              >
+                Delete
               </button>
             </div>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }

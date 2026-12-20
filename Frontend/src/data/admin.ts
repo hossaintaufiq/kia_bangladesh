@@ -1,190 +1,46 @@
-import { VEHICLES } from "@/data/vehicles";
-import { KIA_BD, NEWS_ARTICLES } from "@/data/kia-bd";
-import { GALLERY } from "@/data/vehicles/media";
-import { BROCHURES } from "@/data/vehicles/brochures";
-import { SLIDES } from "@/data/site/hero";
-import { PACKAGES } from "@/data/site/service";
+/* The admin panel's calls to the CMS backend (see Backend/). */
 
-/*
- * The admin panel has no backend yet. Its screens call adminFetch(), which
- * answers reads with the site's own content and refuses writes. Connect a real
- * API by replacing adminFetch with fetch.
- */
+/** Fired when the session has ended, so the panel can show the sign-in screen. */
+export const SIGNED_OUT = "kia-admin-signed-out";
 
-const DEFAULT_HERO_SLIDES = SLIDES.map((s) => ({ ...s, video: s.video ?? null }));
-const DEFAULT_SERVICE_PACKAGES = PACKAGES.map(({ id, ...p }) => ({ slug: id, ...p }));
+export async function api<T = unknown>(path: string, method = "GET", body?: unknown): Promise<T> {
+  const isForm = body instanceof FormData;
+  const res = await fetch(`/api/admin${path}`, {
+    method,
+    headers: body && !isForm ? { "Content-Type": "application/json" } : undefined,
+    body: isForm ? body : body ? JSON.stringify(body) : undefined,
+  }).catch(() => null);
 
-const vehicles = VEHICLES.map((v, i) => ({
-  id: i + 1,
-  slug: v.slug,
-  name: v.name,
-  category: v.category,
-  status: "published",
-  displayOrder: i,
-  hasVideos: v.hasVideos !== false,
-  showPrice: false,
-  startingPriceBdt: null,
-  tagline: v.tagline,
-  metaDescription: v.metaDescription,
-  heroAlt: v.heroAlt,
-  specsDisclaimer: v.specs.disclaimer ?? null,
-  content: {
-    intro: v.intro,
-    design: v.design,
-    colours: v.colours,
-    spotlight: v.spotlight,
-    interior: v.interior,
-    safety: v.safety,
-    experience: v.experience,
-    closing: v.closing,
-  },
-  mediaOverrides: {},
-  trims: v.specs.trims.map(({ name, summary, ...specs }, t) => ({
-    id: (i + 1) * 100 + t,
-    name,
-    priceBdt: null,
-    summaryLength: summary.length,
-    summaryWidth: summary.width,
-    summaryHeight: summary.height,
-    specs,
-  })),
-}));
-
-const countBy = (items: string[]) =>
-  [...new Set(items)].map((label) => ({ label, value: items.filter((i) => i === label).length }));
-
-/*
- * SAMPLE engagement figures: the site has no visitor tracking yet. Replace this
- * with real analytics; the dashboard marks it as sample while `sample` is true.
- */
-const engagement = {
-  sample: true,
-  weeks: ["28 Sep", "5 Oct", "12 Oct", "19 Oct", "26 Oct", "2 Nov", "9 Nov", "16 Nov", "23 Nov", "30 Nov", "7 Dec", "14 Dec"],
-  visitors: [1180, 1260, 1215, 1390, 1475, 1430, 1610, 1720, 1690, 1845, 1930, 2060],
-  kpis: [
-    { label: "Visitors", value: "7,525", change: 18, note: "last 4 weeks" },
-    { label: "Average time on site", value: "2m 48s", change: 6, note: "last 4 weeks" },
-    { label: "Brochure downloads", value: "312", change: 24, note: "last 4 weeks" },
-    { label: "Test drive requests", value: "86", change: -4, note: "last 4 weeks" },
-  ],
-  models: [
-    { label: "Seltos", value: 4120 },
-    { label: "Sonet", value: 3280 },
-    { label: "Sportage", value: 2410 },
-    { label: "Sorento", value: 1530 },
-    { label: "Carens Clavis", value: 1290 },
-    { label: "PV5", value: 1040 },
-    { label: "Carens", value: 760 },
-    { label: "Cerato", value: 540 },
-  ],
-  journey: [
-    { label: "Visited the website", value: 7525 },
-    { label: "Viewed a vehicle", value: 4516 },
-    { label: "Used the 360° view", value: 1958 },
-    { label: "Downloaded a brochure", value: 312 },
-    { label: "Requested a test drive", value: 86 },
-  ],
-  sources: [
-    { label: "Search", value: 41 },
-    { label: "Social media", value: 29 },
-    { label: "Direct", value: 21 },
-    { label: "Other websites", value: 9 },
-  ],
-};
-
-/* Everything below is counted from the site's own content. */
-const website = {
-  categories: countBy(VEHICLES.map((v) => v.category)),
-  news: countBy(NEWS_ARTICLES.map((a) => a.category)),
-  models: VEHICLES.map((v) => ({
-    name: v.name,
-    category: v.category,
-    trims: v.specs.trims.length,
-    colours360: v.colours.frames > 1 ? v.colours.items.length : 0,
-    photos: (GALLERY[v.slug]?.exterior.length ?? 0) + (GALLERY[v.slug]?.interior.length ?? 0),
-    brochure: BROCHURES.includes(v.slug),
-  })),
-  // Content still to be completed; update as each item is dealt with.
-  attention: [
-    { level: "warning", title: "Official brochures needed", text: "Upload the Kia Bangladesh brochure PDF for each model." },
-    { level: "warning", title: "Privacy, Terms and Cookie pages", text: "These pages are still to be added." },
-    { level: "warning", title: "Carens Clavis photos needed", text: "Official images are needed for its safety and feature sections." },
-    { level: "warning", title: "Confirm the Chittagong showroom address", text: "Please verify the address shown on the website." },
-  ],
-};
-
-export type Overview = { engagement: typeof engagement; website: typeof website };
-
-const data: Record<string, unknown> = {
-  overview: {
-    stats: {
-      vehicles: vehicles.length,
-      trims: vehicles.reduce((n, v) => n + v.trims.length, 0),
-      news: NEWS_ARTICLES.length,
-      newTestDrives: 0,
-      newServices: 0,
-      newInquiries: 0,
-    },
-    engagement,
-    website,
-  },
-  vehicles: { vehicles },
-  leads: { testDrives: [], services: [], inquiries: [] },
-  news: {
-    articles: NEWS_ARTICLES.map((a, i) => ({
-      id: i + 1,
-      slug: a.slug,
-      title: a.title,
-      dateLabel: a.date,
-      category: a.category,
-      image: a.image,
-      excerpt: a.excerpt,
-      body: [...a.body],
-      featured: i === 0,
-      status: "published",
-      sortOrder: i,
-    })),
-  },
-  content: {
-    heroSlides: DEFAULT_HERO_SLIDES.map((s, i) => ({ ...s, id: i + 1, sortOrder: i, active: true })),
-    showrooms: [
-      {
-        id: 1,
-        name: "Kia Bangladesh — Tejgaon Flagship Showroom & Service Centre",
-        type: "Showroom & Service Centre",
-        address: KIA_BD.address,
-        shortAddress: KIA_BD.shortAddress,
-        phones: [...KIA_BD.phones],
-        email: KIA_BD.email,
-        mapUrl: KIA_BD.mapUrl,
-        openingHours: "Saturday – Thursday, 10:00 AM – 7:00 PM",
-        corporateContact: KIA_BD.corporateContact,
-        isPrimary: true,
-      },
-    ],
-    servicePackages: DEFAULT_SERVICE_PACKAGES.map((p, i) => ({ ...p, id: i + 1, status: "published" })),
-    settings: {
-      brand: KIA_BD.brand,
-      distributor: KIA_BD.distributor,
-      parentGroup: KIA_BD.parentGroup,
-      warrantyHeadline: KIA_BD.warranty.headline,
-      warrantyPrivateTerm: KIA_BD.warranty.privateTerm,
-      warrantyCommercialTerm: KIA_BD.warranty.commercialTerm,
-      specsDisclaimer: VEHICLES[0].specs.disclaimer ?? "",
-      facebookUrl: KIA_BD.facebook,
-      instagramUrl: "https://www.instagram.com/kia.worldwide/",
-      youtubeUrl: "https://www.youtube.com/@KiaWorldwideOfficial",
-      linkedinUrl: "https://www.linkedin.com/company/kia-worldwide/",
-    },
-  },
-  users: { users: [] },
-};
-
-export async function adminFetch(url: string, init?: RequestInit): Promise<Response> {
-  if (init?.method && init.method !== "GET") {
-    return Response.json({ error: "Saving is not enabled yet." }, { status: 501 });
-  }
-  const section = url.split("?")[0].split("/").pop()!;
-  // A copy, so editing on screen never changes the shared content.
-  return Response.json(data[section] ?? {});
+  const data = await res?.json().catch(() => null);
+  if (res?.ok && data) return data as T;
+  if (res?.status === 401 && !path.startsWith("/auth/")) window.dispatchEvent(new Event(SIGNED_OUT));
+  throw new Error(data?.error ?? "The CMS server is not reachable. Please try again.");
 }
+
+/** Uploads a picture or video and returns its address. */
+export async function uploadMedia(file: File) {
+  const form = new FormData();
+  form.append("file", file);
+  return (await api<{ url: string }>("/media", "POST", form)).url;
+}
+
+export type Overview = {
+  stats: { vehicles: number; trims: number; news: number; newTestDrives: number; newServices: number; newInquiries: number };
+  engagement: {
+    sample: boolean;
+    weeks: string[];
+    visitors: number[];
+    kpis: { label: string; value: string; change: number; note: string }[];
+    models: { label: string; value: number }[];
+    journey: { label: string; value: number }[];
+    sources: { label: string; value: number }[];
+  };
+  website: {
+    categories: { label: string; value: number }[];
+    news: { label: string; value: number }[];
+    models: { slug: string; name: string; category: string; trims: number; colours360: number; brochure: boolean }[];
+    attention: { level: string; title: string; text: string }[];
+  };
+};
+
+export type Profile = { name: string; email: string };

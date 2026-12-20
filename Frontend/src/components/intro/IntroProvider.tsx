@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useState, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import ChapterIntro from "./ChapterIntro";
 
 const IntroContext = createContext({ done: true });
@@ -14,7 +15,9 @@ export const useIntroDone = () => useContext(IntroContext).done;
  * (The intro itself skips straight to "done" for visitors who prefer reduced motion.)
  */
 export function IntroProvider({ children }: { children: ReactNode }) {
-  const [done, setDone] = useState(false);
+  const [played, setDone] = useState(false);
+  // The admin panel is a work tool, so it opens without the intro.
+  const done = usePathname()?.startsWith("/admin") || played;
 
   return (
     <IntroContext.Provider value={{ done }}>
