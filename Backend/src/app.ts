@@ -7,7 +7,9 @@ import { cms } from "./cms/index.js";
 import { env } from "./config/env.js";
 import { MEDIA_DIR } from "./lib/storage.js";
 import { errorHandler, unknownRoute } from "./middleware/error.js";
+import { forms } from "./public/forms.js";
 import { site } from "./public/site.js";
+import { track } from "./public/track.js";
 import { health } from "./routes/health.js";
 
 export function createApp() {
@@ -25,6 +27,8 @@ export function createApp() {
   app.use("/api/admin/auth", auth);
   app.use("/api/admin", cms);
   app.use("/api/public/site", site);
+  app.use("/api/public/track", track);
+  app.use("/api/public/forms", forms);
 
   app.use(unknownRoute);
   app.use(errorHandler);
