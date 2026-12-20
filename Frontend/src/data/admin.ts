@@ -1,5 +1,7 @@
 import { VEHICLES } from "@/data/vehicles";
 import { KIA_BD, NEWS_ARTICLES } from "@/data/kia-bd";
+import { GALLERY } from "@/data/vehicles/media";
+import { BROCHURES } from "@/data/vehicles/brochures";
 
 /*
  * The admin panel has no backend yet. Its screens call adminFetch(), which
@@ -116,6 +118,74 @@ const vehicles = VEHICLES.map((v, i) => ({
   })),
 }));
 
+const countBy = (items: string[]) =>
+  [...new Set(items)].map((label) => ({ label, value: items.filter((i) => i === label).length }));
+
+/*
+ * SAMPLE engagement figures: the site has no visitor tracking yet. Replace this
+ * with real analytics; the dashboard marks it as sample while `sample` is true.
+ */
+const engagement = {
+  sample: true,
+  weeks: ["28 Sep", "5 Oct", "12 Oct", "19 Oct", "26 Oct", "2 Nov", "9 Nov", "16 Nov", "23 Nov", "30 Nov", "7 Dec", "14 Dec"],
+  visitors: [1180, 1260, 1215, 1390, 1475, 1430, 1610, 1720, 1690, 1845, 1930, 2060],
+  kpis: [
+    { label: "Visitors", value: "7,525", change: 18, note: "last 4 weeks" },
+    { label: "Average time on site", value: "2m 48s", change: 6, note: "last 4 weeks" },
+    { label: "Brochure downloads", value: "312", change: 24, note: "last 4 weeks" },
+    { label: "Test drive requests", value: "86", change: -4, note: "last 4 weeks" },
+  ],
+  models: [
+    { label: "Seltos", value: 4120 },
+    { label: "Sonet", value: 3280 },
+    { label: "Sportage", value: 2410 },
+    { label: "Sorento", value: 1530 },
+    { label: "Carens Clavis", value: 1290 },
+    { label: "PV5", value: 1040 },
+    { label: "Carens", value: 760 },
+    { label: "Cerato", value: 540 },
+  ],
+  journey: [
+    { label: "Visited the website", value: 7525 },
+    { label: "Viewed a vehicle", value: 4516 },
+    { label: "Used the 360° view", value: 1958 },
+    { label: "Downloaded a brochure", value: 312 },
+    { label: "Requested a test drive", value: 86 },
+  ],
+  sources: [
+    { label: "Search", value: 41 },
+    { label: "Social media", value: 29 },
+    { label: "Direct", value: 21 },
+    { label: "Other websites", value: 9 },
+  ],
+};
+
+/* Everything below is counted from the site's own content. */
+const website = {
+  categories: countBy(VEHICLES.map((v) => v.category)),
+  news: countBy(NEWS_ARTICLES.map((a) => a.category)),
+  models: VEHICLES.map((v) => ({
+    name: v.name,
+    category: v.category,
+    trims: v.specs.trims.length,
+    colours360: v.colours.frames > 1 ? v.colours.items.length : 0,
+    photos: (GALLERY[v.slug]?.exterior.length ?? 0) + (GALLERY[v.slug]?.interior.length ?? 0),
+    brochure: BROCHURES.includes(v.slug),
+  })),
+  // From a review of the website; update as each item is dealt with.
+  attention: [
+    { level: "critical", title: "Enquiries are not saved", text: "Test drive, service, contact and brochure forms have no backend, so leads are lost." },
+    { level: "critical", title: "Admin panel has no login", text: "Anyone who knows the address can open it." },
+    { level: "warning", title: "No visitor tracking", text: "Connect analytics to replace the sample engagement figures." },
+    { level: "warning", title: "Privacy, Terms and Cookie pages are missing", text: "The forms collect personal details." },
+    { level: "warning", title: "Brochures are demo files", text: "Replace them with the official Kia Bangladesh PDFs." },
+    { level: "warning", title: "Some Carens Clavis images are placeholders", text: "Official photos are needed for its safety and feature slots." },
+    { level: "warning", title: "Confirm the Chittagong showroom address", text: "It has not been verified with the distributor." },
+  ],
+};
+
+export type Overview = { engagement: typeof engagement; website: typeof website };
+
 const data: Record<string, unknown> = {
   overview: {
     stats: {
@@ -126,6 +196,8 @@ const data: Record<string, unknown> = {
       newServices: 0,
       newInquiries: 0,
     },
+    engagement,
+    website,
   },
   vehicles: { vehicles },
   leads: { testDrives: [], services: [], inquiries: [] },
