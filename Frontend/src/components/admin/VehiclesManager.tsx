@@ -1,6 +1,7 @@
 "use client";
 
 import { adminFetch } from "@/data/admin";
+import Modal from "./Modal";
 import { useCallback, useEffect, useState } from "react";
 import type {
   TrimSpecsJson,
@@ -114,7 +115,7 @@ export default function VehiclesManager() {
       flash(`Saved Kia ${selected.name} & updated live pages.`);
       await load();
     } else {
-      flash("Failed to save vehicle changes.");
+      flash((await res.json()).error ?? "Failed to save vehicle changes.");
     }
   };
 
@@ -337,8 +338,9 @@ export default function VehiclesManager() {
 
       {/* Selected Vehicle Editor */}
       {selected && (
-        <div className="space-y-8 border border-midnight/20 bg-white p-6 md:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-midnight/15 pb-5">
+        <Modal label={`Edit Kia ${selected.name}`} message={toast} onClose={() => setSelected(null)}>
+        <div className="space-y-8 px-6 pb-8 md:px-8">
+          <div className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-4 border-b border-midnight/15 bg-white py-5">
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-kia-red">
                 Editing Vehicle
@@ -619,6 +621,7 @@ export default function VehiclesManager() {
             )}
           </div>
         </div>
+        </Modal>
       )}
     </div>
   );
