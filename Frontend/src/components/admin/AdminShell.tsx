@@ -55,9 +55,9 @@ export default function AdminShell() {
   ];
 
   return (
-    <div className="flex min-h-screen bg-stone text-midnight">
+    <div className="flex h-screen overflow-hidden bg-stone text-midnight">
       {/* Midnight Kia Sidebar */}
-      <aside className="flex w-64 shrink-0 flex-col bg-midnight text-white">
+      <aside className="flex w-64 shrink-0 flex-col overflow-y-auto bg-midnight text-white">
         <div className="border-b border-white/15 px-6 py-6">
           <Link href="/" className="inline-block">
             <Logo />
