@@ -77,7 +77,7 @@ export default function Header({ vehicles: models }: { vehicles: MenuVehicle[] }
           </button>
 
           <nav aria-label="Primary" className="hidden xl:order-1 xl:block">
-            <ul className="flex items-center gap-10">
+            <ul className="flex items-center gap-10 xl:gap-5 2xl:gap-10">
               {NAV_LEFT.map((item) => (
                 <li key={item.label}>
                   {item.label === "Vehicles" ? (
@@ -88,7 +88,7 @@ export default function Header({ vehicles: models }: { vehicles: MenuVehicle[] }
                       onMouseEnter={() => setVehicles(true)}
                       onFocus={() => setVehicles(true)}
                       onClick={() => setVehicles((v) => !v)}
-                      className="link-draw pb-1 text-[17px] font-bold"
+                      className="link-draw whitespace-nowrap pb-1 text-[17px] font-bold xl:text-[15px] 2xl:text-[17px]"
                     >
                       {item.label}
                     </button>
@@ -96,7 +96,7 @@ export default function Header({ vehicles: models }: { vehicles: MenuVehicle[] }
                     <Link
                       href={item.href}
                       onMouseEnter={() => setVehicles(false)}
-                      className={`link-draw pb-1 text-[17px] font-bold ${
+                      className={`link-draw whitespace-nowrap pb-1 text-[17px] font-bold xl:text-[15px] 2xl:text-[17px] ${
                         pathname === item.href ? "border-b-2 border-kia-red" : ""
                       }`}
                     >
@@ -108,15 +108,15 @@ export default function Header({ vehicles: models }: { vehicles: MenuVehicle[] }
             </ul>
           </nav>
 
-          <div className="flex items-center justify-end gap-10 xl:order-3">
+          <div className="flex items-center justify-end gap-10 xl:order-3 xl:gap-5 2xl:gap-10">
             <nav aria-label="Secondary" className="hidden xl:block">
-              <ul className="flex items-center gap-10">
+              <ul className="flex items-center gap-10 xl:gap-5 2xl:gap-10">
                 {NAV_RIGHT.map((item) => (
                   <li key={item.label}>
                     <Link
                       href={item.href}
                       onMouseEnter={() => setVehicles(false)}
-                      className={`link-draw pb-1 text-[17px] font-bold ${
+                      className={`link-draw whitespace-nowrap pb-1 text-[17px] font-bold xl:text-[15px] 2xl:text-[17px] ${
                         pathname === item.href ? "border-b-2 border-kia-red" : ""
                       }`}
                     >
