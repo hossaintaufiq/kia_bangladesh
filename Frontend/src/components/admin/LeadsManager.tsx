@@ -132,7 +132,7 @@ export default function LeadsManager() {
 
         <a
           href={`/api/admin/leads?type=${tab}&format=csv`}
-          className="btn btn-md btn-dark"
+          className="btn btn-sm btn-dark"
         >
           Export CSV
         </a>

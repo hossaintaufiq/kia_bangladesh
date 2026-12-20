@@ -41,10 +41,10 @@ export default function VehiclesPage() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/test-drive" className="btn btn-light">
-              Book a test drive
+              Book a Test Drive
             </Link>
-            <Link href="#compare" className="btn btn-dark border border-white/30">
-              Compare models
+            <Link href="#compare" className="btn btn-outline-light">
+              Compare Models
             </Link>
           </div>
         </div>

@@ -180,9 +180,9 @@ export default function TestDriveBooking() {
                 <button
                   type="button"
                   onClick={() => setBookingRef(null)}
-                  className="btn btn-light border border-midnight/25"
+                  className="btn btn-outline"
                 >
-                  Book another model
+                  Book Another Model
                 </button>
               </div>
             </div>
@@ -351,7 +351,7 @@ export default function TestDriveBooking() {
                   Valid driving licence required at the Tejgaon Flagship Showroom.
                 </p>
                 <button type="submit" disabled={submitting} className="btn btn-dark">
-                  {submitting ? "Submitting..." : "Confirm test drive request"}
+                  {submitting ? "Submitting..." : "Confirm Test Drive Request"}
                 </button>
               </div>
             </form>

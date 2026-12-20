@@ -127,10 +127,10 @@ export default function DiscoverKiaExperience() {
         subtitle="With the vision to make our mark and establish ourselves in the strongest markets globally, we bring Kia's global heritage, Opposites United design and future mobility to Bangladesh."
       >
         <a href="#heritage" className="btn btn-light">
-          Explore our heritage
+          Explore Our Heritage
         </a>
-        <Link href="/vehicles" className="btn btn-dark border border-white/30">
-          Explore vehicles
+        <Link href="/vehicles" className="btn btn-outline-light">
+          Explore Vehicles
         </Link>
       </ParallaxHero>
 
@@ -278,14 +278,14 @@ export default function DiscoverKiaExperience() {
                     onClick={() =>
                       setActiveYear((y) => (y - 1 + HERITAGE.length) % HERITAGE.length)
                     }
-                    className="rounded-full border border-midnight/20 px-4 py-2 text-xs font-bold text-midnight transition-colors hover:border-midnight"
+                    className="btn btn-sm btn-outline"
                   >
                     ← Previous
                   </button>
                   <button
                     type="button"
                     onClick={() => setActiveYear((y) => (y + 1) % HERITAGE.length)}
-                    className="rounded-full border border-midnight/20 px-4 py-2 text-xs font-bold text-midnight transition-colors hover:border-midnight"
+                    className="btn btn-sm btn-outline"
                   >
                     Next milestone →
                   </button>
@@ -527,13 +527,13 @@ export default function DiscoverKiaExperience() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/showroom" className="btn btn-dark">
-                Visit Tejgaon showroom
+                Visit Tejgaon Showroom
               </Link>
               <Link
                 href="/test-drive"
-                className="btn btn-light border border-midnight/25"
+                className="btn btn-outline"
               >
-                Book a test drive
+                Book a Test Drive
               </Link>
             </div>
           </Reveal>

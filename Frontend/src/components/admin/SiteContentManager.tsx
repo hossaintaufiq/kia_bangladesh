@@ -300,7 +300,7 @@ export default function SiteContentManager() {
                     `Saved Hero Slide ${idx + 1}.`,
                   )
                 }
-                className="btn btn-md btn-dark"
+                className="btn btn-sm btn-dark"
               >
                 Save slide
               </button>
@@ -393,7 +393,7 @@ export default function SiteContentManager() {
                     "Showroom details updated.",
                   )
                 }
-                className="btn btn-md btn-dark"
+                className="btn btn-sm btn-dark"
               >
                 Save showroom
               </button>
@@ -473,7 +473,7 @@ export default function SiteContentManager() {
                     `Saved ${pkg.name}.`,
                   )
                 }
-                className="btn btn-md btn-dark"
+                className="btn btn-sm btn-dark"
               >
                 Save package
               </button>
@@ -585,7 +585,7 @@ export default function SiteContentManager() {
                 "Global Kia Bangladesh settings updated.",
               )
             }
-            className="btn btn-md btn-dark"
+            className="btn btn-sm btn-dark"
           >
             Save global settings
           </button>

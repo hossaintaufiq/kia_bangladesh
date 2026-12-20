@@ -202,7 +202,7 @@ export default function VehiclesManager() {
         <button
           type="button"
           onClick={() => setShowCreate((s) => !s)}
-          className="btn btn-md btn-dark"
+          className="btn btn-sm btn-dark"
         >
           {showCreate ? "Close" : "+ Add vehicle"}
         </button>
@@ -264,7 +264,7 @@ export default function VehiclesManager() {
             onChange={(e) => setNewForm({ ...newForm, tagline: e.target.value })}
             className="border border-midnight/20 px-3 py-2 text-sm md:col-span-3"
           />
-          <button type="submit" className="btn btn-md btn-dark">
+          <button type="submit" className="btn btn-sm btn-dark">
             Create draft vehicle
           </button>
         </form>
@@ -351,7 +351,7 @@ export default function VehiclesManager() {
                 type="button"
                 onClick={handleSave}
                 disabled={saving}
-                className="btn btn-md btn-dark"
+                className="btn btn-sm btn-dark"
               >
                 {saving ? "Saving..." : "Save & publish changes"}
               </button>

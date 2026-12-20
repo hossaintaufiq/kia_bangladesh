@@ -52,7 +52,7 @@ export default function Footer() {
             <Logo />
             <Link
               href="/showroom"
-              className="rounded-full border border-white/30 px-5 py-2 text-sm font-light transition-colors hover:border-white"
+              className="btn btn-sm btn-outline-light"
             >
               Bangladesh, English
             </Link>

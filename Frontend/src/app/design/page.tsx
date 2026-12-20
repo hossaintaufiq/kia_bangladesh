@@ -232,10 +232,10 @@ export default function DesignPage() {
 
           <div className="mt-16 flex flex-wrap gap-3">
             <Link href="/vehicles" className="btn btn-dark">
-              See design across our vehicles
+              See Design Across Our Vehicles
             </Link>
-            <Link href="/test-drive" className="btn btn-light border border-midnight/25">
-              Book a test drive
+            <Link href="/test-drive" className="btn btn-outline">
+              Book a Test Drive
             </Link>
           </div>
         </div>

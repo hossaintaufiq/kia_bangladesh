@@ -16,7 +16,7 @@ const VISIT_MODES = [
     eyebrow: "New Vehicle Consultation",
     title: "Explore & Purchase",
     text: "Step inside our Tejgaon showroom to inspect exterior finishes, interior upholstery and trim options in person with dedicated Kia Bangladesh product specialists.",
-    cta: "Explore all vehicles",
+    cta: "Explore All Vehicles",
     href: "/vehicles",
     image: "/vehicles/seltos/images/hero.webp",
   },
@@ -25,7 +25,7 @@ const VISIT_MODES = [
     eyebrow: "Behind the Wheel",
     title: "Book a Test Drive",
     text: "Experience Kia's ride refinement, panoramic displays and ADAS safety firsthand on Dhaka roads — pre-book your preferred model and time slot online.",
-    cta: "Schedule a test drive",
+    cta: "Schedule a Test Drive",
     href: "/test-drive",
     image: "/vehicles/sportage/images/hero.webp",
   },
@@ -61,10 +61,10 @@ export default function ShowroomExperience() {
           rel="noopener noreferrer"
           className="btn btn-light"
         >
-          Get Google Maps directions
+          Get Google Maps Directions
         </a>
-        <Link href="/test-drive" className="btn btn-dark border border-white/30">
-          Book a test drive
+        <Link href="/test-drive" className="btn btn-outline-light">
+          Book a Test Drive
         </Link>
       </ParallaxHero>
 
@@ -259,9 +259,9 @@ export default function ShowroomExperience() {
               </a>
               <a
                 href="#contact"
-                className="btn btn-light border border-midnight/25"
+                className="btn btn-outline"
               >
-                Send an inquiry
+                Send an Inquiry
               </a>
             </div>
           </Reveal>

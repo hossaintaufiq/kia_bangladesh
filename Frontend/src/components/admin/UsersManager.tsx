@@ -125,7 +125,7 @@ export default function UsersManager() {
           <option value="sales_desk">Sales Desk</option>
           <option value="service_advisor">Service Advisor</option>
         </select>
-        <button type="submit" className="btn btn-md btn-dark">
+        <button type="submit" className="btn btn-sm btn-dark">
           + Add staff user
         </button>
       </form>

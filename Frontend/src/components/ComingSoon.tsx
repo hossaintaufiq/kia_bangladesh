@@ -111,7 +111,7 @@ export function ComingSoonProvider({ children }: { children: ReactNode }) {
                 onClick={close}
                 className="btn btn-dark mt-10"
               >
-                Back to home
+                Back to Home
               </button>
             </motion.div>
           </motion.div>

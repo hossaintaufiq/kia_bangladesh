@@ -110,7 +110,7 @@ export default function NewsManager() {
         <button
           type="button"
           onClick={() => setEditing(structuredClone(EMPTY))}
-          className="btn btn-md btn-dark"
+          className="btn btn-sm btn-dark"
         >
           + New article
         </button>
@@ -270,7 +270,7 @@ export default function NewsManager() {
           </div>
 
           <div className="flex gap-3">
-            <button type="submit" className="btn btn-md btn-dark">
+            <button type="submit" className="btn btn-sm btn-dark">
               Save article
             </button>
             <button

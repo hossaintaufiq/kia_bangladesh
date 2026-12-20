@@ -44,7 +44,7 @@ export default function VehiclePage({ vehicle: v }: { vehicle: CmsVehicle }) {
             {v.tagline}
           </p>
           <Link href={`/test-drive?model=${v.slug}`} className="btn btn-light mt-8">
-            Book a test drive
+            Book a Test Drive
           </Link>
         </div>
       </section>
@@ -280,10 +280,10 @@ export default function VehiclePage({ vehicle: v }: { vehicle: CmsVehicle }) {
           <h2 className={`${H2} max-w-3xl`}>{v.closing.title}</h2>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href={`/test-drive?model=${v.slug}`} className="btn btn-light">
-              Book a test drive
+              Book a Test Drive
             </Link>
             <Link href="/showroom" className="btn btn-light">
-              Find a showroom
+              Find a Showroom
             </Link>
           </div>
           <p className="mt-10 max-w-2xl text-sm font-light text-white/60">

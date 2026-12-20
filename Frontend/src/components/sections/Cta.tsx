@@ -4,13 +4,13 @@ import Link from "next/link";
 const CARDS = [
   {
     title: "Drive it yourself",
-    cta: "Book a test drive",
+    cta: "Book a Test Drive",
     href: "/test-drive",
     image: "/kia/design-background.webp",
   },
   {
     title: "Visit us in person",
-    cta: "Find a showroom",
+    cta: "Find a Showroom",
     href: "/showroom",
     image: "/kia/brand-background.webp",
   },
