@@ -18,7 +18,7 @@ export default function Settings({ profile }: { profile: Profile }) {
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-light tracking-tight">Settings</h1>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="max-w-2xl">
         <form key={`${profile.name}|${profile.email}`} onSubmit={submit} onChange={() => setSaved(false)} className="space-y-4 bg-white p-6">
           <h2 className="text-base font-bold">Your Profile</h2>
           <label className="block text-xs font-bold text-ash">
@@ -35,19 +35,12 @@ export default function Settings({ profile }: { profile: Profile }) {
             </button>
             {saved && (
               <span role="status" className="text-xs text-midnight">
-                Saved in this browser.
+                Saved.
               </span>
             )}
           </div>
         </form>
 
-        <section className="bg-white p-6">
-          <h2 className="text-base font-bold">Sign-In and Security</h2>
-          <p className="mt-3 text-sm text-midnight/75">
-            There is no sign-in yet, so anyone with the address can open the admin panel. Passwords and user access will
-            be available once a backend is connected.
-          </p>
-        </section>
       </div>
     </div>
   );

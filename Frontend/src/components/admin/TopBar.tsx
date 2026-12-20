@@ -3,16 +3,19 @@
 import { useState } from "react";
 import Link from "next/link";
 import type { Profile } from "./profile";
+import Notifications, { type Notice } from "./Notifications";
 
 const ITEM = "block w-full px-4 py-2.5 text-left text-sm hover:bg-midnight/5";
 
 export default function TopBar({
   title,
   profile,
+  notices,
   onSettings,
 }: {
   title: string;
   profile: Profile;
+  notices: Notice[];
   onSettings: () => void;
 }) {
   const [open, setOpen] = useState(false);
@@ -34,6 +37,8 @@ export default function TopBar({
           </svg>
           Settings
         </button>
+
+        <Notifications notices={notices} />
 
         <div
           className="relative ml-2"
