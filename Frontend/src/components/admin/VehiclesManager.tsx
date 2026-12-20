@@ -1,11 +1,12 @@
 "use client";
 
+import { adminFetch } from "@/data/admin";
 import { useCallback, useEffect, useState } from "react";
 import type {
   TrimSpecsJson,
   VehicleContentJson,
   VehicleMediaOverrides,
-} from "@/db/schema";
+} from "@/data/admin-types";
 import type { VehicleCategory } from "@/data/vehicles/types";
 
 type AdminTrim = {
@@ -64,7 +65,7 @@ export default function VehiclesManager() {
 
   const load = useCallback(async () => {
     setLoading(true);
-    const res = await fetch("/api/admin/vehicles");
+    const res = await adminFetch("/api/admin/vehicles");
     if (res.ok) {
       const data = await res.json();
       setList(data.vehicles || []);
@@ -84,7 +85,7 @@ export default function VehiclesManager() {
 
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
-    const res = await fetch("/api/admin/vehicles", {
+    const res = await adminFetch("/api/admin/vehicles", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(newForm),
@@ -103,7 +104,7 @@ export default function VehiclesManager() {
   const handleSave = async () => {
     if (!selected) return;
     setSaving(true);
-    const res = await fetch(`/api/admin/vehicles/${selected.id}`, {
+    const res = await adminFetch(`/api/admin/vehicles/${selected.id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(selected),
@@ -125,7 +126,7 @@ export default function VehiclesManager() {
     const fd = new FormData();
     fd.append("file", file);
     fd.append("folder", `vehicles/${selected.slug}`);
-    const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
+    const res = await adminFetch("/api/admin/upload", { method: "POST", body: fd });
     const data = await res.json();
     if (res.ok && data.url) {
       setSelected({

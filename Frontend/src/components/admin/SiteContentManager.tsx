@@ -1,5 +1,6 @@
 "use client";
 
+import { adminFetch } from "@/data/admin";
 import { useCallback, useEffect, useState } from "react";
 
 type HeroSlideRow = {
@@ -63,7 +64,7 @@ export default function SiteContentManager() {
   const [toast, setToast] = useState<string | null>(null);
 
   const load = useCallback(async () => {
-    const res = await fetch("/api/admin/content");
+    const res = await adminFetch("/api/admin/content");
     if (res.ok) {
       const data = await res.json();
       setHeroSlides(data.heroSlides || []);
@@ -84,7 +85,7 @@ export default function SiteContentManager() {
   };
 
   const patchContent = async (payload: Record<string, unknown>, msg: string) => {
-    const res = await fetch("/api/admin/content", {
+    const res = await adminFetch("/api/admin/content", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
@@ -105,7 +106,7 @@ export default function SiteContentManager() {
     const fd = new FormData();
     fd.append("file", file);
     fd.append("folder", "hero");
-    const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
+    const res = await adminFetch("/api/admin/upload", { method: "POST", body: fd });
     const data = await res.json();
     if (res.ok && data.url) {
       setHeroSlides((prev) =>

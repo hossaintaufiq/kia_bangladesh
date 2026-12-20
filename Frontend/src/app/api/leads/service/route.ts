@@ -1,8 +1,6 @@
 import { NextResponse } from "next/server";
 import { randomBytes } from "node:crypto";
 import { z } from "zod";
-import { getDb, isDatabaseConfigured } from "@/db";
-import { serviceAppointments } from "@/db/schema";
 
 const schema = z.object({
   model: z.string().min(1).max(100),
@@ -28,26 +26,11 @@ export async function POST(req: Request) {
 
     const referenceCode = `KBD-SVC-${randomBytes(3).toString("hex").toUpperCase()}`;
 
-    if (isDatabaseConfigured()) {
-      const db = getDb();
-      await db.insert(serviceAppointments).values({
-        referenceCode,
-        model: parsed.data.model,
-        serviceType: parsed.data.serviceType,
-        preferredDate: parsed.data.preferredDate,
-        registrationNo: parsed.data.registrationNo ?? "",
-        customerName: parsed.data.customerName,
-        phone: parsed.data.phone,
-        email: parsed.data.email ?? "",
-        customerNotes: parsed.data.customerNotes ?? "",
-        status: "new",
-      });
-    }
+    // TODO: save the lead once there is a backend.
 
     return NextResponse.json({
       ok: true,
       referenceCode,
-      storedInDb: isDatabaseConfigured(),
     });
   } catch (err) {
     console.error("Service appointment error:", err);

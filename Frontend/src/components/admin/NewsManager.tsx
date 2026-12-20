@@ -1,5 +1,6 @@
 "use client";
 
+import { adminFetch } from "@/data/admin";
 import { useCallback, useEffect, useState } from "react";
 
 type NewsRow = {
@@ -39,7 +40,7 @@ export default function NewsManager() {
   const [toast, setToast] = useState<string | null>(null);
 
   const load = useCallback(async () => {
-    const res = await fetch("/api/admin/news");
+    const res = await adminFetch("/api/admin/news");
     if (res.ok) {
       const data = await res.json();
       setArticles(data.articles || []);
@@ -60,7 +61,7 @@ export default function NewsManager() {
     e.preventDefault();
     if (!editing) return;
     const method = editing.id ? "PATCH" : "POST";
-    const res = await fetch("/api/admin/news", {
+    const res = await adminFetch("/api/admin/news", {
       method,
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(editing),
@@ -75,7 +76,7 @@ export default function NewsManager() {
   };
 
   const deleteArticle = async (id: number) => {
-    const res = await fetch(`/api/admin/news?id=${id}`, { method: "DELETE" });
+    const res = await adminFetch(`/api/admin/news?id=${id}`, { method: "DELETE" });
     if (res.ok) {
       await load();
       flash("Article deleted.");
@@ -87,7 +88,7 @@ export default function NewsManager() {
     const fd = new FormData();
     fd.append("file", file);
     fd.append("folder", "newsroom");
-    const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
+    const res = await adminFetch("/api/admin/upload", { method: "POST", body: fd });
     const data = await res.json();
     if (res.ok && data.url) {
       setEditing({ ...editing, image: data.url });

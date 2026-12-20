@@ -1,10 +1,7 @@
 import { NextResponse } from "next/server";
-import { randomBytes } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { z } from "zod";
-import { getDb, isDatabaseConfigured } from "@/db";
-import { contactInquiries } from "@/db/schema";
 import { BROCHURES } from "@/data/vehicles/brochures";
 
 const schema = z
@@ -24,21 +21,10 @@ export async function POST(req: Request) {
     if (!parsed.success) {
       return NextResponse.json({ error: "Please fill in all required fields accurately." }, { status: 400 });
     }
-    const { vehicleSlug, vehicleName, name, email, phone, address } = parsed.data;
+    const { vehicleSlug } = parsed.data;
     const pdf = await readFile(path.join(process.cwd(), "brochures", `${vehicleSlug}.pdf`));
 
-    // Saved as an inquiry, so it shows up in the admin Leads screen.
-    if (isDatabaseConfigured()) {
-      await getDb().insert(contactInquiries).values({
-        referenceCode: `KBD-BR-${randomBytes(3).toString("hex").toUpperCase()}`,
-        topic: `Brochure request: ${vehicleName}`,
-        name,
-        email,
-        phone,
-        message: `Address: ${address}`,
-        status: "new",
-      });
-    }
+    // TODO: save the lead (name, email, phone, address) once there is a backend.
 
     return new NextResponse(new Uint8Array(pdf), {
       headers: {

@@ -1,5 +1,6 @@
 "use client";
 
+import { adminFetch } from "@/data/admin";
 import { useCallback, useEffect, useState } from "react";
 
 type LeadTab = "test-drives" | "services" | "inquiries";
@@ -59,7 +60,7 @@ export default function LeadsManager() {
 
   const load = useCallback(async () => {
     setLoading(true);
-    const res = await fetch("/api/admin/leads?type=all");
+    const res = await adminFetch("/api/admin/leads?type=all");
     if (res.ok) {
       const data = await res.json();
       setTestDrives(data.testDrives || []);
@@ -79,7 +80,7 @@ export default function LeadsManager() {
     id: number,
     patch: { status?: string; internalNotes?: string },
   ) => {
-    const res = await fetch("/api/admin/leads", {
+    const res = await adminFetch("/api/admin/leads", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ type, id, ...patch }),
