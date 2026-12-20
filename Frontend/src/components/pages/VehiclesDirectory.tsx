@@ -191,7 +191,7 @@ export default function VehiclesDirectory() {
                     <div className="mt-6 flex flex-wrap items-center gap-4 pt-2">
                       <Link
                         href={`/vehicles/${v.slug}`}
-                        className="btn btn-md btn-dark"
+                        className="btn btn-sm btn-dark"
                       >
                         Explore {v.name}
                       </Link>
@@ -354,9 +354,9 @@ export default function VehiclesDirectory() {
                   <div key={idx} className="flex flex-wrap gap-3">
                     <Link
                       href={`/vehicles/${v.slug}#specifications`}
-                      className="btn btn-md btn-dark"
+                      className="btn btn-sm btn-dark"
                     >
-                      Full specs
+                      Full Specs
                     </Link>
                     <Link
                       href={`/test-drive?model=${v.slug}`}

@@ -67,7 +67,7 @@ export default function ContactForm() {
           }}
           className="btn btn-dark mt-8"
         >
-          Send another message
+          Send Another Message
         </button>
       </div>
     );
@@ -179,7 +179,7 @@ export default function ContactForm() {
       )}
 
       <button type="submit" disabled={submitting} className="btn btn-dark">
-        {submitting ? "Sending..." : "Send message"}
+        {submitting ? "Sending..." : "Send Message"}
       </button>
     </form>
   );

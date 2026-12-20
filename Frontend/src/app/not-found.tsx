@@ -16,7 +16,7 @@ export default function NotFound() {
             It may have moved, or the address may be wrong.
           </p>
           <Link href="/" className="btn btn-light mt-8">
-            Back to home
+            Back to Home
           </Link>
         </div>
       </section>

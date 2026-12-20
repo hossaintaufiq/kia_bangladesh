@@ -138,7 +138,7 @@ export default function CompareTrimsModal({
               type="button"
               onClick={onClose}
               aria-label="Close comparison"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-midnight/15 text-lg leading-none transition-colors hover:bg-stone"
+              className="btn-close"
             >
               ×
             </button>

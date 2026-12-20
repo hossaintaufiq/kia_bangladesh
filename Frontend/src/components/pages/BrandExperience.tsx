@@ -32,7 +32,7 @@ const OUR_BRAND_STORIES: Record<"logo" | "who" | "heritage", StoryItem> = {
     summary:
       "The Kia logo has evolved with time. Through it, Kia conveys a brand philosophy and a vision of future mobility centered on people.",
     image: "/kia/design-1.webp",
-    ctaLabel: "Explore Opposites United design",
+    ctaLabel: "Explore Opposites United Design",
     ctaHref: "/discover-kia#design",
     paragraphs: [
       "Reimagined in 2021, Kia's signature wordmark is drawn in a single unbroken rhythmic stroke — symbolizing symmetry, rhythm and rising ambition.",
@@ -46,7 +46,7 @@ const OUR_BRAND_STORIES: Record<"logo" | "who" | "heritage", StoryItem> = {
     summary:
       "The power of movement to unlock new ideas and endless possibilities. Represented exclusively in Bangladesh by Meghna Automobiles Ltd. since 1996.",
     image: "/kia/brand-1.webp",
-    ctaLabel: "Visit our Dhaka flagship showroom",
+    ctaLabel: "Visit Our Dhaka Flagship Showroom",
     ctaHref: "/showroom",
     paragraphs: [
       "Movement has always been at the heart of human progress. At Kia, we believe movement inspires ideas — giving people the time and space to think, connect and create.",
@@ -61,7 +61,7 @@ const OUR_BRAND_STORIES: Record<"logo" | "who" | "heritage", StoryItem> = {
     summary:
       "Explore Kia’s heritage archive capturing the brand’s journey and legacy, where past challenges and future movements come together.",
     image: "/kia/brand-2.webp",
-    ctaLabel: "Explore interactive timeline",
+    ctaLabel: "Explore Interactive Timeline",
     ctaHref: "/discover-kia#heritage",
     paragraphs: [
       "Founded in 1944 in South Korea as Kyungsung Precision Industry, Kia began by building precision bicycles before pioneering Korea's first domestic vehicles.",
@@ -78,7 +78,7 @@ const MOVEMENT_CARDS: readonly StoryItem[] = [
     summary:
       "Discover the global journey created through Kia’s partnership with FIFA and football fans around the world.",
     image: "/kia/brand-3.webp",
-    ctaLabel: "Explore our lineup",
+    ctaLabel: "Explore Our Lineup",
     ctaHref: "/vehicles",
     paragraphs: [
       "As an Official Mobility Partner of FIFA through the FIFA World Cup 2026™, Kia unites football supporters worldwide through shared energy, youth programmes and electrified tournament mobility.",
@@ -134,7 +134,7 @@ const MOVEMENT_CARDS: readonly StoryItem[] = [
     summary:
       "Discover Kia’s innovation and competitiveness, proven through major global automotive awards and Asia Region honours.",
     image: "/vehicles/sorento/images/hero.webp",
-    ctaLabel: "Compare Kia models",
+    ctaLabel: "Compare Kia Models",
     ctaHref: "/vehicles#compare",
     paragraphs: [
       "Kia vehicles consistently earn World Car of the Year, Red Dot Design and iF Design accolades for pioneering engineering and design excellence.",
@@ -709,7 +709,7 @@ export default function BrandExperience() {
                   type="button"
                   onClick={() => setActiveStory(null)}
                   aria-label="Close story"
-                  className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-midnight/80 text-xl text-white backdrop-blur transition-colors hover:bg-midnight"
+                  className="btn-close absolute right-4 top-4"
                 >
                   ×
                 </button>
@@ -740,7 +740,7 @@ export default function BrandExperience() {
                   <button
                     type="button"
                     onClick={() => setActiveStory(null)}
-                    className="btn btn-light border border-midnight/25"
+                    className="btn btn-outline"
                   >
                     Close
                   </button>

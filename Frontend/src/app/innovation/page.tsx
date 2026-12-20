@@ -161,10 +161,10 @@ export default function InnovationPage() {
             <Link href="/vehicles/pv5" className="btn btn-dark">
               Explore PV5 Electric
             </Link>
-            <Link href="/vehicles/sorento" className="btn btn-light border border-midnight/20">
+            <Link href="/vehicles/sorento" className="btn btn-outline">
               Explore Sorento Hybrid
             </Link>
-            <Link href="/vehicles/carens-clavis" className="btn btn-light border border-midnight/20">
+            <Link href="/vehicles/carens-clavis" className="btn btn-outline">
               Explore Carens Clavis
             </Link>
           </div>

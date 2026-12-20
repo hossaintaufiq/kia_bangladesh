@@ -56,30 +56,57 @@ button {
   cursor: pointer;
 }
 
-/* Kia WSG circular buttons: Kia Signature Bold, midnight or white fill, 80% opacity + 1px underline on hover/focus */
+/* Kia WSG 2.0 square buttons (p.10): Bold 14px, solid or linear, 1px underline on hover/focus, 40% when disabled */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 30px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1;
   white-space: nowrap;
-  border-radius: 18.5px;
-  height: 37px;
-  padding: 0 22px;
-  font-size: 18px;
   text-decoration: underline transparent 1px;
   text-underline-offset: 4px;
-  transition: opacity 0.3s, text-decoration-color 0.3s;
+  transition: text-decoration-color 0.3s;
 }
 .btn:hover,
 .btn:focus-visible {
-  opacity: 0.8;
+  border-radius: 0;
   text-decoration-color: currentColor;
 }
-.btn-md { height: 30px; padding: 0 18px; font-size: 14px; border-radius: 15px; }
-.btn-dark { background: var(--color-midnight); color: #fff; }
-.btn-light { background: #fff; color: var(--color-midnight); }
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  text-decoration-color: transparent;
+}
+.btn-sm { height: 38px; padding: 0 20px; }
+.btn-dark { background: var(--color-midnight); border-color: var(--color-midnight); color: #fff; }
+.btn-light { background: #fff; border-color: #fff; color: var(--color-midnight); }
+.btn-outline { border-color: var(--color-midnight); color: var(--color-midnight); }
+.btn-outline-light { border-color: #fff; color: #fff; }
+
+/* Close button (p.14): 41px square, midnight, 80% on hover/focus */
+.btn-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 41px;
+  height: 41px;
+  background: var(--color-midnight);
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+}
+.btn-close:hover,
+.btn-close:focus-visible {
+  opacity: 0.8;
+  border-radius: 0;
+}
 
 /* Underline that draws in on hover, for text links */
 .link-draw {

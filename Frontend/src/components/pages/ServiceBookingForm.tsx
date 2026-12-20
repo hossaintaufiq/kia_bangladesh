@@ -89,7 +89,7 @@ export default function ServiceBookingForm() {
           onClick={() => setSubmittedRef(null)}
           className="btn btn-dark mt-8"
         >
-          Book another service
+          Book Another Service
         </button>
       </div>
     );
@@ -263,7 +263,7 @@ export default function ServiceBookingForm() {
           Service location: {KIA_BD.shortAddress}
         </p>
         <button type="submit" disabled={submitting} className="btn btn-dark">
-          {submitting ? "Submitting..." : "Request service appointment"}
+          {submitting ? "Submitting..." : "Request Service Appointment"}
         </button>
       </div>
     </form>

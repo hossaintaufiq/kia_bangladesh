@@ -105,7 +105,7 @@ export default function NewsroomFeed() {
                 onClick={() => setActiveArticle(lead)}
                 className="btn btn-dark mt-8"
               >
-                Read full story
+                Read Full Story
               </button>
             </div>
           </article>
@@ -183,7 +183,7 @@ export default function NewsroomFeed() {
                 type="button"
                 onClick={() => setActiveArticle(null)}
                 aria-label="Close article"
-                className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-midnight/80 text-xl text-white backdrop-blur hover:bg-midnight"
+                className="btn-close absolute right-4 top-4"
               >
                 ×
               </button>
@@ -209,14 +209,14 @@ export default function NewsroomFeed() {
                   onClick={() => setActiveArticle(null)}
                   className="btn btn-dark"
                 >
-                  Explore Kia vehicles
+                  Explore Kia Vehicles
                 </Link>
                 <button
                   type="button"
                   onClick={() => setActiveArticle(null)}
-                  className="btn btn-light border border-midnight/25"
+                  className="btn btn-outline"
                 >
-                  Back to newsroom
+                  Back to Newsroom
                 </button>
               </div>
             </div>

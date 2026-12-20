@@ -14,10 +14,10 @@ export default function Error({ reset }: { error: Error & { digest?: string }; r
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <button type="button" onClick={reset} className="btn btn-light">
-            Try again
+            Try Again
           </button>
           <Link href="/" className="btn btn-light">
-            Back to home
+            Back to Home
           </Link>
         </div>
       </div>

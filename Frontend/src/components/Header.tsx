@@ -131,9 +131,9 @@ export default function Header({ vehicles: models }: { vehicles: MenuVehicle[] }
               <Link
                 href="/test-drive"
                 onClick={() => setVehicles(false)}
-                className={`btn btn-md !hidden md:!inline-flex ${vehicles ? "btn-dark" : "btn-light"}`}
+                className={`btn btn-sm !hidden md:!inline-flex ${vehicles ? "btn-dark" : "btn-light"}`}
               >
-                Book a test drive
+                Book a Test Drive
               </Link>
               <button
                 type="button"
@@ -229,14 +229,14 @@ export default function Header({ vehicles: models }: { vehicles: MenuVehicle[] }
                 onClick={() => setMenu(false)}
                 className="btn btn-light w-full"
               >
-                Book a test drive
+                Book a Test Drive
               </Link>
               <Link
                 href="/showroom"
                 onClick={() => setMenu(false)}
-                className="btn btn-dark w-full border border-white/25"
+                className="btn btn-outline-light w-full"
               >
-                Visit flagship showroom
+                Visit Flagship Showroom
               </Link>
             </div>
           </motion.div>

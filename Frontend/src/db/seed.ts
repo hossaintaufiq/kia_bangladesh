@@ -28,7 +28,7 @@ const DEFAULT_HERO_SLIDES = [
     video: "/kia-video/hero-slide-1.mp4",
     title: "A new era of electric",
     text: "From agile urban SUVs and hybrids to the all-electric PV5, one lineup for every kind of journey in Bangladesh.",
-    cta: "Explore the lineup",
+    cta: "Explore the Lineup",
     href: "/vehicles",
   },
   {
@@ -36,7 +36,7 @@ const DEFAULT_HERO_SLIDES = [
     video: "/kia-video/main-feature-ev-lineup.mp4",
     title: "Movement that inspires",
     text: "The power of movement to unlock new ideas and endless possibilities — Kia Bangladesh since 1996.",
-    cta: "Who we are",
+    cta: "Who We Are",
     href: "/brand",
   },
   {
@@ -104,7 +104,7 @@ const DEFAULT_BRAND_STORIES = [
     summary:
       "Discover the global journey created through Kia’s partnership with FIFA and football fans around the world.",
     image: "/kia/brand-3.webp",
-    ctaLabel: "Explore our lineup",
+    ctaLabel: "Explore Our Lineup",
     ctaHref: "/vehicles",
     variant: "narrow" as const,
     paragraphs: [

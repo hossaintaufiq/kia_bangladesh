@@ -139,9 +139,9 @@ export default function ServiceExperience() {
         subtitle="Kia will show you the power to surprise with dynamic and exciting ownership experiences that go beyond your expectations — backed by factory-trained care in Bangladesh."
       >
         <a href="#booking" className="btn btn-light">
-          Book a service
+          Book a Service
         </a>
-        <a href="#warranty" className="btn btn-dark border border-white/30">
+        <a href="#warranty" className="btn btn-outline-light">
           3-Year Warranty
         </a>
       </ParallaxHero>
@@ -292,7 +292,7 @@ export default function ServiceExperience() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setActivePackage(idx)}
-                    className={`rounded-full px-5 py-2.5 text-sm font-bold transition-colors ${
+                    className={`px-5 py-2.5 text-sm font-bold transition-colors ${
                       active
                         ? "bg-midnight text-white"
                         : "border border-midnight/20 bg-white text-midnight hover:border-midnight"
@@ -325,7 +325,7 @@ export default function ServiceExperience() {
                   {pkg.summary}
                 </p>
                 <a href="#booking" className="btn btn-dark mt-8">
-                  Select &amp; book service
+                  Select &amp; Book Service
                 </a>
               </div>
 
