@@ -1,6 +1,9 @@
+import cookieParser from "cookie-parser";
 import cors from "cors";
 import express from "express";
 import helmet from "helmet";
+import { auth } from "./auth/routes.js";
+import { cms } from "./cms/index.js";
 import { env } from "./config/env.js";
 import { errorHandler, unknownRoute } from "./middleware/error.js";
 import { health } from "./routes/health.js";
@@ -8,11 +11,16 @@ import { health } from "./routes/health.js";
 export function createApp() {
   const app = express();
   app.disable("x-powered-by");
+  // The website forwards requests from the same machine; keep the visitor's address.
+  app.set("trust proxy", "loopback");
   app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
   app.use(cors({ origin: env.FRONTEND_URL, credentials: true }));
   app.use(express.json({ limit: "1mb" }));
+  app.use(cookieParser());
 
   app.use("/api/health", health);
+  app.use("/api/admin/auth", auth);
+  app.use("/api/admin", cms);
 
   app.use(unknownRoute);
   app.use(errorHandler);
