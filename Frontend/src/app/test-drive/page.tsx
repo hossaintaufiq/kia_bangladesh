@@ -3,12 +3,9 @@ import { Suspense } from "react";
 import Image from "next/image";
 import Footer from "@/components/sections/Footer";
 import TestDriveBooking from "@/components/pages/TestDriveBooking";
+import { PAGE_SEO } from "@/data/site/seo";
 
-export const metadata: Metadata = {
-  title: "Book a Test Drive | Kia Bangladesh",
-  description:
-    "Schedule your Kia test drive at Kia Bangladesh's flagship Tejgaon showroom in Dhaka — choose from Seltos, Sonet, Sportage, Sorento, Carens, Carens Clavis, Cerato or PV5.",
-};
+export const metadata: Metadata = PAGE_SEO.testDrive;
 
 export default function TestDrivePage() {
   return (

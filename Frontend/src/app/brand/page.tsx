@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Footer from "@/components/sections/Footer";
 import BrandExperience from "@/components/pages/BrandExperience";
+import { PAGE_SEO } from "@/data/site/seo";
 
-export const metadata: Metadata = {
-  title: "Brand | Kia Bangladesh",
-  description:
-    "Explore Kia Brand — Brand Logo Story, Who We Are (Meghna Automobiles Ltd. since 1996), Brand Heritage since 1944, Our Movement, and Brand Stories.",
-};
+export const metadata: Metadata = PAGE_SEO.brand;
 
 export default function BrandPage() {
   return (

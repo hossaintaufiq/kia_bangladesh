@@ -7,13 +7,7 @@ import { useSearchParams } from "next/navigation";
 import { VEHICLES } from "@/data/vehicles";
 import { vehicleAssets } from "@/data/vehicles/assets";
 import { KIA_BD } from "@/data/kia-bd";
-
-const TIME_SLOTS = [
-  "10:30 AM – 12:00 PM",
-  "12:00 PM – 02:00 PM",
-  "03:00 PM – 05:00 PM",
-  "05:00 PM – 06:30 PM",
-] as const;
+import { TIME_SLOTS } from "@/data/site/booking";
 
 export default function TestDriveBooking() {
   const searchParams = useSearchParams();

@@ -2,6 +2,8 @@ import { VEHICLES } from "@/data/vehicles";
 import { KIA_BD, NEWS_ARTICLES } from "@/data/kia-bd";
 import { GALLERY } from "@/data/vehicles/media";
 import { BROCHURES } from "@/data/vehicles/brochures";
+import { SLIDES } from "@/data/site/hero";
+import { PACKAGES } from "@/data/site/service";
 
 /*
  * The admin panel has no backend yet. Its screens call adminFetch(), which
@@ -9,78 +11,8 @@ import { BROCHURES } from "@/data/vehicles/brochures";
  * API by replacing adminFetch with fetch.
  */
 
-const DEFAULT_HERO_SLIDES = [
-  {
-    image: "/kia/vehicle-2.webp",
-    video: "/kia-video/hero-slide-1.mp4",
-    title: "A new era of electric",
-    text: "From agile urban SUVs and hybrids to the all-electric PV5, one lineup for every kind of journey in Bangladesh.",
-    cta: "Explore the Lineup",
-    href: "/vehicles",
-  },
-  {
-    image: "/kia/brand-background.webp",
-    video: "/kia-video/main-feature-ev-lineup.mp4",
-    title: "Movement that inspires",
-    text: "The power of movement to unlock new ideas and endless possibilities — Kia Bangladesh since 1996.",
-    cta: "Who We Are",
-    href: "/brand",
-  },
-  {
-    image: "/kia/vehicle-background.webp",
-    video: null,
-    title: "Platform Beyond Vehicle",
-    text: "A first look at Kia's purpose-built electric mobility vision, led by the modular PV5.",
-    cta: "Explore Kia PV5",
-    href: "/vehicles/pv5",
-  },
-];
-
-const DEFAULT_SERVICE_PACKAGES = [
-  {
-    slug: "essential",
-    name: "My Convenience Essential",
-    tag: "Ideal for Daily Dhaka Commutes",
-    summary:
-      "Covers routine scheduled inspections, genuine engine oil & filter changes, fluid top-ups and brake safety checks tailored for stop-and-go city driving.",
-    items: [
-      "Kia Genuine engine oil & oil filter replacement",
-      "Air filter & cabin AC filter inspection / cleaning",
-      "Brake pad, fluid & tyre pressure (TPMS) check",
-      "Battery health & electrical diagnostic scan",
-      "Complimentary exterior wash & interior vacuum",
-    ],
-  },
-  {
-    slug: "plus",
-    name: "My Convenience Plus",
-    tag: "Ideal for Highway & Family Travellers",
-    summary:
-      "Adds wheel alignment, suspension & underbody checks, AC cooling optimisation and full Kia GDS software updates for long-distance confidence.",
-    items: [
-      "Everything in My Convenience Essential",
-      "Four-wheel alignment, balancing & tyre rotation",
-      "Suspension, steering & underbody torque inspection",
-      "AC refrigerant & dual/multi-row vent performance check",
-      "Latest Kia ECU & infotainment software updates",
-    ],
-  },
-  {
-    slug: "corporate",
-    name: "Corporate & Fleet Care",
-    tag: "Ideal for Institutional & Diplomatic Fleets",
-    summary:
-      "Dedicated account management, predictable annual maintenance contracts and priority workshop scheduling for corporate, NGO and government fleets across Bangladesh.",
-    items: [
-      "Dedicated fleet service coordinator at Meghna Automobiles Ltd.",
-      "Scheduled preventive maintenance tracking per vehicle",
-      "Priority workshop bay & express turnaround",
-      "Consolidated monthly billing & genuine parts guarantee",
-      "Direct support from our Corporate Desk",
-    ],
-  },
-];
-
+const DEFAULT_HERO_SLIDES = SLIDES.map((s) => ({ ...s, video: s.video ?? null }));
+const DEFAULT_SERVICE_PACKAGES = PACKAGES.map(({ id, ...p }) => ({ slug: id, ...p }));
 
 const vehicles = VEHICLES.map((v, i) => ({
   id: i + 1,
