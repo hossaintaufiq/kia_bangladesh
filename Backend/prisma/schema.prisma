@@ -1,0 +1,213 @@
+generator client {
+  provider               = "prisma-client"
+  output                 = "../src/generated/prisma"
+  importFileExtension    = "js"
+  generatedFileExtension = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  super_admin
+  marketing_editor
+  sales_desk
+  service_advisor
+}
+
+enum PublishStatus {
+  draft
+  published
+}
+
+/// Staff records. Sign-in is still the one hardcoded account.
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  name         String
+  role         Role     @default(marketing_editor)
+  passwordHash String
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+}
+
+model Vehicle {
+  id               Int           @id @default(autoincrement())
+  slug             String        @unique
+  name             String
+  category         String
+  status           PublishStatus @default(draft)
+  displayOrder     Int           @default(0)
+  hasVideos        Boolean       @default(true)
+  showPrice        Boolean       @default(false)
+  startingPriceBdt String?
+  tagline          String        @default("")
+  metaDescription  String        @default("")
+  heroAlt          String        @default("")
+  specsDisclaimer  String?
+  /// Page sections (intro, design, colours, ...), checked by zod before saving.
+  content          Json
+  mediaOverrides   Json          @default("{}")
+  trims            Trim[]
+  updatedAt        DateTime      @updatedAt
+}
+
+model Trim {
+  id            Int     @id @default(autoincrement())
+  vehicleId     Int
+  vehicle       Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  sortOrder     Int     @default(0)
+  name          String
+  priceBdt      String?
+  summaryLength String  @default("")
+  summaryWidth  String  @default("")
+  summaryHeight String  @default("")
+  specs         Json
+
+  @@index([vehicleId])
+}
+
+model NewsArticle {
+  id        Int           @id @default(autoincrement())
+  slug      String        @unique
+  title     String
+  dateLabel String
+  category  String
+  image     String
+  excerpt   String
+  body      String[]
+  featured  Boolean       @default(false)
+  status    PublishStatus @default(draft)
+  sortOrder Int           @default(0)
+  updatedAt DateTime      @updatedAt
+}
+
+model HeroSlide {
+  id        Int     @id @default(autoincrement())
+  title     String
+  text      String
+  cta       String
+  href      String
+  image     String
+  video     String?
+  sortOrder Int     @default(0)
+  active    Boolean @default(true)
+}
+
+model Showroom {
+  id               Int      @id @default(autoincrement())
+  city             String
+  label            String
+  name             String
+  type             String
+  address          String
+  shortAddress     String
+  phones           String[]
+  email            String
+  mapUrl           String
+  embedUrl         String
+  openingHours     String?
+  corporateContact String?
+  isPrimary        Boolean  @default(false)
+  sortOrder        Int      @default(0)
+}
+
+model ServicePackage {
+  id        Int           @id @default(autoincrement())
+  slug      String        @unique
+  name      String
+  tag       String
+  summary   String
+  items     String[]
+  status    PublishStatus @default(published)
+  sortOrder Int           @default(0)
+}
+
+/// Single values such as the warranty text and social links.
+model Setting {
+  key   String @id
+  value Json
+}
+
+/// One entry in a page list (home tiles, menu links, SEO entries, ...).
+model ContentItem {
+  id         Int    @id @default(autoincrement())
+  collection String
+  sortOrder  Int    @default(0)
+  data       Json
+
+  @@index([collection, sortOrder])
+}
+
+model Brochure {
+  vehicleSlug  String   @id
+  originalName String
+  size         Int
+  updatedAt    DateTime @updatedAt
+}
+
+model MediaAsset {
+  id           Int      @id @default(autoincrement())
+  url          String   @unique
+  originalName String
+  mimeType     String
+  size         Int
+  createdAt    DateTime @default(now())
+}
+
+model TestDrive {
+  id            Int      @id @default(autoincrement())
+  referenceCode String   @unique
+  vehicleSlug   String
+  vehicleName   String
+  trimName      String
+  preferredDate String
+  timeSlot      String
+  customerName  String
+  phone         String
+  email         String
+  status        String   @default("new")
+  internalNotes String   @default("")
+  createdAt     DateTime @default(now())
+}
+
+model ServiceBooking {
+  id             Int      @id @default(autoincrement())
+  referenceCode  String   @unique
+  model          String
+  serviceType    String
+  preferredDate  String
+  registrationNo String   @default("")
+  customerName   String
+  phone          String
+  email          String   @default("")
+  customerNotes  String   @default("")
+  status         String   @default("new")
+  internalNotes  String   @default("")
+  createdAt      DateTime @default(now())
+}
+
+model Inquiry {
+  id            Int      @id @default(autoincrement())
+  referenceCode String   @unique
+  topic         String
+  name          String
+  phone         String
+  email         String
+  message       String
+  status        String   @default("new")
+  internalNotes String   @default("")
+  createdAt     DateTime @default(now())
+}
+
+model BrochureRequest {
+  id          Int      @id @default(autoincrement())
+  vehicleSlug String
+  vehicleName String
+  name        String
+  email       String   @default("")
+  phone       String   @default("")
+  address     String
+  createdAt   DateTime @default(now())
+}

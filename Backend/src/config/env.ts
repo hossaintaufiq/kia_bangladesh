@@ -8,6 +8,7 @@ const schema = z.object({
   PORT: z.coerce.number().int().min(1).max(65535).default(4000),
   FRONTEND_URL: z.url().default("http://localhost:3000"),
   BACKEND_URL: z.url().default("http://localhost:4000"),
+  DATABASE_URL: z.string().startsWith("postgres", "must be a postgresql:// address"),
 });
 
 const parsed = schema.safeParse(process.env);
