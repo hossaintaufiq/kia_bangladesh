@@ -8,14 +8,7 @@ import LeadsManager from "./LeadsManager";
 import NewsManager from "./NewsManager";
 import SiteContentManager from "./SiteContentManager";
 import UsersManager from "./UsersManager";
-import type { UserRole } from "@/db/schema";
-
-type SessionUser = {
-  id: number;
-  email: string;
-  name: string;
-  role: UserRole;
-};
+import { adminFetch } from "@/data/admin";
 
 type OverviewStats = {
   vehicles: number;
@@ -35,202 +28,17 @@ type AdminSection =
   | "users";
 
 export default function AdminShell() {
-  const [user, setUser] = useState<SessionUser | null>(null);
-  const [dbHealth, setDbHealth] = useState<{ connected: boolean; error?: string }>({
-    connected: false,
-  });
-  const [checking, setChecking] = useState(true);
   const [section, setSection] = useState<AdminSection>("overview");
   const [stats, setStats] = useState<OverviewStats | null>(null);
 
-  // Login form state
-  const [email, setEmail] = useState("admin@kiabangladesh.com");
-  const [password, setPassword] = useState("");
-  const [loginError, setLoginError] = useState<string | null>(null);
-  const [signingIn, setSigningIn] = useState(false);
 
   useEffect(() => {
-    let dead = false;
-    fetch("/api/admin/auth/me")
+    adminFetch("/api/admin/overview")
       .then((res) => res.json())
-      .then((data) => {
-        if (dead) return;
-        setUser(data.user || null);
-        setDbHealth(data.db || { connected: false });
-      })
-      .catch(() => {
-        if (!dead) setUser(null);
-      })
-      .finally(() => {
-        if (!dead) setChecking(false);
-      });
-    return () => {
-      dead = true;
-    };
+      .then((data) => setStats(data.stats));
   }, []);
 
-  useEffect(() => {
-    if (!user) return;
-    let dead = false;
-    fetch("/api/admin/overview")
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (dead || !data) return;
-        setStats(data.stats);
-        setDbHealth(data.db);
-      })
-      .catch(() => {});
-    return () => {
-      dead = true;
-    };
-  }, [user]);
-
-  const handleLogin = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoginError(null);
-    setSigningIn(true);
-    try {
-      const res = await fetch("/api/admin/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
-      });
-      const data = await res.json();
-      if (res.ok && data.user) {
-        setUser(data.user);
-        setPassword("");
-      } else {
-        setLoginError(data.error || "Sign in failed.");
-      }
-    } catch {
-      setLoginError("Network error while signing in.");
-    } finally {
-      setSigningIn(false);
-    }
-  };
-
-  const handleLogout = async () => {
-    await fetch("/api/admin/auth/logout", { method: "POST" });
-    setUser(null);
-    setStats(null);
-  };
-
-  if (checking) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-midnight text-white">
-        <p className="text-sm font-light tracking-wider text-white/70">
-          Loading Kia Bangladesh CMS...
-        </p>
-      </div>
-    );
-  }
-
-  if (!user) {
-    return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-midnight px-6 py-16 text-white">
-        <div className="w-full max-w-md bg-white p-8 text-midnight shadow-2xl md:p-12">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-widest text-kia-red">
-              Kia Bangladesh CMS
-            </span>
-            <span
-              className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
-                dbHealth.connected
-                  ? "bg-emerald-100 text-emerald-800"
-                  : "bg-amber-100 text-amber-900"
-              }`}
-            >
-              {dbHealth.connected ? "PostgreSQL Connected" : "DB Not Connected"}
-            </span>
-          </div>
-
-          <h1 className="mt-4 text-3xl font-light tracking-tight">
-            Admin Sign In
-          </h1>
-          <p className="mt-2 text-sm font-light text-ash">
-            Meghna Automobiles Ltd. — Content &amp; Lead Management Portal
-          </p>
-
-          {!dbHealth.connected && (
-            <div className="mt-5 border-l-4 border-amber-500 bg-amber-50 p-4 text-xs leading-relaxed text-amber-950">
-              <p className="font-bold">PostgreSQL setup required to sign in:</p>
-              <ol className="mt-1.5 list-decimal space-y-1 pl-4">
-                <li>
-                  Set <code>DATABASE_URL</code> in <code>.env</code> (or run{" "}
-                  <code>docker compose up -d db</code>)
-                </li>
-                <li>
-                  Run <code>npm run db:push &amp;&amp; npm run db:seed</code>
-                </li>
-              </ol>
-            </div>
-          )}
-
-          {loginError && (
-            <div className="mt-5 border-l-4 border-kia-red bg-red-50 px-4 py-3 text-xs font-bold text-red-900">
-              {loginError}
-            </div>
-          )}
-
-          <form onSubmit={handleLogin} className="mt-6 space-y-5">
-            <div>
-              <label
-                htmlFor="admin-email"
-                className="block text-xs font-bold uppercase tracking-wider text-ash"
-              >
-                Email
-              </label>
-              <input
-                id="admin-email"
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="mt-1.5 w-full border border-midnight/20 px-4 py-3 text-sm focus:border-midnight focus:outline-none"
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="admin-password"
-                className="block text-xs font-bold uppercase tracking-wider text-ash"
-              >
-                Password
-              </label>
-              <input
-                id="admin-password"
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter your password"
-                className="mt-1.5 w-full border border-midnight/20 px-4 py-3 text-sm focus:border-midnight focus:outline-none"
-              />
-            </div>
-
-            <button
-              type="submit"
-              disabled={signingIn}
-              className="btn btn-dark w-full"
-            >
-              {signingIn ? "Signing in..." : "Sign in to CMS"}
-            </button>
-          </form>
-
-          <div className="mt-8 border-t border-midnight/10 pt-5 text-center">
-            <Link
-              href="/"
-              className="text-xs font-bold text-ash hover:text-midnight hover:underline"
-            >
-              ← Return to Kia Bangladesh public website
-            </Link>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  const navItems: { id: AdminSection; label: string; badge?: number; adminOnly?: boolean }[] = [
+  const navItems: { id: AdminSection; label: string; badge?: number }[] = [
     { id: "overview", label: "Dashboard" },
     { id: "vehicles", label: "Vehicles & Specs" },
     {
@@ -243,7 +51,7 @@ export default function AdminShell() {
     },
     { id: "newsroom", label: "Newsroom" },
     { id: "content", label: "Site Content & Settings" },
-    { id: "users", label: "Users & RBAC", adminOnly: true },
+    { id: "users", label: "Users & RBAC" },
   ];
 
   return (
@@ -260,9 +68,7 @@ export default function AdminShell() {
         </div>
 
         <nav className="flex-1 space-y-1 px-3 py-6">
-          {navItems
-            .filter((item) => !item.adminOnly || user.role === "super_admin")
-            .map((item) => {
+          {navItems.map((item) => {
               const active = section === item.id;
               return (
                 <button
@@ -287,9 +93,7 @@ export default function AdminShell() {
         </nav>
 
         <div className="border-t border-white/15 p-5 text-xs">
-          <p className="font-bold text-white">{user.name}</p>
-          <p className="mt-0.5 text-white/60">{user.role.replace("_", " ")}</p>
-          <div className="mt-4 flex items-center justify-between">
+          <div className="flex items-center justify-between">
             <Link
               href="/"
               target="_blank"
@@ -297,13 +101,6 @@ export default function AdminShell() {
             >
               Live site ↗
             </Link>
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="font-bold text-white/80 hover:text-white"
-            >
-              Sign out
-            </button>
           </div>
         </div>
       </aside>
@@ -311,6 +108,9 @@ export default function AdminShell() {
       {/* Main Content Area */}
       <main className="flex-1 overflow-auto p-6 md:p-10">
         <div className="mx-auto max-w-6xl">
+          <p role="note" className="mb-6 border-l-4 border-amber-500 bg-amber-50 px-4 py-3 text-xs font-bold text-amber-950">
+            Preview: no backend is connected yet, so changes are not saved.
+          </p>
           {section === "overview" && (
             <div className="space-y-8">
               <div className="flex flex-wrap items-end justify-between gap-4">
@@ -319,12 +119,9 @@ export default function AdminShell() {
                     Meghna Automobiles Ltd.
                   </p>
                   <h1 className="mt-1 text-3xl font-light tracking-tight text-midnight">
-                    Welcome back, {user.name}
+                    Dashboard
                   </h1>
                 </div>
-                <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
-                  PostgreSQL Online
-                </span>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -391,7 +188,7 @@ export default function AdminShell() {
           {section === "leads" && <LeadsManager />}
           {section === "newsroom" && <NewsManager />}
           {section === "content" && <SiteContentManager />}
-          {section === "users" && user.role === "super_admin" && <UsersManager />}
+          {section === "users" && <UsersManager />}
         </div>
       </main>
     </div>

@@ -8,12 +8,11 @@ Website for **Kia Bangladesh** (distributor: Meghna Automobiles Ltd.), with vehi
 - [Current limitations](#current-limitations)
 - [Tech stack](#tech-stack)
 - [Getting started](#getting-started)
-- [Database and admin panel](#database-and-admin-panel)
-- [Environment variables](#environment-variables)
+- [Admin panel](#admin-panel)
 - [Scripts](#scripts)
 - [Project structure](#project-structure)
 - [Vehicle media](#vehicle-media)
-- [Deployment](#deployment)
+- [Hosting](#hosting)
 
 ## Features
 
@@ -40,7 +39,7 @@ Each model has a page at `/vehicles/[slug]` with a 360° viewer, colour swatches
 | `/showroom` | Showroom details and contact form |
 | `/test-drive` | Test drive booking |
 | `/newsroom` | News |
-| `/admin` | Admin panel (needs a database) |
+| `/admin` | Admin panel |
 
 `/owners` redirects to `/service`, and `/showrooms` redirects to `/showroom`.
 
@@ -48,18 +47,14 @@ Each model has a page at `/vehicles/[slug]` with a 360° viewer, colour swatches
 
 Read these before going live.
 
-- **Most admin edits do not show on the public site yet.** Only the vehicle detail pages (`/vehicles/[slug]`) read from the database. The home page, vehicle list, newsroom, showroom, service and brand pages use the content in the code.
-- **Without `DATABASE_URL`, lead forms save nothing.** They still show a reference code to the visitor.
-- **There is a default admin password in the code.** Always set your own `ADMIN_PASSWORD` and `POSTGRES_PASSWORD` before seeding or deploying.
-- **The database features have not been tested** in this repository. The type check, lint, asset check and build do not exercise them.
+- **There is no backend.** Test drive, service, contact and brochure forms check the input but store nothing.
+- **`/admin` is a preview.** It has no login, shows the content from the code and does not save changes. Anyone who knows the address can open it.
 
 ## Tech stack
 
 - Next.js 16 (App Router, Turbopack, Cache Components)
 - React 19 and TypeScript
 - Tailwind CSS 4, Framer Motion, Three.js
-- PostgreSQL 16 with Drizzle ORM
-- Docker Compose and Caddy for hosting
 
 ## Getting started
 
@@ -72,46 +67,13 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:3000>. The public site works without a database.
+Open <http://localhost:3000>. No database server or Docker is needed.
 
-## Database and admin panel
+## Admin panel
 
-1. Start a PostgreSQL server and create a database.
-2. Create `Frontend/.env.local`:
+Run `npm run dev` and open <http://localhost:3000/admin>. There is no login.
 
-   ```ini
-   DATABASE_URL=postgresql://USER:PASSWORD@localhost:5432/kia_bangladesh
-   ADMIN_EMAIL=you@example.com
-   ADMIN_PASSWORD=use-a-long-random-password
-   ```
-
-3. Create the tables and load the starting content:
-
-   ```bash
-   cd Frontend
-   npm run db:push
-   npm run db:seed
-   ```
-
-4. Run `npm run dev` and sign in at <http://localhost:3000/admin>.
-
-Seeding creates the admin account only if that email does not exist yet. Changing `ADMIN_PASSWORD` later does not change an existing account's password.
-
-Admin roles are Super Admin, Marketing Editor, Sales Desk and Service Advisor.
-
-## Environment variables
-
-For local work, put these in `Frontend/.env.local`. For Docker, copy `.env.example` to `.env` in the repository root.
-
-| Variable | Used for |
-| --- | --- |
-| `DATABASE_URL` | PostgreSQL connection. Built automatically inside Docker Compose. |
-| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | First Super Admin account, created by `db:seed` |
-| `UPLOADS_DIR` | Where admin uploads are stored. Defaults to `Frontend/uploads`. |
-| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` | Docker database settings |
-| `DOMAIN` | Domain Caddy serves and gets HTTPS certificates for |
-
-Never commit `.env` or `.env.local`.
+Its screens read through `adminFetch` in `Frontend/src/data/admin.ts`. To connect a backend, replace that function with real API calls and add sign-in.
 
 ## Scripts
 
@@ -125,16 +87,13 @@ Run these inside `Frontend/`.
 | `npm run lint` | ESLint |
 | `npx tsc --noEmit` | Type check |
 | `npm run check:assets` | Checks that every vehicle media file exists |
-| `npm run db:push` | Apply the schema to the database |
-| `npm run db:seed` | Load starting content and the admin account |
-| `npm run db:studio` | Browse the database |
-| `npm run db:generate`, `npm run db:migrate` | Create and run migrations |
 
 ## Project structure
 
 ```
 ├── Doc/                    Kia brand guideline reference
 ├── Frontend/
+│   ├── brochures/          PDFs sent by the brochure form
 │   ├── docs/               Vehicle media guide
 │   ├── public/             Images, videos, fonts, 360° frames
 │   ├── scripts/            Asset checker
@@ -142,28 +101,14 @@ Run these inside `Frontend/`.
 │       ├── app/            Pages and API routes
 │       ├── components/     UI: admin, hero, intro, pages, sections, vehicle
 │       ├── data/           Vehicle content and specifications
-│       ├── db/             Schema, connection and seed
-│       └── lib/            Auth, uploads, database reads, shared content
-├── scripts/backup-db.sh    Nightly database backup
-├── Caddyfile
-├── docker-compose.yml
-├── SECURITY.md
-└── VPS-DEPLOY.md
+│       └── lib/            Shared content
+└── SECURITY.md
 ```
 
 ## Vehicle media
 
 Replace a picture by overwriting the file with the same name under `Frontend/public/vehicles/{slug}/`. Sizes, 360° frame rules and how to add a model are in [Frontend/docs/vehicle-media.md](Frontend/docs/vehicle-media.md).
 
-## Deployment
+## Hosting
 
-The stack runs on one VPS with Docker Compose: Next.js, PostgreSQL and Caddy with automatic HTTPS.
-
-```bash
-cp .env.example .env     # then set DOMAIN and strong passwords
-docker compose up -d --build
-docker compose exec web npm run db:push
-docker compose exec web npm run db:seed
-```
-
-Full steps, updates and backups are in [VPS-DEPLOY.md](VPS-DEPLOY.md).
+`npm run build` then `npm run start`, from inside `Frontend/`, on any host that runs Next.js.

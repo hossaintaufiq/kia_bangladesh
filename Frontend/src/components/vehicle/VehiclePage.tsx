@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Footer from "@/components/sections/Footer";
 import { vehicleAssets } from "@/data/vehicles/assets";
-import type { CmsVehicle } from "@/lib/cms";
+import type { Vehicle } from "@/data/vehicles/types";
 import VehicleSpecs from "./VehicleSpecs";
 import Clip from "./Clip";
 import CarInformation from "./CarInformation";
@@ -17,13 +17,13 @@ const BODY = "text-lg font-light leading-relaxed";
 
 /**
  * One page template for every vehicle. All words come from the vehicle's data
- * file or PostgreSQL CMS record, and media from its slot-named files or CMS overrides.
+ * file, and media from its slot-named files or CMS overrides.
  */
-export default function VehiclePage({ vehicle: v }: { vehicle: CmsVehicle }) {
+export default function VehiclePage({ vehicle: v }: { vehicle: Vehicle }) {
   const a = vehicleAssets(v.slug);
   const hasVideos = v.hasVideos !== false;
   const img = (slot: "hero" | "closing" | "cabin" | "spotlight") =>
-    v.mediaOverrides?.[slot] || a.image(slot);
+    a.image(slot);
 
   const engines = engineTypes(v.specs);
 
@@ -34,7 +34,7 @@ export default function VehiclePage({ vehicle: v }: { vehicle: CmsVehicle }) {
   };
   const gallery = GALLERY[v.slug];
   const spotlightImage =
-    v.mediaOverrides?.spotlight || !isPlaceholder(v.slug, "spotlight") ? img("spotlight") : null;
+    !isPlaceholder(v.slug, "spotlight") ? img("spotlight") : null;
   const spotlightDetails = v.spotlight.details
     .map((d, n) => ({ ...d, n: n + 1 }))
     .filter((d) => !isPlaceholder(v.slug, `spotlight-detail-${d.n}`));

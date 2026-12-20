@@ -1,8 +1,6 @@
 import { NextResponse } from "next/server";
 import { randomBytes } from "node:crypto";
 import { z } from "zod";
-import { getDb, isDatabaseConfigured } from "@/db";
-import { testDriveBookings } from "@/db/schema";
 
 const schema = z.object({
   vehicleSlug: z.string().min(1).max(80),
@@ -28,19 +26,11 @@ export async function POST(req: Request) {
 
     const referenceCode = `KBD-TD-${randomBytes(3).toString("hex").toUpperCase()}`;
 
-    if (isDatabaseConfigured()) {
-      const db = getDb();
-      await db.insert(testDriveBookings).values({
-        referenceCode,
-        ...parsed.data,
-        status: "new",
-      });
-    }
+    // TODO: save the lead once there is a backend.
 
     return NextResponse.json({
       ok: true,
       referenceCode,
-      storedInDb: isDatabaseConfigured(),
     });
   } catch (err) {
     console.error("Test drive booking error:", err);

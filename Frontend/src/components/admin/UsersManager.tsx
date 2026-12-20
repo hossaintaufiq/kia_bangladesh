@@ -1,7 +1,8 @@
 "use client";
 
+import { adminFetch } from "@/data/admin";
 import { useCallback, useEffect, useState } from "react";
-import type { UserRole } from "@/db/schema";
+import type { UserRole } from "@/data/admin-types";
 
 type StaffUser = {
   id: number;
@@ -23,7 +24,7 @@ export default function UsersManager() {
   const [toast, setToast] = useState<string | null>(null);
 
   const load = useCallback(async () => {
-    const res = await fetch("/api/admin/users");
+    const res = await adminFetch("/api/admin/users");
     if (res.ok) {
       const data = await res.json();
       setUsers(data.users || []);
@@ -42,7 +43,7 @@ export default function UsersManager() {
 
   const createStaff = async (e: React.FormEvent) => {
     e.preventDefault();
-    const res = await fetch("/api/admin/users", {
+    const res = await adminFetch("/api/admin/users", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(form),
@@ -58,7 +59,7 @@ export default function UsersManager() {
   };
 
   const updateUser = async (id: number, patch: { role?: UserRole; active?: boolean }) => {
-    const res = await fetch("/api/admin/users", {
+    const res = await adminFetch("/api/admin/users", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id, ...patch }),
