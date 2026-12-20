@@ -21,43 +21,38 @@ export type FooterGroup = {
   links: { label: string; href: string }[];
 };
 
+/** Footer sitemap (Kia WSG p.84): four columns, the last one Legal. */
 export const FOOTER_GROUPS: readonly FooterGroup[] = [
   {
-    title: "Vehicles",
+    title: "Buy",
     links: [
-      { label: "All vehicles", href: "/vehicles" },
-      { label: "SUV lineup", href: "/vehicles?category=SUV" },
-      { label: "MPV & family", href: "/vehicles?category=MPV" },
-      { label: "Purpose built (PV5)", href: "/vehicles/pv5" },
-      { label: "Compare models", href: "/vehicles#compare" },
-    ],
-  },
-  {
-    title: "Discover Kia",
-    links: [
-      { label: "Discover Kia", href: "/discover-kia" },
-      { label: "Who we are", href: "/brand#who-we-are" },
-      { label: "Opposites United design", href: "/discover-kia#design" },
-      { label: "Plan S & innovation", href: "/discover-kia#innovation" },
-      { label: "Newsroom", href: "/newsroom" },
+      { label: "All Vehicles", href: "/vehicles" },
+      { label: "SUV Lineup", href: "/vehicles?category=SUV" },
+      { label: "MPV & Family", href: "/vehicles?category=MPV" },
+      { label: "Kia PV5", href: "/vehicles/pv5" },
+      { label: "Compare Models", href: "/vehicles#compare" },
+      { label: "Find a Dealer", href: "/showroom#locations" },
+      { label: "Request a Quote", href: "/showroom#contact" },
+      { label: "Request a Test Drive", href: "/test-drive" },
     ],
   },
   {
     title: "Service",
     links: [
       { label: "Kia Promise to Care", href: "/service" },
-      { label: "My Convenience packages", href: "/service#packages" },
-      { label: "Warranty (3 Years / 100k km)", href: "/service#warranty" },
-      { label: "Book a service", href: "/service#booking" },
+      { label: "My Convenience Packages", href: "/service#packages" },
+      { label: "Warranty", href: "/service#warranty" },
+      { label: "Book a Service", href: "/service#booking" },
     ],
   },
   {
-    title: "Kia Bangladesh",
+    title: "Discover Kia",
     links: [
-      { label: "Flagship showroom", href: "/showroom" },
-      { label: "Contact us", href: "/showroom#contact" },
-      { label: "Corporate & fleet", href: "/showroom#contact" },
-      { label: "Book a test drive", href: "/test-drive" },
+      { label: "Our Story", href: "/discover-kia" },
+      { label: "Who We Are", href: "/brand#who-we-are" },
+      { label: "Design", href: "/discover-kia#design" },
+      { label: "Innovation", href: "/discover-kia#innovation" },
+      { label: "News", href: "/newsroom" },
     ],
   },
 ];
@@ -69,4 +64,4 @@ export const SOCIAL: readonly { label: string; href: string; external?: boolean 
   { label: "LinkedIn", href: "https://www.linkedin.com/company/kia-worldwide/", external: true },
 ];
 
-export const LEGAL = ["Privacy policy", "Terms of use", "Cookie settings"] as const;
+export const LEGAL = ["Privacy Policy", "Terms of Use", "Cookie Settings"] as const;
