@@ -151,7 +151,13 @@ export function fromCms(cms: CmsSite): SiteContent {
     })),
     news: cms.news.map(({ dateLabel, ...article }) => ({ ...article, date: dateLabel })),
     slides: cms.heroSlides.length ? cms.heroSlides.map((h) => ({ ...h, video: h.video ?? undefined })) : base.slides,
-    showrooms: cms.showrooms.length ? cms.showrooms.map((r) => ({ ...r, id: String(r.id), title: r.name })) : base.showrooms,
+    showrooms: cms.showrooms.length ? cms.showrooms.map((r) => ({
+          ...r,
+          id: String(r.id),
+          title: r.name,
+          // Without an embed address, show the map of the written address.
+          embedUrl: r.embedUrl || `https://www.google.com/maps?q=${encodeURIComponent(r.address)}&z=16&output=embed`,
+        })) : base.showrooms,
     packages: cms.servicePackages.length ? cms.servicePackages.map(({ slug, ...p }) => ({ id: slug, ...p })) : base.packages,
     brochures: cms.brochures,
     company: {

@@ -1,7 +1,7 @@
 # Vehicle media
 
 Every vehicle page is built from one template (`src/components/vehicle/VehiclePage.tsx`),
-the words in `src/data/vehicles/{slug}.ts` and the files in this folder.
+the words from the CMS and the files in this folder.
 
 **To replace the pictures, overwrite the files below with the same names.
 No code changes are needed.** Keep the format (`.webp` images, `.mp4` videos).
@@ -62,12 +62,18 @@ it can run in CI.
 
 ## Adding another vehicle
 
-1. Copy `src/data/vehicles/sonet.ts` to `{slug}.ts` and write the text.
-2. Add it to `VEHICLES` in `src/data/vehicles/index.ts`. The page, menu and home
-   page card appear automatically.
-3. Add the media in `public/vehicles/{slug}/` using the table above.
-4. Run `npm run check:assets`.
+Add the model in the admin panel. Until the website has its photo set, it gets a
+simple page with its words, trims and any pictures uploaded in the CMS.
+
+To give it the full page:
+
+1. Add the media in `public/vehicles/{slug}/` using the table above, with the
+   same `{slug}` as in the CMS.
+2. Copy `src/data/vehicles/sonet.ts` to `{slug}.ts` and add it to `VEHICLES` in
+   `src/data/vehicles/index.ts`. That tells the website the media exists; the
+   words shown still come from the CMS.
+3. Run `npm run check:assets`, then rebuild the website.
 
 The number of details, features, safety items and spotlight details can change
-in the data file. The checker and the page follow the lists. The two interior
+in the CMS and the data file. The checker follows the data file. The two interior
 clips and the three videos (`film`, `tour`, `safety-clip`) are fixed.

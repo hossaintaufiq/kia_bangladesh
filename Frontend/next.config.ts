@@ -7,6 +7,10 @@ const BACKEND_URL = process.env.BACKEND_URL ?? "http://localhost:4000";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    // CMS uploads pass through the website; keep this above MAX_UPLOAD_MB of the backend (Next stops at 10 MB).
+    proxyClientMaxBodySize: "65mb",
+  },
   turbopack: {
     rules: {
       "*.css": {
