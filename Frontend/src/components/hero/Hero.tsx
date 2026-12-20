@@ -4,8 +4,12 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import HeroCanvas, { type StageSlide } from "./HeroCanvas";
+import dynamic from "next/dynamic";
+import type { StageSlide } from "./HeroCanvas";
 import { useIntroDone } from "../intro/IntroProvider";
+
+// The WebGL stage (and three.js) is fetched after the first picture is showing.
+const HeroCanvas = dynamic(() => import("./HeroCanvas"), { ssr: false });
 
 const SLIDES = [
   {

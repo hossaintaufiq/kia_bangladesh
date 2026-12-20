@@ -5,7 +5,7 @@ import { and, eq, gt } from "drizzle-orm";
 import { getDb, isDatabaseConfigured } from "@/db";
 import { sessions, users, type UserRole } from "@/db/schema";
 
-export const SESSION_COOKIE = "kia_bd_session";
+const SESSION_COOKIE = "kia_bd_session";
 const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 7; // 7 days
 
 export type AuthUser = {
@@ -15,7 +15,7 @@ export type AuthUser = {
   role: UserRole;
 };
 
-export function hashToken(token: string): string {
+function hashToken(token: string): string {
   return createHash("sha256").update(token).digest("hex");
 }
 

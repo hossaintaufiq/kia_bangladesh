@@ -279,13 +279,6 @@ export default function VehicleSpecs({
             still={assets.frame(activeColour.key, 1)}
             frames={frames}
             zoom={zoom}
-            warm={
-              frames > 1
-                ? colours
-                    .filter((_, n) => n !== colourIndex)
-                    .map((c) => assets.frames(c.key))
-                : undefined
-            }
             alt={`Kia ${name} in ${activeColour.name}`}
           />
         </div>

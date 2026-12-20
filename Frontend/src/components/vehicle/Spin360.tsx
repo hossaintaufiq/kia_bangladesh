@@ -31,11 +31,9 @@ type Props = {
   dark?: boolean;
   /** Scale of the car inside the viewer (1 = fills it). */
   zoom?: number;
-  /** Other frame folders to quietly preload once this one is ready. */
-  warm?: string[];
 };
 
-export default function Spin360({ folder, still, alt, frames: FRAMES = DEFAULT_FRAMES, dark = false, zoom = 1, warm }: Props) {
+export default function Spin360({ folder, still, alt, frames: FRAMES = DEFAULT_FRAMES, dark = false, zoom = 1 }: Props) {
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const imgs = useRef<HTMLImageElement[]>([]);
@@ -49,6 +47,7 @@ export default function Spin360({ folder, still, alt, frames: FRAMES = DEFAULT_F
   );
   const [pct, setPct] = useState(0);
   const [touched, setTouched] = useState(false);
+  const [near, setNear] = useState(false);
   const viewStatus = FRAMES <= 1 ? "still" : status;
 
   const draw = useCallback(() => {
@@ -74,12 +73,30 @@ export default function Spin360({ folder, still, alt, frames: FRAMES = DEFAULT_F
     ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
   }, [FRAMES, zoom]);
 
+  // Frames are only fetched once the viewer is about to be seen.
+  useEffect(() => {
+    const el = wrap.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setNear(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "300px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   // Load the sequence; bail to the still photo if frame 1 is missing or frames <= 1.
   useEffect(() => {
     if (FRAMES <= 1) {
       imgs.current = [];
       return;
     }
+    if (!near) return;
     let dead = false;
     let done = 0;
     // First load shows the counter. On a colour switch the previous car stays on
@@ -123,27 +140,7 @@ export default function Spin360({ folder, still, alt, frames: FRAMES = DEFAULT_F
       dead = true;
       cancelAnimationFrame(raf.current);
     };
-  }, [folder, draw, FRAMES]);
-
-  const warmKey = warm?.join("|");
-  useEffect(() => {
-    if (status !== "ready" || !warmKey) return;
-    let dead = false;
-    const keep: HTMLImageElement[] = [];
-    const t = window.setTimeout(() => {
-      warmKey.split("|").forEach((f) => {
-        for (let i = 0; i < FRAMES && !dead; i++) {
-          const im = new window.Image();
-          im.src = frameUrl(f, i);
-          keep.push(im);
-        }
-      });
-    }, 800);
-    return () => {
-      dead = true;
-      window.clearTimeout(t);
-    };
-  }, [status, warmKey, FRAMES]);
+  }, [folder, draw, FRAMES, near]);
 
   useEffect(() => {
     if (status !== "ready") return;

@@ -15,7 +15,7 @@ type Open = (label: string) => void;
 
 const Ctx = createContext<Open>(() => {});
 
-export const useComingSoon = () => useContext(Ctx);
+const useComingSoon = () => useContext(Ctx);
 
 /** A button that opens the "coming soon" dialog for the given page. */
 export function Soon({
