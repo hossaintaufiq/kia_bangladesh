@@ -6,8 +6,10 @@ import { heroSlideSchema, servicePackageSchema, showroomSchema } from "../schema
 import { brochures } from "./brochures.js";
 import { collections } from "./collections.js";
 import { crud } from "./crud.js";
+import { leads } from "./leads.js";
 import { media } from "./media.js";
 import { news } from "./news.js";
+import { overview } from "./overview.js";
 import { profile, settings } from "./settings.js";
 import { users } from "./users.js";
 import { vehicles } from "./vehicles.js";
@@ -15,6 +17,8 @@ import { vehicles } from "./vehicles.js";
 export const cms = Router();
 
 cms.use(requireAdmin);
+cms.use("/overview", overview);
+cms.use("/leads", leads);
 cms.use("/users", users);
 cms.use("/collections", collections);
 cms.use("/media", media);
