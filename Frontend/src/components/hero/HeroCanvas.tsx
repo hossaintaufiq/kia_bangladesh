@@ -220,13 +220,28 @@ export default function HeroCanvas({ slides, index, reducedMotion, onReady, onFa
         v.load();
       });
 
-    Promise.all(
-      slides.map((s, i) =>
-        s.video && !reducedRef.current
-          ? loadVideo(s.video, i).catch(() => loadImage(s.image))
-          : loadImage(s.image),
-      ),
-    )
+    // Each slide starts as its picture. A clip is downloaded only once its slide
+    // is on screen, or is next after a transition.
+    const requested = new Set<number>();
+    const upgrade = (i: number) => {
+      const src = slides[i].video;
+      if (!src || reducedRef.current || requested.has(i)) return;
+      requested.add(i);
+      loadVideo(src, i)
+        .then((t) => {
+          if (disposed) return t.dispose();
+          t.minFilter = THREE.LinearFilter;
+          t.generateMipmaps = false;
+          textures[i]?.dispose();
+          textures[i] = t;
+          if (from === i) setTex("uFrom", i);
+          if (to === i) setTex("uTo", i);
+          syncVideos();
+        })
+        .catch(() => {});
+    };
+
+    Promise.all(slides.map((s) => loadImage(s.image)))
       .then((loaded) => {
         if (disposed) {
           loaded.forEach((t) => t.dispose());
@@ -243,6 +258,7 @@ export default function HeroCanvas({ slides, index, reducedMotion, onReady, onFa
         syncVideos();
         material.uniforms.uProgress.value = 0;
         onReady();
+        upgrade(to);
         loop(performance.now());
       })
       .catch(() => !disposed && onFail());
@@ -260,6 +276,7 @@ export default function HeroCanvas({ slides, index, reducedMotion, onReady, onFa
         if (incoming) incoming.currentTime = 0; // always start a clip from its first frame
         setTex("uTo", to);
         syncVideos();
+        upgrade(to);
         startedAt = now;
         animating = true;
         material.uniforms.uProgress.value = 0;
@@ -274,6 +291,7 @@ export default function HeroCanvas({ slides, index, reducedMotion, onReady, onFa
           setTex("uFrom", from);
           material.uniforms.uProgress.value = 0;
           syncVideos(); // the outgoing clip can stop now
+          upgrade((to + 1) % slides.length); // have the next clip ready
         }
       }
 
