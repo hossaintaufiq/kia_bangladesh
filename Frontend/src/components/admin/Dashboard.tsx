@@ -5,11 +5,6 @@ import type { Overview } from "@/data/admin";
 
 /* One series per chart, so one hue (the validated default blue). Text stays ink. */
 const BLUE = "#2a78d6";
-const STATUS = {
-  critical: { color: "#d03b3b", icon: "!", word: "Urgent" },
-  warning: { color: "#fab219", icon: "▲", word: "To do" },
-} as const;
-
 const fmt = (n: number) => n.toLocaleString("en-US");
 const CARD = "bg-white p-6";
 
@@ -132,30 +127,6 @@ export default function Dashboard({ data }: { data: Overview }) {
           send an enquiry and download a brochure.
         </p>
       </header>
-
-      <section aria-labelledby="attention" className={CARD}>
-        <h2 id="attention" className="mb-4 text-lg font-bold">
-          Needs Attention
-        </h2>
-        <ul className="grid gap-x-8 gap-y-3 md:grid-cols-2">
-          {w.attention.map((a) => {
-            const s = STATUS[a.level as keyof typeof STATUS];
-            return (
-              <li key={a.title} className="flex gap-3 text-sm">
-                <span aria-hidden className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-midnight" style={{ boxShadow: `inset 0 0 0 2px ${s.color}` }}>
-                  {s.icon}
-                </span>
-                <span>
-                  <strong>
-                    {s.word}: {a.title}.
-                  </strong>{" "}
-                  <span className="text-midnight/70">{a.text}</span>
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
 
       <section aria-labelledby="engagement" className="space-y-4">
         <div className="flex flex-wrap items-center gap-3">

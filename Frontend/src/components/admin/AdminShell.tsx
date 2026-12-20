@@ -108,7 +108,7 @@ export default function AdminShell() {
 
       {/* Top bar and content */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <TopBar title={title} profile={profile} onSettings={() => setSection("settings")} />
+        <TopBar title={title} profile={profile} notices={overview?.website.attention ?? []} onSettings={() => setSection("settings")} />
         <main className="flex-1 overflow-auto p-4 md:p-6">
           <p role="note" className="mb-6 border-l-4 border-amber-500 bg-amber-50 px-4 py-3 text-xs font-bold text-amber-950">
             Preview: no backend is connected yet, so changes are not saved.
