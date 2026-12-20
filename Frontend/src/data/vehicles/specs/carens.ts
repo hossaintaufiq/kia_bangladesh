@@ -769,7 +769,7 @@ export const carensSpecs: VehicleSpecs = {
         }
       ],
       "powertrain": [
-        "Smartstream G1.5 T-GDi 7DCT with Idle Stop & Go (ISG) /span>",
+        "Smartstream G1.5 T-GDi 7DCT with Idle Stop & Go (ISG)",
         "1.5L CRDi VGT 6MT with Idle Stop & Go (ISG)",
         "7 SEATER"
       ],

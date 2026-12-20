@@ -5,9 +5,14 @@ import { vehicleAssets } from "@/data/vehicles/assets";
 import type { CmsVehicle } from "@/lib/cms";
 import VehicleSpecs from "./VehicleSpecs";
 import Clip from "./Clip";
+import CarInformation from "./CarInformation";
+import SectionNav from "./SectionNav";
+import Gallery from "./Gallery";
+import Technology, { type TechItem } from "./Technology";
+import { GALLERY, isPlaceholder } from "@/data/vehicles/media";
+import { engineTypes } from "@/data/vehicles/engine";
 
 const H2 = "text-[clamp(2rem,3.8vw,3.75rem)] font-light leading-[1.05] tracking-[-0.02em]";
-const H3 = "text-[clamp(1.6rem,2.6vw,2.6rem)] font-light leading-tight tracking-tight";
 const BODY = "text-lg font-light leading-relaxed";
 
 /**
@@ -19,6 +24,36 @@ export default function VehiclePage({ vehicle: v }: { vehicle: CmsVehicle }) {
   const hasVideos = v.hasVideos !== false;
   const img = (slot: "hero" | "closing" | "cabin" | "spotlight") =>
     v.mediaOverrides?.[slot] || a.image(slot);
+
+  const engines = engineTypes(v.specs);
+
+  const photo = (slot: string) => {
+    if (slot.startsWith("video:")) return a.poster(slot.slice(6));
+    if (slot === "hero" || slot === "closing" || slot === "cabin" || slot === "spotlight") return img(slot);
+    return a.image(slot);
+  };
+  const gallery = GALLERY[v.slug];
+  const spotlightImage =
+    v.mediaOverrides?.spotlight || !isPlaceholder(v.slug, "spotlight") ? img("spotlight") : null;
+  const spotlightDetails = v.spotlight.details
+    .map((d, n) => ({ ...d, n: n + 1 }))
+    .filter((d) => !isPlaceholder(v.slug, `spotlight-detail-${d.n}`));
+
+  const technology: TechItem[] = [
+    ...v.safety.items.map((f, n) => ({
+      title: f.title,
+      text: f.text,
+      alt: f.alt,
+      image: isPlaceholder(v.slug, `safety-${n + 1}`) ? undefined : a.setImage("safety", n + 1),
+    })),
+    {
+      title: v.safety.clip.title,
+      text: v.safety.clip.text,
+      alt: v.safety.clip.label,
+      image: isPlaceholder(v.slug, "video:safety-clip") ? undefined : a.poster("safety-clip"),
+      video: "safety-clip",
+    },
+  ];
 
   return (
     <main>
@@ -37,6 +72,9 @@ export default function VehiclePage({ vehicle: v }: { vehicle: CmsVehicle }) {
           className="absolute inset-0 bg-[linear-gradient(to_top,rgba(5,20,31,0.85)_0%,rgba(5,20,31,0.1)_55%,rgba(5,20,31,0.35)_100%)]"
         />
         <div className="relative mx-auto w-full max-w-[1600px] px-6 pb-14 md:px-12 md:pb-20">
+          {engines && (
+            <p className="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-white/80">{engines}</p>
+          )}
           <h1 className="text-[clamp(4rem,13vw,13rem)] font-light leading-[0.9] tracking-[-0.04em]">
             {v.name}
           </h1>
@@ -48,6 +86,20 @@ export default function VehiclePage({ vehicle: v }: { vehicle: CmsVehicle }) {
           </Link>
         </div>
       </section>
+
+      <CarInformation slug={v.slug} />
+      <SectionNav name={v.name} />
+
+      {/* 360° view, then the feature sections, then the specification */}
+      <VehicleSpecs
+        slug={v.slug}
+        name={v.name}
+        coloursTitle={v.colours.title}
+        colours={v.colours.items}
+        frames={v.colours.frames}
+        zoom={v.colours.zoom}
+        specs={v.specs}
+      >
 
       {/* Introduction */}
       <section className="bg-white px-6 py-24 md:px-12 lg:py-40">
@@ -102,52 +154,35 @@ export default function VehiclePage({ vehicle: v }: { vehicle: CmsVehicle }) {
         </div>
       </section>
 
-      {/* Colours, 360° simulation & Specifications */}
-      <VehicleSpecs
-        slug={v.slug}
-        name={v.name}
-        coloursTitle={v.colours.title}
-        colours={v.colours.items}
-        frames={v.colours.frames}
-        zoom={v.colours.zoom}
-        specs={v.specs}
-      />
-
       {/* Spotlight */}
       <section className="relative overflow-hidden bg-midnight text-white">
-        <div className="relative aspect-[4/5] w-full md:aspect-[16/8]">
-          <Image
-            src={img("spotlight")}
-            alt={v.spotlight.alt}
-            fill
-            sizes="100vw"
-            className="object-cover object-[50%_65%]"
-          />
-          <div
-            aria-hidden
-            className="absolute inset-0 bg-[linear-gradient(to_top,rgba(5,20,31,0.85),transparent_60%)]"
-          />
-          <div className="absolute inset-x-0 bottom-0 mx-auto max-w-[1600px] px-6 pb-10 md:px-12 md:pb-16">
+        {spotlightImage ? (
+          <div className="relative aspect-[4/5] w-full md:aspect-[16/8]">
+            <Image src={spotlightImage} alt={v.spotlight.alt} fill sizes="100vw" className="object-cover object-[50%_65%]" />
+            <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,rgba(5,20,31,0.85),transparent_60%)]" />
+            <div className="absolute inset-x-0 bottom-0 mx-auto max-w-[1600px] px-6 pb-10 md:px-12 md:pb-16">
+              <h2 className={H2}>{v.spotlight.title}</h2>
+              <p className={`mt-5 max-w-xl text-white/85 ${BODY}`}>{v.spotlight.text}</p>
+            </div>
+          </div>
+        ) : (
+          <div className="mx-auto max-w-[1600px] px-6 py-24 md:px-12 lg:py-32">
             <h2 className={H2}>{v.spotlight.title}</h2>
             <p className={`mt-5 max-w-xl text-white/85 ${BODY}`}>{v.spotlight.text}</p>
           </div>
-        </div>
-        <div className="mx-auto grid max-w-[1600px] gap-2 px-6 py-16 md:grid-cols-2 md:px-12 lg:py-24">
-          {v.spotlight.details.map((d, n) => (
-            <figure key={d.label}>
-              <div className="relative aspect-[16/8] overflow-hidden bg-midnight">
-                <Image
-                  src={a.setImage("spotlight-detail", n + 1)}
-                  alt={d.alt}
-                  fill
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-              <figcaption className="mt-4 text-lg font-light text-white/80">{d.label}</figcaption>
-            </figure>
-          ))}
-        </div>
+        )}
+        {spotlightDetails.length > 0 && (
+          <div className="mx-auto grid max-w-[1600px] gap-2 px-6 py-16 md:grid-cols-2 md:px-12 lg:py-24">
+            {spotlightDetails.map((d) => (
+              <figure key={d.label}>
+                <div className="relative aspect-[16/8] overflow-hidden bg-midnight">
+                  <Image src={a.setImage("spotlight-detail", d.n)} alt={d.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+                </div>
+                <figcaption className="mt-4 text-lg font-light text-white/80">{d.label}</figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
       </section>
 
       {/* Interior */}
@@ -171,7 +206,8 @@ export default function VehiclePage({ vehicle: v }: { vehicle: CmsVehicle }) {
         </div>
 
         <div className="mx-auto grid max-w-[1600px] gap-10 px-6 py-20 md:grid-cols-2 md:gap-x-2 md:gap-y-16 md:px-12 lg:py-32">
-          {v.interior.clips.map((c, n) => (
+          {v.interior.clips.map((c, n) =>
+            isPlaceholder(v.slug, `video:clip-${n + 1}`) ? null : (
             <figure key={c.title}>
               <div className="relative aspect-[16/10] overflow-hidden bg-midnight">
                 <Clip slug={v.slug} slot={n === 0 ? "clip-1" : "clip-2"} label={c.label} hasVideo={hasVideos} />
@@ -181,7 +217,8 @@ export default function VehiclePage({ vehicle: v }: { vehicle: CmsVehicle }) {
                 <p className={`mt-2 max-w-md text-midnight/75 ${BODY}`}>{c.text}</p>
               </figcaption>
             </figure>
-          ))}
+            ),
+          )}
           {v.interior.features.map((f, n) => (
             <figure key={f.title}>
               <div className="relative aspect-[16/10] overflow-hidden bg-midnight">
@@ -202,49 +239,7 @@ export default function VehiclePage({ vehicle: v }: { vehicle: CmsVehicle }) {
         </div>
       </section>
 
-      {/* Technology and safety */}
-      <section className="bg-stone px-6 py-24 md:px-12 lg:py-40">
-        <div className="mx-auto max-w-[1600px]">
-          <h2 className={`${H2} max-w-3xl`}>{v.safety.title}</h2>
-          <div className="mt-16 space-y-20 lg:mt-24 lg:space-y-32">
-            {v.safety.items.map((f, n) => (
-              <article key={f.title} className="grid items-center gap-8 lg:grid-cols-2 lg:gap-20">
-                <div
-                  className={`relative aspect-[2/1] overflow-hidden bg-midnight ${
-                    n % 2 ? "lg:order-2" : ""
-                  }`}
-                >
-                  <Image
-                    src={a.setImage("safety", n + 1)}
-                    alt={f.alt}
-                    fill
-                    sizes="(min-width: 1024px) 50vw, 100vw"
-                    className="object-cover"
-                  />
-                </div>
-                <div>
-                  <h3 className={H3}>{f.title}</h3>
-                  <p className={`mt-4 max-w-md text-midnight/80 ${BODY}`}>{f.text}</p>
-                </div>
-              </article>
-            ))}
-
-            <article className="grid items-center gap-8 lg:grid-cols-2 lg:gap-20">
-              <div
-                className={`relative aspect-[2/1] overflow-hidden bg-midnight ${
-                  v.safety.items.length % 2 ? "lg:order-2" : ""
-                }`}
-              >
-                <Clip slug={v.slug} slot="safety-clip" label={v.safety.clip.label} hasVideo={hasVideos} />
-              </div>
-              <div>
-                <h3 className={H3}>{v.safety.clip.title}</h3>
-                <p className={`mt-4 max-w-md text-midnight/80 ${BODY}`}>{v.safety.clip.text}</p>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
+      <Technology slug={v.slug} title={v.safety.title} items={technology} hasVideo={hasVideos} />
 
       {/* Experience */}
       <section className="relative overflow-hidden bg-midnight text-white">
@@ -262,6 +257,11 @@ export default function VehiclePage({ vehicle: v }: { vehicle: CmsVehicle }) {
           </div>
         </div>
       </section>
+
+      {gallery && (
+        <Gallery name={v.name} exterior={gallery.exterior.map(photo)} interior={gallery.interior.map(photo)} />
+      )}
+      </VehicleSpecs>
 
       {/* Closing call to action */}
       <section className="relative flex min-h-[80svh] items-end overflow-hidden bg-midnight text-white">

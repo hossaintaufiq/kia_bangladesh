@@ -14,6 +14,8 @@ type Props = {
   frames: number;
   zoom?: number;
   specs: VehicleSpecs;
+  /** Page sections shown between the 360° view and the specification. */
+  children?: React.ReactNode;
 };
 
 /** Returns true if a hex colour is visually light so checkmarks stay high-contrast. */
@@ -49,6 +51,7 @@ export default function VehicleSpecs({
   frames,
   zoom,
   specs,
+  children,
 }: Props) {
   const assets = vehicleAssets(slug);
   const [trimIndex, setTrimIndex] = useState(0);
@@ -259,15 +262,97 @@ export default function VehicleSpecs({
   ];
 
   return (
+    <>
+    <section id="features" aria-label={`Kia ${name} exterior view`} className="scroll-mt-[140px] bg-white px-6 py-20 md:px-12 lg:py-28">
+      <div className="mx-auto max-w-[1300px]">
+        <div className="text-center">
+          <h2 className="text-[clamp(2rem,3.6vw,3.25rem)] font-light leading-[1.08] tracking-[-0.02em]">
+            {frames > 1 ? "360° view" : "Exterior"}
+          </h2>
+          <p className="mt-2 text-base font-light text-ash">{coloursTitle}</p>
+        </div>
+
+        {/* 360° Exterior Viewer */}
+        <div className="mx-auto mt-8 max-w-[1060px]">
+          <Spin360
+            folder={assets.frames(activeColour.key)}
+            still={assets.frame(activeColour.key, 1)}
+            frames={frames}
+            zoom={zoom}
+            warm={
+              frames > 1
+                ? colours
+                    .filter((_, n) => n !== colourIndex)
+                    .map((c) => assets.frames(c.key))
+                : undefined
+            }
+            alt={`Kia ${name} in ${activeColour.name}`}
+          />
+        </div>
+
+        {/* Exterior colour swatches (directly under the 360° viewer) */}
+        <div className="mt-10 border-t border-midnight/10 pt-8">
+          <p className="text-center text-sm text-ash">
+            Colour:{" "}
+            <span className="font-bold text-midnight">{activeColour.name}</span>
+          </p>
+          <div
+            role="radiogroup"
+            aria-label="Exterior colour"
+            className="mt-4 flex flex-wrap items-center justify-center gap-3"
+          >
+            {colours.map((c, idx) => {
+              const selected = idx === colourIndex;
+              const light = isLightHex(c.swatch);
+              return (
+                <button
+                  key={c.key}
+                  type="button"
+                  role="radio"
+                  aria-checked={selected}
+                  aria-label={c.name}
+                  title={c.name}
+                  onClick={() => setColourIndex(idx)}
+                  className={`relative flex h-9 w-9 items-center justify-center rounded-full border border-midnight/20 transition-[transform,box-shadow] duration-300 ease-premium hover:scale-110 ${
+                    selected ? "shadow-[0_0_0_2px_#fff,0_0_0_3.5px_#05141f]" : ""
+                  }`}
+                  style={{ background: c.swatch }}
+                >
+                  {selected && (
+                    <svg
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke={light ? "#05141f" : "#ffffff"}
+                      strokeWidth="2.2"
+                      className="h-4 w-4"
+                      aria-hidden
+                    >
+                      <path
+                        d="M3.5 8.5L6.5 11.5L12.5 4.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {children}
+
     <section
       id="specifications"
-      aria-label={`Kia ${name} 360 view and specifications`}
-      className="bg-white px-6 py-24 md:px-12 lg:py-32"
+      aria-label={`Kia ${name} specifications`}
+      className="scroll-mt-14 bg-white px-6 py-24 md:px-12 lg:py-32"
     >
       <div className="mx-auto max-w-[1300px]">
         {/* Top trim navigation bar */}
         <div className="flex flex-col gap-4 border-b border-midnight/15 pb-5 lg:flex-row lg:items-center lg:justify-between">
-          <p className="text-sm font-bold tracking-tight text-ash">{coloursTitle}</p>
+          <p className="text-sm font-bold tracking-tight text-ash">Choose a trim</p>
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <div
@@ -323,74 +408,6 @@ export default function VehicleSpecs({
             Selected Trim:{" "}
             <span className="font-bold text-midnight">{activeTrim.name}</span>
           </p>
-        </div>
-
-        {/* 360° Exterior Viewer */}
-        <div className="mx-auto mt-8 max-w-[1060px]">
-          <Spin360
-            folder={assets.frames(activeColour.key)}
-            still={assets.frame(activeColour.key, 1)}
-            frames={frames}
-            zoom={zoom}
-            warm={
-              frames > 1
-                ? colours
-                    .filter((_, n) => n !== colourIndex)
-                    .map((c) => assets.frames(c.key))
-                : undefined
-            }
-            alt={`Kia ${name} in ${activeColour.name}`}
-          />
-        </div>
-
-        {/* Exterior colour swatches (directly under the 360° viewer) */}
-        <div className="mt-10 border-t border-midnight/10 pt-8">
-          <p className="text-sm text-ash">
-            Colour:{" "}
-            <span className="font-bold text-midnight">{activeColour.name}</span>
-          </p>
-          <div
-            role="radiogroup"
-            aria-label="Exterior colour"
-            className="mt-4 flex flex-wrap items-center gap-3"
-          >
-            {colours.map((c, idx) => {
-              const selected = idx === colourIndex;
-              const light = isLightHex(c.swatch);
-              return (
-                <button
-                  key={c.key}
-                  type="button"
-                  role="radio"
-                  aria-checked={selected}
-                  aria-label={c.name}
-                  title={c.name}
-                  onClick={() => setColourIndex(idx)}
-                  className={`relative flex h-9 w-9 items-center justify-center rounded-full border border-midnight/20 transition-[transform,box-shadow] duration-300 ease-premium hover:scale-110 ${
-                    selected ? "shadow-[0_0_0_2px_#fff,0_0_0_3.5px_#05141f]" : ""
-                  }`}
-                  style={{ background: c.swatch }}
-                >
-                  {selected && (
-                    <svg
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      stroke={light ? "#05141f" : "#ffffff"}
-                      strokeWidth="2.2"
-                      className="h-4 w-4"
-                      aria-hidden
-                    >
-                      <path
-                        d="M3.5 8.5L6.5 11.5L12.5 4.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  )}
-                </button>
-              );
-            })}
-          </div>
         </div>
 
         {/* Key Dimensions Strip (Overall Length, Overall Width, Overall Height) */}
@@ -489,5 +506,6 @@ export default function VehicleSpecs({
         activeTrimIndex={trimIndex}
       />
     </section>
+    </>
   );
 }
